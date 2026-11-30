@@ -11,16 +11,20 @@ the second argument (written =_⊗C_= in Agda).
 
 #+begin_src agda
 record 2Mon : Type₁ where      -- M F = Π (p : P). F (R p F)
+  constructor mon
   field
     P : Type
     R : P → 2Cont
 
 record 2Cont : Type₁ where     -- H F = Σ (s : S). M s F
+  constructor _◃_
   field
     S : Type
     M : S → 2Mon
 
-_⊗_ : 2Mon → 2Mon → 2Mon      -- product of monomials = context extension
+-- product of monomials = context extension: concatenate the F-occurrences
+-- ([ R , R' ] is case analysis on ⊎: inl p ↦ R p, inr p' ↦ R' p')
+_⊗_ : 2Mon → 2Mon → 2Mon
 mon P R ⊗ mon P' R' = mon (P ⊎ P') [ R , R' ]
 
 _⊗C_ : 2Mon → 2Cont → 2Cont    -- ⊗_C: extends ⊗ to a container, Γ ⊗_C H ≅ Γ × H
@@ -135,12 +139,14 @@ Monomials get X-positions:
 
 #+begin_src agda
 record 2Mon where          -- M (F , X) = (PX → X) × Π (p : P). F (R p (F , X))
+  constructor mon
   field
     PX : Type
     P  : Type
     R  : P → 2Cont
 
 record 2Cont where         -- H (F , X) = Σ (s : S). M s (F , X)
+  constructor _◃_
   field
     S : Type
     M : S → 2Mon

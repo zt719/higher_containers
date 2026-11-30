@@ -1,35 +1,37 @@
 \section{Second-Order Containers}
 \label{sec:second}
 
-The example of Section~\ref{sec:bush} generalizes to arbitrary (potentially infinitary) second-order polynomial functors on types. By a second-order polynomial we mean a polynomial in both a variable $x$ and a function variable $f$. For instance, the signature of \AgdaDatatype{Bush} corresponds to $h (f , x) = 1 + x * f (f (x))$.
-
-\newpage
+In this section, we discuss how the example of Section~\ref{sec:bush} generalizes to second-order containers and second-order W-types.
 
 \paragraph*{Category of Second-Order Containers}
 
-We introduce the following syntax for second-order containers:
+Intuitively, we want to encode a polynomial in both a variable $x$ and a function variable $f$. For instance, the signature of \AgdaDatatype{Bush} corresponds to $h (f , x) = 1 + x * f (f (x))$. This leads to the following syntax for second-order containers:
 
 \input{code/2cont}
 
-The syntax is analogous to the first-order case: \AgdaField{S} indexes the monomials, while the families \AgdaField{PX} and \AgdaField{PF} give the exponents of the variable $x$ and of the function variable $f$, respectively. The interesting component is \AgdaField{RF}, which recursively describes the inner polynomial to which each occurrence of $f$ is applied. For example, the signature of \AgdaDatatype{Bush} is represented by taking \AgdaField{S} to be \AgdaDatatype{Bool}. At shape \AgdaInductiveConstructor{false}, which stands for the summand $1$, both \AgdaField{PX} and \AgdaField{PF} are \AgdaDatatype{⊥}. At shape \AgdaInductiveConstructor{true}, which stands for the summand $x * f (f (x))$, both are \AgdaDatatype{⊤}, and for the single outer occurrence of $f$, \AgdaField{RF} gives the \AgdaRecord{2Cont} representing the inner polynomial $h' (f , x) = f (x)$. The explicit type interpretation is given by \AgdaFunction{2⟦\_⟧→ᶜ}.
+The syntax is analogous to the first-order case: \AgdaField{S} indexes the monomials, while the families \AgdaField{PX} and \AgdaField{PF} give the exponents of the variable $x$ and of the function variable $f$, respectively. The interesting component is \AgdaField{RF}, which recursively describes the inner polynomial to which each occurrence of $f$ is applied. For example, the signature of \AgdaDatatype{Bush} is represented by taking \AgdaField{S} to be \AgdaDatatype{Bool}. At shape \AgdaInductiveConstructor{false}, which stands for the summand $1$, both \AgdaField{PX} and \AgdaField{PF} are \AgdaDatatype{⊥}. At shape \AgdaInductiveConstructor{true}, which stands for the summand $x * f (f (x))$, both are \AgdaDatatype{⊤}, and for the single outer occurrence of $f$, \AgdaField{RF} gives the \AgdaRecord{2Cont} representing the inner polynomial $h' (f , x) = f (x)$. The explicit type interpretation is given by \AgdaFunction{2⟦\_⟧}.
 
-Second-order containers also form a category, whose morphisms are given by:
+Morphisms of second-order containers are given by:
 
 \input{code/2hom}
 
-The components \AgdaField{fS} and \AgdaField{fPX} are as in the first-order case: shapes are mapped forwards, and the positions of $x$ backwards. Likewise, \AgdaField{fPF} maps the positions of $f$ backwards, choosing for each occurrence of $f$ in the target the occurrence in the source it comes from. Finally, \AgdaField{fRF} recursively gives a morphism between the inner polynomials of these two occurrences. Just as a container morphism encodes a polymorphic function, a second-order container morphism encodes a second-order polymorphic function. For instance, Haskell lift function for maybe monad transformer \texttt{lift :: Monad m => m a -> MaybeT m a} can be seen as a polymophic function from \AgdaFunction{IdentityT} to \AgdaFunction{MaybeT}. We omit the definition of interpretation here.
+The components \AgdaField{fS} and \AgdaField{fPX} are as in the first-order case: shapes are mapped forwards, and the positions of $x$ backwards. Likewise, \AgdaField{fPF} maps the positions of $f$ backwards, choosing for each occurrence of $f$ in the target the occurrence in the source it comes from. Finally, \AgdaField{fRF} recursively gives a morphism between the inner polynomials of these two occurrences. Just as a container morphism encodes a polymorphic function, a second-order container morphism encodes a second-order polymorphic function. Its interpretation is given by \AgdaFunction{⟦\_⟧→²ᶜ}, which requires the argument \AgdaBound{F} to be functorial: the recursive component \AgdaField{fRF} acts underneath an occurrence of \AgdaBound{F}, and hence has to be applied using the functorial action of \AgdaBound{F}. For instance, the Haskell function \texttt{lift :: Monad m => m a -> MaybeT m a} of the \texttt{Maybe} monad transformer can be seen as a second-order polymorphic function from \AgdaFunction{IdentityT} to \AgdaFunction{MaybeT}:
 
-\newpage
+\input{code/id2}
+
+The corresponding morphism is described as follows: \AgdaField{fS} sends the only shape \AgdaInductiveConstructor{tt} of the source to the shape \AgdaInductiveConstructor{true} of the target, which has two shapes; there is no position for $x$ and one position for $f$; and underneath the functorial action \AgdaBound{F₁}, \AgdaField{fRF} recursively gives the second-order morphism representing \AgdaBound{x}\;\AgdaSymbol{↦}\;\AgdaBound{x}.
+
+TODO : Explain more here.
 
 \paragraph*{Functor Semantics}
 
-Just like the functor interpretation \AgdaFunction{SigBushᶜ}, we can instead have second-order containers behaving like endofunctors of first-order containers:
+Analogously to \AgdaFunction{SigBushᶜ}, second-order containers can also be interpreted as endofunctors on first-order containers:
 
 \input{code/2app}
 
 Observe that the codomain of \AgdaFunction{app} is \AgdaRecord{Cont}, which is essentially a Σ-type of shapes and positions. Any construction with codomain \AgdaRecord{Cont} naturally splits into a shape part and a position part, as with \AgdaFunction{appS} and \AgdaFunction{appP}.
 
-The definition doesn't come from nowhere, we require it to commute with the type interpretation. Explicitly, for every \AgdaBound{H}, \AgdaBound{F} and \AgdaBound{X}, we require \AgdaOperator{\AgdaFunction{2⟦}}\;\AgdaBound{H}\;\AgdaOperator{\AgdaFunction{⟧}}\;\AgdaOperator{\AgdaFunction{⟦}}\;\AgdaBound{F}\;\AgdaOperator{\AgdaFunction{⟧}}\;\AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaOperator{\AgdaFunction{⟦}}\;\AgdaFunction{app}\;\AgdaBound{H}\;\AgdaBound{F}\;\AgdaOperator{\AgdaFunction{⟧}}\;\AgdaBound{X}. Now assuming \AgdaBound{H}\;\AgdaSymbol{=}\;\AgdaBound{S}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaBound{PX}\;\AgdaOperator{\AgdaInductiveConstructor{+}}\;\AgdaBound{PF}\;\AgdaOperator{\AgdaInductiveConstructor{+}}\;\AgdaBound{RF} and \AgdaBound{F}\;\AgdaSymbol{=}\;\AgdaBound{T}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaBound{Q}, we can verify this definition by induction on \AgdaBound{H}:
+This definition is not arbitrary: we require it to commute with the type interpretation. Explicitly, for every \AgdaBound{H}, \AgdaBound{F} and \AgdaBound{X}, we require \AgdaOperator{\AgdaFunction{2⟦}}\;\AgdaBound{H}\;\AgdaOperator{\AgdaFunction{⟧}}\;\AgdaOperator{\AgdaFunction{⟦}}\;\AgdaBound{F}\;\AgdaOperator{\AgdaFunction{⟧}}\;\AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaOperator{\AgdaFunction{⟦}}\;\AgdaFunction{app}\;\AgdaBound{H}\;\AgdaBound{F}\;\AgdaOperator{\AgdaFunction{⟧}}\;\AgdaBound{X}. Assuming \AgdaBound{H}\;\AgdaSymbol{=}\;\AgdaBound{S}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaBound{PX}\;\AgdaOperator{\AgdaInductiveConstructor{+}}\;\AgdaBound{PF}\;\AgdaOperator{\AgdaInductiveConstructor{+}}\;\AgdaBound{RF} and \AgdaBound{F}\;\AgdaSymbol{=}\;\AgdaBound{T}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaBound{Q}, we can verify this definition by induction on \AgdaBound{H}:
 
 \input{code/equationapp}
 
@@ -51,39 +53,23 @@ induction-induction:
 However, Agda rejects both \AgdaDatatype{2WS} and \AgdaDatatype{2WP} as not strictly positive, even though they are morally strictly positive. This is because \AgdaFunction{appS} and \AgdaFunction{appP} are defined by recursion, and Agda cannot unfold such recursive definitions when checking strict positivity. Our solution is to generalize the original equation to:
 
 \[
-\AgdaFunction{2W-d}\;\AgdaBound{H'}\;\AgdaBound{H}\;\AgdaFunction{≃}\;\AgdaFunction{app}\;\AgdaBound{H'}\;(\AgdaFunction{2W-d}\;\AgdaBound{H'}\;\AgdaBound{H})
+\AgdaFunction{2W-d}\;\AgdaBound{H'}\;\AgdaBound{H}\;\AgdaFunction{≃}\;\AgdaFunction{app}\;\AgdaBound{H'}\;(\AgdaFunction{2W}\;\AgdaBound{H})
 \]
 
 Splitting again into shapes and positions:
 
 \[
-\AgdaRecord{2WS-d}\;\AgdaBound{H'}\;\AgdaBound{H}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaDatatype{2WP-d}\;\AgdaBound{H'}\;\AgdaBound{H}\;\AgdaFunction{≃}\;\AgdaFunction{appS}\;\AgdaBound{H'}\;(\AgdaFunction{2W-d}\;\AgdaBound{H'}\;\AgdaBound{H})\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaFunction{appP}\;\AgdaBound{H'}\;(\AgdaFunction{2W-d}\;\AgdaBound{H'}\;\AgdaBound{H})
+\AgdaRecord{2WS-d}\;\AgdaBound{H'}\;\AgdaBound{H}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaDatatype{2WP-d}\;\AgdaBound{H'}\;\AgdaBound{H}\;\AgdaFunction{≃}\;\AgdaFunction{appS}\;\AgdaBound{H'}\;(\AgdaFunction{2W}\;\AgdaBound{H})\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaFunction{appP}\;\AgdaBound{H'}\;(\AgdaFunction{2W}\;\AgdaBound{H})
 \]
 
-\newpage
-
-This equation can now be turned into a well-typed definition by
-induction-induction:
+This equation can now be turned into a well-typed definition by induction-induction:
 
 \input{code/2w-d}
 
-This diagonalization trick works for the following reason. On shapes, the
-inductive definition of \AgdaRecord{2WS-d} internalizes the recursive
-definition of \AgdaFunction{appS} by performing induction over \AgdaBound{H'}.
-We must keep a separate copy of \AgdaBound{H}, since \AgdaFunction{2W}\;
-\AgdaBound{H}, which is the special case \AgdaFunction{2W-d}\;\AgdaBound{H}\;
-\AgdaBound{H}, must remain fixed throughout the induction. This approach
-eliminates the explicit use of \AgdaFunction{appS}, so the definition passes the
-strict positivity check while remaining correct. The same reasoning applies to
-positions. Finally, \AgdaFunction{2W} is recovered by instantiating both arguments to
-\AgdaBound{H} and recombining the shape and position parts:
-\AgdaFunction{2W}\;\AgdaBound{H}\;\AgdaSymbol{=}\;\AgdaDatatype{2WS-d}\;\AgdaBound{H}\;\AgdaBound{H}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaDatatype{2WP-d}\;\AgdaBound{H}\;\AgdaBound{H}
+This diagonalization trick works for the following reason. On shapes, the inductive definition of \AgdaRecord{2WS-d} internalizes the recursive definition of \AgdaFunction{appS} by performing induction over \AgdaBound{H'}. We must keep a separate copy of \AgdaBound{H}, since \AgdaFunction{2W}\;\AgdaBound{H}, which is the special case \AgdaFunction{2W-d}\;\AgdaBound{H}\;\AgdaBound{H}, must remain fixed throughout the induction. This approach eliminates the explicit use of \AgdaFunction{appS}, so the definition passes the strict positivity check while remaining correct. The same reasoning applies to positions. Finally, \AgdaFunction{2W} is recovered by instantiating both arguments to \AgdaBound{H} and recombining the shape and position parts: \AgdaFunction{2W}\;\AgdaBound{H}\;\AgdaSymbol{=}\;\AgdaDatatype{2WS-d}\;\AgdaBound{H}\;\AgdaBound{H}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaDatatype{2WP-d}\;\AgdaBound{H}\;\AgdaBound{H}.
 
-It remains to construct many other components. Concretely, we define:
+It remains to show that \AgdaFunction{2W} is initial. Concretely, for every algebra \AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaFunction{app}\;\AgdaBound{H}\;\AgdaBound{SP}\;\AgdaOperator{\AgdaRecord{→ᶜ}}\;\AgdaBound{SP}, we require a unique fold \AgdaFunction{fold2W}\;\AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaFunction{2W}\;\AgdaBound{H}\;\AgdaOperator{\AgdaRecord{→ᶜ}}\;\AgdaBound{SP} that makes the following diagram commute, where \AgdaFunction{2sup}\;\AgdaSymbol{:}\;\AgdaFunction{app}\;\AgdaBound{H}\;\AgdaSymbol{(}\AgdaFunction{2W}\;\AgdaBound{H}\AgdaSymbol{)}\;\AgdaOperator{\AgdaRecord{→ᶜ}}\;\AgdaFunction{2W}\;\AgdaBound{H} is the algebra structure of \AgdaFunction{2W}\;\AgdaBound{H}:
 
-\input{code/fold_commute_unique_2W}
+\input{code/diagram2w}
 
-Dually, we define the type \AgdaFunction{2M} by coinduction-induction and prove
-that it is the terminal coalgebra in the second-order setting. The construction
-is almost identical, except that corecursive definitions must be guarded. We
-omit these proofs from the paper.
+Dually, we define the type \AgdaFunction{2M} by coinduction-induction and prove that it is the terminal coalgebra in the second-order setting. The construction is almost identical, except that corecursive definitions must be guarded. The proof can be found in our Agda formalization.

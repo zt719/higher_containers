@@ -16,9 +16,17 @@ record Cont : Type₁ where
 
 ⟦_⟧ : Cont → Type → Type
 ⟦ S ◃ P ⟧ X = Σ[ s ∈ S ] (P s → X)
+
+⟦_⟧₁ : (SP : Cont) → {X Y : Type} →(X → Y) → ⟦ SP ⟧ X → ⟦ SP ⟧ Y
+⟦ S ◃ P ⟧₁ f = λ z → z .proj₁ , (λ z₁ → f (z .proj₂ z₁))
     
 data W (SP : Cont) : Type where
   sup : ⟦ SP ⟧ (W SP) → W SP
+
+record M (SP : Cont) : Type where
+  coinductive
+  field
+    inf : ⟦ SP ⟧ (M SP)
 
 infixr 0 _→ᶜ_
 record _→ᶜ_ (SP TQ : Cont) : Type where
@@ -149,6 +157,7 @@ record 2Cont : Type₁ where
 
 record _→²ᶜ_ (H J : 2Cont) : Type₁ where
   inductive
+  pattern
   constructor _◃_+_+_
   open 2Cont H using (S; PX; PF; RF)
   open 2Cont J renaming (S to T; PX to QX; PF to QF; RF to LF)
@@ -161,6 +170,16 @@ record _→²ᶜ_ (H J : 2Cont) : Type₁ where
 2⟦_⟧ : 2Cont → (Type → Type) → Type → Type
 2⟦ S ◃ PX + PF + RF ⟧ F X =
   Σ[ s ∈ S ] ((PX s → X) × ((pF : PF s) → F (2⟦ RF s pF ⟧ F X)))
+
+variable H J : 2Cont
+
+⟦_⟧→²ᶜ : H →²ᶜ J
+       → (X : Type) (F : Type → Type) {F₁ : {X Y : Type} → (X → Y) → F X → F Y}
+       → 2⟦ H ⟧ F X → 2⟦ J ⟧ F X
+⟦_⟧→²ᶜ {S ◃ PX + PF + RF} {T ◃ QX + QF + LF} (αS ◃ αPX + αPF + αRF)
+  X F {F₁} (s , k , f)
+  = αS s , k ∘ αPX s , λ qF → let pF = αPF s qF in F₁ (⟦ αRF s qF ⟧→²ᶜ X F {F₁})  (f pF)
+
 
 -- Interpretation / Application
 
@@ -202,9 +221,7 @@ app₁ H α = appS₁ H α ◃ appP₁ H α
 
 \begin{code}[hide]
 mutual
-\end{code}
 
-\begin{code}
   record 2WS-d (H' H : 2Cont) : Type where
     constructor mk
     inductive
@@ -235,11 +252,12 @@ mutual
 2W : 2Cont → Cont
 2W H = 2W-d H H
 
+{-
 module _ {H : 2Cont} where
 
   2sup : app H (2W H) →ᶜ 2W H
   2sup = {!!}
-  
+
 module _ {H : 2Cont} {TQ : Cont} where
 
   fold2W : (α : app H TQ →ᶜ TQ) → 2W H →ᶜ TQ
@@ -252,4 +270,5 @@ module _ {H : 2Cont} {TQ : Cont} where
     → ((α : app H TQ →ᶜ TQ) → fold2W' α ∘ᶜ 2sup ≡ α ∘ᶜ app₁ H (fold2W' α))
     → fold2W' ≡ fold2W
   uniquefold2W = {!!}
+-}  
 \end{code}

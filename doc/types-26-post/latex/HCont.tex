@@ -2,30 +2,18 @@
 \>[0]\AgdaSymbol{\{-\#}\AgdaSpace{}%
 \AgdaKeyword{OPTIONS}\AgdaSpace{}%
 \AgdaPragma{--cubical}\AgdaSpace{}%
+\AgdaPragma{-WnoUnsupportedIndexedMatch}\AgdaSpace{}%
 \AgdaSymbol{\#-\}}\<%
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaKeyword{module}\AgdaSpace{}%
-\AgdaModule{HCont}\AgdaSpace{}%
-\AgdaKeyword{where}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaKeyword{open}\AgdaSpace{}%
-\AgdaKeyword{import}\AgdaSpace{}%
-\AgdaModule{Agda.Primitive}\AgdaSpace{}%
-\AgdaKeyword{using}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaPrimitive{lzero}\AgdaSymbol{;}\AgdaSpace{}%
-\AgdaPrimitive{lsuc}\AgdaSymbol{)}\<%
-\\
 \>[0]\AgdaKeyword{open}\AgdaSpace{}%
 \AgdaKeyword{import}\AgdaSpace{}%
 \AgdaModule{Prelude}\<%
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaComment{\{-\ Kinds\ \&\ Contexts\ \&\ Variables\ -\}}\<%
+\>[0]\AgdaComment{\{-\ Tys\ }\AgdaDeadcode{\AgdaComment{\&\ C}}\AgdaComment{ontexts\ \&\ Variables\ -\}}\<%
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
@@ -153,23 +141,49 @@
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaKeyword{mutual}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0][@{}l@{\AgdaIndent{0}}]%
-\>[2]\AgdaKeyword{data}\AgdaSpace{}%
+\>[0]\AgdaKeyword{data}\AgdaSpace{}%
 \AgdaDatatype{Nf}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{ConK}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Kind}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\AgdaSpace{}%
+\AgdaPrimitive{Type₁}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaKeyword{record}\AgdaSpace{}%
+\AgdaRecord{Ne}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{ConK}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{B}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{Kind}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaPrimitive{Type₁}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaKeyword{data}\AgdaSpace{}%
+\AgdaDatatype{Sp}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{ConK}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaDatatype{Kind}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaDatatype{Kind}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaPrimitive{Type₁}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaKeyword{data}\AgdaSpace{}%
+\AgdaDatatype{Nf}\AgdaSpace{}%
 \AgdaKeyword{where}\<%
 \\
-\>[2][@{}l@{\AgdaIndent{0}}]%
-\>[4]\AgdaInductiveConstructor{lam}\AgdaSpace{}%
+\>[0][@{}l@{\AgdaIndent{0}}]%
+\>[2]\AgdaInductiveConstructor{lam}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Nf}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaGeneralizable{Γ}\AgdaSpace{}%
@@ -184,8 +198,8 @@
 \AgdaGeneralizable{B}\AgdaSymbol{)}\<%
 \\
 %
-\>[4]\AgdaInductiveConstructor{ne}%
-\>[8]\AgdaSymbol{:}\AgdaSpace{}%
+\>[2]\AgdaInductiveConstructor{ne}%
+\>[6]\AgdaSymbol{:}\AgdaSpace{}%
 \AgdaRecord{Ne}\AgdaSpace{}%
 \AgdaGeneralizable{Γ}\AgdaSpace{}%
 \AgdaInductiveConstructor{*}\AgdaSpace{}%
@@ -196,60 +210,64 @@
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaKeyword{variable}\AgdaSpace{}%
+\AgdaGeneralizable{t}\AgdaSpace{}%
+\AgdaGeneralizable{u}\AgdaSpace{}%
+\AgdaGeneralizable{w}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{Nf}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{A}\<%
+\\
 %
-\>[2]\AgdaKeyword{record}\AgdaSpace{}%
+\\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaKeyword{record}\AgdaSpace{}%
 \AgdaRecord{Ne}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{ConK}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{B}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Kind}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\AgdaSpace{}%
+\AgdaBound{Γ}\AgdaSpace{}%
+\AgdaBound{B}\AgdaSpace{}%
 \AgdaKeyword{where}\<%
 \\
-\>[2][@{}l@{\AgdaIndent{0}}]%
-\>[4]\AgdaKeyword{constructor}\AgdaSpace{}%
+\>[0][@{}l@{\AgdaIndent{0}}]%
+\>[2]\AgdaKeyword{constructor}\AgdaSpace{}%
 \AgdaOperator{\AgdaInductiveConstructor{\AgdaUnderscore{}◃\AgdaUnderscore{}◃\AgdaUnderscore{}}}\<%
 \\
 %
-\>[4]\AgdaKeyword{inductive}\<%
+\>[2]\AgdaKeyword{inductive}\<%
 \\
 %
-\>[4]\AgdaKeyword{field}\<%
+\>[2]\AgdaKeyword{field}\<%
 \\
-\>[4][@{}l@{\AgdaIndent{0}}]%
-\>[6]\AgdaField{S}\AgdaSpace{}%
+\>[2][@{}l@{\AgdaIndent{0}}]%
+\>[4]\AgdaField{S}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaPrimitive{Type}\<%
 \\
 %
-\>[6]\AgdaField{P}\AgdaSpace{}%
+\>[4]\AgdaField{P}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaField{S}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
 \AgdaGeneralizable{A}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
+\AgdaField{S}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
 \AgdaPrimitive{Type}\<%
 \\
 %
-\>[6]\AgdaField{R}\AgdaSpace{}%
+\>[4]\AgdaField{R}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaField{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{x}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
 \AgdaGeneralizable{A}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaField{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaField{P}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Sp}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
@@ -258,29 +276,30 @@
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
-%
-\>[2]\AgdaKeyword{data}\AgdaSpace{}%
-\AgdaDatatype{Sp}\AgdaSpace{}%
+\>[0]\AgdaKeyword{variable}\AgdaSpace{}%
+\AgdaGeneralizable{spr}\AgdaSpace{}%
+\AgdaGeneralizable{tql}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{ConK}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Kind}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Kind}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\AgdaSpace{}%
+\AgdaRecord{Ne}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{A}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaKeyword{data}\AgdaSpace{}%
+\AgdaDatatype{Sp}\AgdaSpace{}%
 \AgdaKeyword{where}\<%
 \\
-\>[2][@{}l@{\AgdaIndent{0}}]%
-\>[4]\AgdaInductiveConstructor{ε}%
-\>[8]\AgdaSymbol{:}\AgdaSpace{}%
+\>[0][@{}l@{\AgdaIndent{0}}]%
+\>[2]\AgdaInductiveConstructor{ε}%
+\>[6]\AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Sp}\AgdaSpace{}%
 \AgdaGeneralizable{Γ}\AgdaSpace{}%
 \AgdaGeneralizable{A}\AgdaSpace{}%
 \AgdaGeneralizable{A}\<%
 \\
 %
-\>[4]\AgdaOperator{\AgdaInductiveConstructor{\AgdaUnderscore{},\AgdaUnderscore{}}}\AgdaSpace{}%
+\>[2]\AgdaOperator{\AgdaInductiveConstructor{\AgdaUnderscore{},\AgdaUnderscore{}}}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Nf}\AgdaSpace{}%
 \AgdaGeneralizable{Γ}\AgdaSpace{}%
@@ -298,6 +317,18 @@
 \AgdaGeneralizable{B}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaGeneralizable{C}\<%
 \\
+\>[0]\<%
+\\
+\>[0]\AgdaKeyword{variable}\AgdaSpace{}%
+\AgdaGeneralizable{ts}\AgdaSpace{}%
+\AgdaGeneralizable{us}\AgdaSpace{}%
+\AgdaGeneralizable{ws}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{Sp}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{A}\AgdaSpace{}%
+\AgdaGeneralizable{B}\<%
+\\
 %
 \\[\AgdaEmptyExtraSkip]%
 \>[0]\AgdaFunction{HCont}\AgdaSpace{}%
@@ -310,35 +341,6 @@
 \AgdaSymbol{=}\AgdaSpace{}%
 \AgdaDatatype{Nf}\AgdaSpace{}%
 \AgdaInductiveConstructor{•}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaKeyword{variable}\AgdaSpace{}%
-\AgdaGeneralizable{t}\AgdaSpace{}%
-\AgdaGeneralizable{u}\AgdaSpace{}%
-\AgdaGeneralizable{w}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\<%
-\\
-\>[0]\AgdaKeyword{variable}\AgdaSpace{}%
-\AgdaGeneralizable{m}\AgdaSpace{}%
-\AgdaGeneralizable{n}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaRecord{Ne}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\<%
-\\
-\>[0]\AgdaKeyword{variable}\AgdaSpace{}%
-\AgdaGeneralizable{ts}\AgdaSpace{}%
-\AgdaGeneralizable{us}\AgdaSpace{}%
-\AgdaGeneralizable{ws}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Sp}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaGeneralizable{B}\<%
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
@@ -721,18 +723,18 @@
 %
 \>[2]\AgdaFunction{P′}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaBound{S}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
 \AgdaGeneralizable{B}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaBound{S}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaPrimitive{Type}\<%
 \\
 %
 \>[2]\AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{y}\AgdaSpace{}%
+\AgdaBound{y}%
+\>[8]\AgdaBound{s}\AgdaSpace{}%
 \AgdaKeyword{with}\AgdaSpace{}%
 \AgdaFunction{eq}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
@@ -740,8 +742,8 @@
 \\
 %
 \>[2]\AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaDottedPattern{\AgdaSymbol{.}}\AgdaDottedPattern{\AgdaBound{x}}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{|}\AgdaSpace{}%
 \AgdaInductiveConstructor{same}\AgdaSpace{}%
 \AgdaSymbol{=}\AgdaSpace{}%
@@ -749,34 +751,34 @@
 \\
 %
 \>[2]\AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y}%
-\>[10]\AgdaSymbol{|}\AgdaSpace{}%
+\>[8]\AgdaBound{s}\AgdaSpace{}%
+\AgdaSymbol{|}\AgdaSpace{}%
 \AgdaInductiveConstructor{diff}\AgdaSpace{}%
 \AgdaDottedPattern{\AgdaSymbol{.}}\AgdaDottedPattern{\AgdaBound{x}}\AgdaSpace{}%
 \AgdaBound{y′}\AgdaSpace{}%
 \AgdaSymbol{=}\AgdaSpace{}%
 \AgdaBound{P}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{y′}\<%
+\AgdaBound{y′}\AgdaSpace{}%
+\AgdaBound{s}\<%
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
 %
 \>[2]\AgdaFunction{R′}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaBound{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{y}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
 \AgdaGeneralizable{B}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaBound{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Sp}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
@@ -785,8 +787,8 @@
 \\
 %
 \>[2]\AgdaFunction{R′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSpace{}%
 \AgdaKeyword{with}\AgdaSpace{}%
 \AgdaFunction{eq}\AgdaSpace{}%
@@ -795,8 +797,8 @@
 \\
 %
 \>[2]\AgdaFunction{R′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSpace{}%
 \AgdaSymbol{|}\AgdaSpace{}%
 \AgdaInductiveConstructor{diff}\AgdaSpace{}%
@@ -806,8 +808,8 @@
 \AgdaFunction{wkSp}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{R}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y′}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSymbol{)}\<%
 \\
 %
@@ -932,18 +934,18 @@
 %
 \>[2]\AgdaFunction{P}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{S}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
 \AgdaGeneralizable{A}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaFunction{S}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaPrimitive{Type}\<%
 \\
 %
 \>[2]\AgdaFunction{P}\AgdaSpace{}%
-\AgdaInductiveConstructor{tt}\AgdaSpace{}%
-\AgdaBound{y}\AgdaSpace{}%
+\AgdaBound{y}%
+\>[7]\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaKeyword{with}\AgdaSpace{}%
 \AgdaFunction{eq}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
@@ -951,8 +953,8 @@
 \\
 %
 \>[2]\AgdaFunction{P}\AgdaSpace{}%
-\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaDottedPattern{\AgdaSymbol{.}}\AgdaDottedPattern{\AgdaBound{x}}\AgdaSpace{}%
+\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaSymbol{|}\AgdaSpace{}%
 \AgdaInductiveConstructor{same}\AgdaSpace{}%
 \AgdaSymbol{=}\AgdaSpace{}%
@@ -960,9 +962,9 @@
 \\
 %
 \>[2]\AgdaFunction{P}\AgdaSpace{}%
-\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaBound{y}%
-\>[10]\AgdaSymbol{|}\AgdaSpace{}%
+\>[7]\AgdaInductiveConstructor{tt}\AgdaSpace{}%
+\AgdaSymbol{|}\AgdaSpace{}%
 \AgdaInductiveConstructor{diff}\AgdaSpace{}%
 \AgdaDottedPattern{\AgdaSymbol{.}}\AgdaDottedPattern{\AgdaBound{x}}\AgdaSpace{}%
 \AgdaBound{y′}\AgdaSpace{}%
@@ -974,18 +976,18 @@
 %
 \>[2]\AgdaFunction{R}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{y}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
 \AgdaGeneralizable{A}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaFunction{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaFunction{P}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Sp}\AgdaSpace{}%
 \AgdaBound{Γ}\AgdaSpace{}%
@@ -994,8 +996,8 @@
 \\
 %
 \>[2]\AgdaFunction{R}\AgdaSpace{}%
-\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
+\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSpace{}%
 \AgdaKeyword{with}\AgdaSpace{}%
 \AgdaFunction{eq}\AgdaSpace{}%
@@ -1004,8 +1006,8 @@
 \\
 %
 \>[2]\AgdaFunction{R}\AgdaSpace{}%
-\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaDottedPattern{\AgdaSymbol{.}}\AgdaDottedPattern{\AgdaBound{x}}\AgdaSpace{}%
+\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSpace{}%
 \AgdaSymbol{|}\AgdaSpace{}%
 \AgdaInductiveConstructor{same}\AgdaSpace{}%
@@ -1014,8 +1016,8 @@
 \\
 %
 \>[2]\AgdaFunction{R}\AgdaSpace{}%
-\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
+\AgdaInductiveConstructor{tt}\AgdaSpace{}%
 \AgdaSymbol{()}\AgdaSpace{}%
 \AgdaSymbol{|}\AgdaSpace{}%
 \AgdaInductiveConstructor{diff}\AgdaSpace{}%
@@ -1057,41 +1059,38 @@
 %
 \>[2]\AgdaFunction{P′}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaBound{S}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
 \AgdaOperator{\AgdaInductiveConstructor{▹}}\AgdaSpace{}%
 \AgdaBound{A}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaGeneralizable{B}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
+\AgdaBound{S}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
 \AgdaPrimitive{Type}\<%
 \\
 %
 \>[2]\AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaInductiveConstructor{vz}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{=}\AgdaSpace{}%
 \AgdaDatatype{⊥}\<%
 \\
 %
 \>[2]\AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaInductiveConstructor{vs}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{=}\AgdaSpace{}%
 \AgdaBound{P}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{x}\<%
+\AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\<%
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
 %
 \>[2]\AgdaFunction{R′}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaBound{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{x}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
@@ -1099,10 +1098,13 @@
 \AgdaOperator{\AgdaInductiveConstructor{▹}}\AgdaSpace{}%
 \AgdaBound{A}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaGeneralizable{B}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaBound{S}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Sp}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
@@ -1113,23 +1115,23 @@
 \\
 %
 \>[2]\AgdaFunction{R′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaInductiveConstructor{vz}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{()}\<%
 \\
 %
 \>[2]\AgdaFunction{R′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaInductiveConstructor{vs}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSpace{}%
 \AgdaSymbol{=}\AgdaSpace{}%
 \AgdaFunction{appSp}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaFunction{wkSp}\AgdaSpace{}%
 \AgdaInductiveConstructor{vz}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{R}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSymbol{))}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaFunction{nvar}\AgdaSpace{}%
 \AgdaInductiveConstructor{vz}\AgdaSymbol{)}\<%
@@ -1194,6 +1196,41 @@
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaFunction{napp}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{Nf}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaGeneralizable{A}\AgdaSpace{}%
+\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
+\AgdaGeneralizable{B}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaDatatype{Nf}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{A}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaDatatype{Nf}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{B}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaOperator{\AgdaFunction{\AgdaUnderscore{}◇\AgdaUnderscore{}}}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{Nf}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{A}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaDatatype{Sp}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{A}\AgdaSpace{}%
+\AgdaGeneralizable{B}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaDatatype{Nf}\AgdaSpace{}%
+\AgdaGeneralizable{Γ}\AgdaSpace{}%
+\AgdaGeneralizable{B}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
 \>[0]\AgdaInductiveConstructor{lam}\AgdaSpace{}%
 \AgdaBound{t}\AgdaSpace{}%
 \AgdaOperator{\AgdaFunction{[}}\AgdaSpace{}%
@@ -1237,85 +1274,188 @@
 \>[2]\AgdaKeyword{where}\<%
 \\
 %
-\>[2]\AgdaFunction{S′}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaPrimitive{Type}\<%
+\>[2]\AgdaComment{--\ every\ occurrence\ of\ x\ (a\ position\ p\ :\ P\ x\ s)\ becomes\ u\ applied\ to}\<%
 \\
 %
-\>[2]\AgdaFunction{S′}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaBound{S}\<%
-\\
-\>[0]\<%
+\>[2]\AgdaComment{--\ its\ (substituted)\ spine,\ which\ is\ again\ a\ neutral\ container}\<%
 \\
 %
-\>[2]\AgdaFunction{P′}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaBound{S}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Var}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{-}}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type}\<%
-\\
-%
-\>[2]\AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{y}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaBound{P}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{wkv}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaBound{y}\AgdaSymbol{)}\<%
-\\
-\>[0]\<%
-\\
-%
-\>[2]\AgdaFunction{R′}\AgdaSpace{}%
+\>[2]\AgdaFunction{U}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaBound{S}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaBound{P}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaRecord{Ne}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
+\AgdaOperator{\AgdaFunction{-}}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaInductiveConstructor{*}\<%
+\\
+%
+\>[2]\AgdaFunction{U}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSpace{}%
+\AgdaSymbol{=}\AgdaSpace{}%
+\AgdaFunction{en}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{u}\AgdaSpace{}%
+\AgdaOperator{\AgdaFunction{◇}}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{R}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSpace{}%
+\AgdaOperator{\AgdaFunction{<}}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSpace{}%
+\AgdaOperator{\AgdaFunction{:=}}\AgdaSpace{}%
+\AgdaBound{u}\AgdaSpace{}%
+\AgdaOperator{\AgdaFunction{>}}\AgdaSymbol{))}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+%
+\>[2]\AgdaComment{--\ a\ shape:\ an\ old\ shape,\ and\ a\ shape\ of\ U\ at\ every\ occurrence\ of\ x}\<%
+\\
+%
+\>[2]\AgdaFunction{S′}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaPrimitive{Type}\<%
+\\
+%
+\>[2]\AgdaFunction{S′}\AgdaSpace{}%
+\AgdaSymbol{=}\AgdaSpace{}%
+\AgdaFunction{Σ[}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaFunction{∈}\AgdaSpace{}%
+\AgdaBound{S}\AgdaSpace{}%
+\AgdaFunction{]}\AgdaSpace{}%
+\AgdaSymbol{((}\AgdaBound{p}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaBound{P}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaFunction{U}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSpace{}%
+\AgdaSymbol{.}\AgdaField{Ne.S}\AgdaSymbol{)}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+%
+\>[2]\AgdaComment{--\ positions\ of\ y:\ its\ old\ positions,\ or\ its\ positions\ inside\ some\ U}\<%
+\\
+%
+\>[2]\AgdaFunction{P′}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaDatatype{Var}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
+\AgdaOperator{\AgdaFunction{-}}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaGeneralizable{B}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaFunction{S′}\AgdaSpace{}%
+\AgdaSymbol{→}\AgdaSpace{}%
+\AgdaPrimitive{Type}\<%
+\\
+%
+\>[2]\AgdaFunction{P′}\AgdaSpace{}%
+\AgdaBound{y}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
+\AgdaBound{f}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{=}\AgdaSpace{}%
+\AgdaBound{P}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaFunction{wkv}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{y}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaOperator{\AgdaDatatype{⊎}}\AgdaSpace{}%
+\AgdaFunction{Σ[}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSpace{}%
+\AgdaFunction{∈}\AgdaSpace{}%
+\AgdaBound{P}\AgdaSpace{}%
+\AgdaBound{x}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaFunction{]}\AgdaSpace{}%
+\AgdaFunction{U}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSpace{}%
+\AgdaSymbol{.}\AgdaField{Ne.P}\AgdaSpace{}%
+\AgdaBound{y}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{f}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSymbol{)}\<%
+\\
+%
+\\[\AgdaEmptyExtraSkip]%
+%
+\>[2]\AgdaFunction{R′}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{y}\AgdaSpace{}%
 \AgdaSymbol{:}\AgdaSpace{}%
 \AgdaDatatype{Var}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
 \AgdaOperator{\AgdaFunction{-}}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaGeneralizable{B}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaSymbol{:}\AgdaSpace{}%
+\AgdaFunction{S′}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaFunction{P′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{→}\AgdaSpace{}%
 \AgdaDatatype{Sp}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
 \AgdaOperator{\AgdaFunction{-}}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
+\AgdaGeneralizable{B}\AgdaSpace{}%
 \AgdaInductiveConstructor{*}\<%
 \\
 %
 \>[2]\AgdaFunction{R′}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSpace{}%
-\AgdaBound{p}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
+\AgdaBound{f}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaInductiveConstructor{inj₁}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSymbol{)}%
+\>[30]\AgdaSymbol{=}\AgdaSpace{}%
 \AgdaBound{R}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaFunction{wkv}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
 \AgdaBound{y}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
 \AgdaBound{p}\AgdaSpace{}%
 \AgdaOperator{\AgdaFunction{<}}\AgdaSpace{}%
 \AgdaBound{x}\AgdaSpace{}%
 \AgdaOperator{\AgdaFunction{:=}}\AgdaSpace{}%
 \AgdaBound{u}\AgdaSpace{}%
 \AgdaOperator{\AgdaFunction{>}}\<%
+\\
+%
+\>[2]\AgdaFunction{R′}\AgdaSpace{}%
+\AgdaBound{y}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
+\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
+\AgdaBound{f}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaInductiveConstructor{inj₂}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{p}\AgdaSpace{}%
+\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
+\AgdaBound{q}\AgdaSymbol{))}\AgdaSpace{}%
+\AgdaSymbol{=}\AgdaSpace{}%
+\AgdaFunction{U}\AgdaSpace{}%
+\AgdaBound{s}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSpace{}%
+\AgdaSymbol{.}\AgdaField{Ne.R}\AgdaSpace{}%
+\AgdaBound{y}\AgdaSpace{}%
+\AgdaSymbol{(}\AgdaBound{f}\AgdaSpace{}%
+\AgdaBound{p}\AgdaSymbol{)}\AgdaSpace{}%
+\AgdaBound{q}\<%
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
@@ -1354,22 +1494,6 @@
 %
 \\[\AgdaEmptyExtraSkip]%
 \>[0]\AgdaFunction{napp}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaGeneralizable{B}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{B}\<%
-\\
-\>[0]\AgdaFunction{napp}\AgdaSpace{}%
 \AgdaSymbol{(}\AgdaInductiveConstructor{lam}\AgdaSpace{}%
 \AgdaBound{t}\AgdaSymbol{)}\AgdaSpace{}%
 \AgdaBound{u}\AgdaSpace{}%
@@ -1383,21 +1507,6 @@
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{\AgdaUnderscore{}◇\AgdaUnderscore{}}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Sp}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaGeneralizable{B}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{B}\<%
-\\
 \>[0]\AgdaBound{t}\AgdaSpace{}%
 \AgdaOperator{\AgdaFunction{◇}}\AgdaSpace{}%
 \AgdaInductiveConstructor{ε}\AgdaSpace{}%
@@ -1418,619 +1527,870 @@
 \\
 %
 \\[\AgdaEmptyExtraSkip]%
+\>[0]\AgdaComment{\{-}\<%
+\\
 \>[0]\AgdaComment{\{-\ Morphisms\ -\}}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaKeyword{mutual}\<%
+\>[0]\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0][@{}l@{\AgdaIndent{0}}]%
-\>[2]\AgdaKeyword{data}\AgdaSpace{}%
-\AgdaDatatype{NfHom}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{ConK}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\AgdaSpace{}%
-\AgdaKeyword{where}\<%
+\>[0]\AgdaComment{data\ NfHom\ :\ (Γ\ :\ ConK)\ →\ Nf\ Γ\ A\ →\ Nf\ Γ\ A\ →\ Type₁}\<%
 \\
-\>[2][@{}l@{\AgdaIndent{0}}]%
-\>[4]\AgdaInductiveConstructor{lam}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{NfHom}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{▹}}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaGeneralizable{t}\AgdaSpace{}%
-\AgdaGeneralizable{u}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{NfHom}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{lam}\AgdaSpace{}%
-\AgdaGeneralizable{t}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{lam}\AgdaSpace{}%
-\AgdaGeneralizable{u}\AgdaSymbol{)}\<%
+\>[0]\<%
 \\
-%
-\>[4]\AgdaInductiveConstructor{ne}%
-\>[8]\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaRecord{NeHom}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{m}\AgdaSpace{}%
-\AgdaGeneralizable{n}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{NfHom}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{ne}\AgdaSpace{}%
-\AgdaGeneralizable{m}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{ne}\AgdaSpace{}%
-\AgdaGeneralizable{n}\AgdaSymbol{)}\<%
+\>[0]\AgdaComment{record\ NeHom\ Γ\ \{B\}\ (spr\ tql\ :\ Ne\ Γ\ B)\ :\ Type₁}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-%
-\>[2]\AgdaKeyword{record}\AgdaSpace{}%
-\AgdaRecord{NeHom}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaSymbol{\{}\AgdaBound{B}\AgdaSymbol{\}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{m}\AgdaSpace{}%
-\AgdaBound{n}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaRecord{Ne}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaBound{B}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\AgdaSpace{}%
-\AgdaKeyword{where}\<%
+\>[0]\<%
 \\
-\>[2][@{}l@{\AgdaIndent{0}}]%
-\>[4]\AgdaKeyword{constructor}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{\AgdaUnderscore{}◃\AgdaUnderscore{}◃\AgdaUnderscore{}}}\<%
+\>[0]\AgdaComment{data\ SpHom\ :\ (Γ\ :\ ConK)\ →\ Sp\ Γ\ A\ B\ →\ Sp\ Γ\ A\ B\ →\ Type₁}\<%
 \\
-%
-\>[4]\AgdaKeyword{inductive}\<%
+\>[0]\<%
 \\
-%
-\>[4]\AgdaKeyword{open}\AgdaSpace{}%
-\AgdaModule{Ne}\AgdaSpace{}%
-\AgdaBound{m}\<%
+\>[0]\AgdaComment{data\ NfHom\ where}\<%
 \\
-%
-\>[4]\AgdaKeyword{open}\AgdaSpace{}%
-\AgdaModule{Ne}\AgdaSpace{}%
-\AgdaBound{n}\AgdaSpace{}%
-\AgdaKeyword{renaming}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaField{S}\AgdaSpace{}%
-\AgdaSymbol{to}\AgdaSpace{}%
-\AgdaField{T}\AgdaSymbol{;}\AgdaSpace{}%
-\AgdaField{P}\AgdaSpace{}%
-\AgdaSymbol{to}\AgdaSpace{}%
-\AgdaField{Q}\AgdaSymbol{;}\AgdaSpace{}%
-\AgdaField{R}\AgdaSpace{}%
-\AgdaSymbol{to}\AgdaSpace{}%
-\AgdaField{L}\AgdaSymbol{)}\<%
+\>[0]\AgdaComment{\ \ lam\ :\ NfHom\ (Γ\ ▹\ A)\ t\ u\ →\ NfHom\ Γ\ (lam\ t)\ (lam\ u)}\<%
 \\
-%
-\>[4]\AgdaKeyword{field}\<%
+\>[0]\AgdaComment{\ \ ne\ \ :\ NeHom\ Γ\ spr\ tql\ →\ NfHom\ Γ\ (ne\ spr)\ (ne\ tql)}\<%
 \\
-\>[4][@{}l@{\AgdaIndent{0}}]%
-\>[6]\AgdaField{f}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{S}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaFunction{T}\<%
+\>[0]\<%
 \\
-%
-\>[6]\AgdaField{g}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{S}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{x}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Var}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaFunction{Q}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaField{f}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaFunction{P}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{x}\<%
+\>[0]\AgdaComment{record\ NeHom\ Γ\ \{B\}\ spr\ tql\ where}\<%
 \\
-%
-\>[6]\AgdaField{h}%
-\>[1087I]\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{s}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{S}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{x}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Var}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{q}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{Q}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaField{f}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSymbol{)}\<%
+\>[0]\AgdaComment{\ \ constructor\ \AgdaUnderscore{}◃\AgdaUnderscore{}◃\AgdaUnderscore{}}\<%
 \\
-\>[.][@{}l@{}]\<[1087I]%
-\>[8]\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{SpHom}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{R}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaField{g}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaBound{q}\AgdaSymbol{))}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{L}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaField{f}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaBound{q}\AgdaSymbol{)}\<%
+\>[0]\AgdaComment{\ \ inductive}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-%
-\>[2]\AgdaKeyword{data}\AgdaSpace{}%
-\AgdaDatatype{SpHom}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{ConK}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Sp}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaGeneralizable{B}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{Sp}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaGeneralizable{B}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\AgdaSpace{}%
-\AgdaKeyword{where}\<%
+\>[0]\AgdaComment{\ \ open\ Ne\ spr}\<%
 \\
-\>[2][@{}l@{\AgdaIndent{0}}]%
-\>[4]\AgdaInductiveConstructor{ε}%
-\>[8]\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{SpHom}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{ts}\AgdaSpace{}%
-\AgdaGeneralizable{ts}\<%
+\>[0]\AgdaComment{\ \ open\ Ne\ tql\ renaming\ (S\ to\ T;\ P\ to\ Q;\ R\ to\ L)}\<%
 \\
-%
-\>[4]\AgdaOperator{\AgdaInductiveConstructor{\AgdaUnderscore{},\AgdaUnderscore{}}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{NfHom}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{t}\AgdaSpace{}%
-\AgdaGeneralizable{u}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{SpHom}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{ts}\AgdaSpace{}%
-\AgdaGeneralizable{us}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaDatatype{SpHom}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaGeneralizable{t}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
-\AgdaGeneralizable{ts}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaGeneralizable{u}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
-\AgdaGeneralizable{us}\AgdaSymbol{)}\<%
+\>[0]\AgdaComment{\ \ field}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaFunction{HContHom}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\<%
+\>[0]\AgdaComment{\ \ \ \ f\ :\ S\ →\ T}\<%
 \\
-\>[0]\AgdaFunction{HContHom}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaDatatype{NfHom}\AgdaSpace{}%
-\AgdaInductiveConstructor{•}\<%
+\>[0]\AgdaComment{\ \ \ \ g\ :\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ →\ Q\ x\ (f\ s)\ →\ P\ x\ s}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaComment{\{-\ Semantics\ -\}}\<%
+\>[0]\AgdaComment{\ \ \ \ h\ :\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ (q\ :\ Q\ x\ (f\ s))}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaComment{\{-\ One\ Interpreation\ -\}}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦\AgdaUnderscore{}⟧k}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Kind}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\<%
-\\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaPrimitive{Type}\<%
-\\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaBound{B}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{B}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦\AgdaUnderscore{}⟧c}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{ConK}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type₁}\<%
-\\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaInductiveConstructor{•}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧c}}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaRecord{Lift}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaPrimitive{lsuc}\AgdaSpace{}%
-\AgdaPrimitive{lzero}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaRecord{⊤}\<%
-\\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{▹}}\AgdaSpace{}%
-\AgdaBound{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧c}}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧c}}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{×}}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦\AgdaUnderscore{}⟧v}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Var}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧c}}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\<%
-\\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaInductiveConstructor{vz}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧v}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{as}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
-\AgdaBound{a}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaBound{a}\<%
-\\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaInductiveConstructor{vs}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧v}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{as}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
-\AgdaBound{a}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧v}}\AgdaSpace{}%
-\AgdaBound{as}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦\AgdaUnderscore{}⟧nf}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Nf}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧c}}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦\AgdaUnderscore{}⟧ne}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaRecord{Ne}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧c}}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦\AgdaUnderscore{}⟧sp}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Sp}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaGeneralizable{B}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{Γ}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧c}}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{B}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaInductiveConstructor{lam}\AgdaSpace{}%
-\AgdaBound{t}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧nf}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSpace{}%
-\AgdaBound{a}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{t}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧nf}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{as}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
-\AgdaBound{a}\AgdaSymbol{)}\<%
-\\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaInductiveConstructor{ne}\AgdaSpace{}%
-\AgdaBound{spr}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧nf}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{spr}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧ne}}\AgdaSpace{}%
-\AgdaBound{as}\<%
-\\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦\AgdaUnderscore{}⟧ne}}\AgdaSpace{}%
-\AgdaSymbol{\{}\AgdaBound{Γ}\AgdaSymbol{\}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{S}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{◃}}\AgdaSpace{}%
-\AgdaBound{P}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{◃}}\AgdaSpace{}%
-\AgdaBound{R}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSpace{}%
-\AgdaSymbol{=}\<%
+\>[0]\AgdaComment{\ \ \ \ \ \ →\ SpHom\ Γ\ (R\ x\ s\ (g\ x\ s\ q))\ (L\ x\ (f\ s)\ q)}\<%
 \\
 \>[0][@{}l@{\AgdaIndent{0}}]%
-\>[2]\AgdaFunction{Σ[}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaFunction{∈}\AgdaSpace{}%
-\AgdaBound{S}\AgdaSpace{}%
-\AgdaFunction{]}\AgdaSpace{}%
-\AgdaSymbol{(\{}\AgdaBound{A}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Kind}\AgdaSymbol{\}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{x}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaDatatype{Var}\AgdaSpace{}%
-\AgdaBound{Γ}\AgdaSpace{}%
-\AgdaBound{A}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{p}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaBound{P}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSymbol{)}\<%
+\>[7]\<%
 \\
-%
-\>[2]\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{R}\AgdaSpace{}%
-\AgdaBound{s}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaBound{p}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧sp}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧v}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSymbol{))}\<%
+\>[0]\AgdaComment{data\ SpHom\ where}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaInductiveConstructor{ε}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧sp}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSpace{}%
-\AgdaBound{a}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaBound{a}\<%
+\>[0]\AgdaComment{\ \ ε\ \ \ :\ SpHom\ Γ\ (ε\ \{A\ =\ A\})\ ε}\<%
 \\
-\>[0]\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{t}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{,}}\AgdaSpace{}%
-\AgdaBound{ts}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧sp}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSpace{}%
-\AgdaBound{f}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{ts}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧sp}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaBound{f}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{t}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧nf}}\AgdaSpace{}%
-\AgdaBound{as}\AgdaSymbol{))}\<%
+\>[0]\AgdaComment{\ \ \AgdaUnderscore{},\AgdaUnderscore{}\ :\ NfHom\ Γ\ t\ u\ →\ SpHom\ Γ\ ts\ us\ →\ SpHom\ Γ\ (t\ ,\ ts)\ (u\ ,\ us)}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaOperator{\AgdaFunction{H⟦\AgdaUnderscore{}⟧}}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧k}}\<%
+\>[0]\<%
 \\
-\>[0]\AgdaOperator{\AgdaFunction{H⟦}}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧}}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟦}}\AgdaSpace{}%
-\AgdaBound{x}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧nf}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{lift}\AgdaSpace{}%
-\AgdaInductiveConstructor{tt}\AgdaSymbol{)}\<%
+\>[0]\AgdaComment{HContHom\ :\ HCont\ A\ →\ HCont\ A\ →\ Type₁}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaComment{\{-\ Λ\ Terms\ -\}}\<%
+\>[0]\AgdaComment{HContHom\ =\ NfHom\ •}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaKeyword{postulate}\<%
+\>[0]\<%
 \\
-\>[0][@{}l@{\AgdaIndent{0}}]%
-\>[2]\AgdaPostulate{HW}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaGeneralizable{A}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaGeneralizable{A}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaGeneralizable{A}\<%
+\>[0]\AgdaComment{\{-\ HCont\ A\ forms\ a\ category\ -\}}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaFunction{SigWᶜ}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaSymbol{(((}\AgdaInductiveConstructor{*}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{*}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSymbol{)}\<%
+\>[0]\<%
 \\
-\>[0]\AgdaFunction{SigWᶜ}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaInductiveConstructor{lam}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{lam}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{napp}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{nvar}\AgdaSpace{}%
-\AgdaInductiveConstructor{vz}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{napp}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{nvar}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{vs}\AgdaSpace{}%
-\AgdaInductiveConstructor{vz}\AgdaSymbol{))}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaFunction{nvar}\AgdaSpace{}%
-\AgdaInductiveConstructor{vz}\AgdaSymbol{))))}\<%
+\>[0]\AgdaComment{private\ variable\ vwx\ :\ Ne\ Γ\ A}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaFunction{Wᶜ}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaSymbol{((}\AgdaInductiveConstructor{*}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSymbol{)}\<%
+\>[0]\<%
 \\
-\>[0]\AgdaFunction{Wᶜ}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaPostulate{HW}\AgdaSpace{}%
-\AgdaFunction{SigWᶜ}\<%
+\>[0]\AgdaComment{--\ identity\ and\ composition\ (on\ Ne\ by\ projections,\ so\ that\ they\ also}\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaFunction{W}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaInductiveConstructor{*}\AgdaSpace{}%
-\AgdaOperator{\AgdaInductiveConstructor{⇒}}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaFunction{HCont}\AgdaSpace{}%
-\AgdaInductiveConstructor{*}\<%
+\>[0]\AgdaComment{--\ compute\ on\ neutral\ morphisms)}\<%
 \\
-\>[0]\AgdaFunction{W}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaFunction{napp}\AgdaSpace{}%
-\AgdaFunction{Wᶜ}\<%
+\>[0]\<%
 \\
-%
-\\[\AgdaEmptyExtraSkip]%
-\>[0]\AgdaFunction{W-bad}\AgdaSpace{}%
-\AgdaSymbol{:}\AgdaSpace{}%
-\AgdaSymbol{(}\AgdaPrimitive{Type}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type}\AgdaSymbol{)}\AgdaSpace{}%
-\AgdaSymbol{→}\AgdaSpace{}%
-\AgdaPrimitive{Type}\<%
+\>[0]\AgdaComment{idNf\ :\ (t\ :\ Nf\ Γ\ A)\ →\ NfHom\ Γ\ t\ t}\<%
 \\
-\>[0]\AgdaFunction{W-bad}\AgdaSpace{}%
-\AgdaSymbol{=}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{H⟦}}\AgdaSpace{}%
-\AgdaFunction{Wᶜ}\AgdaSpace{}%
-\AgdaOperator{\AgdaFunction{⟧}}\<%
+\>[0]\AgdaComment{idNe\ :\ (spr\ :\ Ne\ Γ\ B)\ →\ NeHom\ Γ\ spr\ spr}\<%
+\\
+\>[0]\AgdaComment{idSp\ :\ (ts\ :\ Sp\ Γ\ A\ B)\ →\ SpHom\ Γ\ ts\ ts}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{idNf\ (lam\ t)\ \ =\ lam\ (idNf\ t)}\<%
+\\
+\>[0]\AgdaComment{idNf\ (ne\ spr)\ =\ ne\ (idNe\ spr)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{idNe\ spr\ =\ (λ\ s\ →\ s)\ ◃\ (λ\ x\ s\ p\ →\ p)\ ◃\ λ\ x\ s\ p\ →\ idSp\ (Ne.R\ spr\ x\ s\ p)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{idSp\ ε\ \ \ \ \ \ \ \ =\ ε}\<%
+\\
+\>[0]\AgdaComment{idSp\ (t\ ,\ ts)\ =\ idNf\ t\ ,\ idSp\ ts}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{infixr\ 9\ \AgdaUnderscore{}∘nf\AgdaUnderscore{}\ \AgdaUnderscore{}∘ne\AgdaUnderscore{}\ \AgdaUnderscore{}∘sp\AgdaUnderscore{}}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\AgdaUnderscore{}∘nf\AgdaUnderscore{}\ :\ NfHom\ Γ\ u\ w\ →\ NfHom\ Γ\ t\ u\ →\ NfHom\ Γ\ t\ w}\<%
+\\
+\>[0]\AgdaComment{\AgdaUnderscore{}∘ne\AgdaUnderscore{}\ :\ NeHom\ Γ\ tql\ vwx\ →\ NeHom\ Γ\ spr\ tql\ →\ NeHom\ Γ\ spr\ vwx}\<%
+\\
+\>[0]\AgdaComment{\AgdaUnderscore{}∘sp\AgdaUnderscore{}\ :\ SpHom\ Γ\ us\ ws\ →\ SpHom\ Γ\ ts\ us\ →\ SpHom\ Γ\ ts\ ws}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{lam\ m\ ∘nf\ lam\ n\ =\ lam\ (m\ ∘nf\ n)}\<%
+\\
+\>[0]\AgdaComment{ne\ m\ \ ∘nf\ ne\ n\ \ =\ ne\ (m\ ∘ne\ n)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ shapes\ forward,\ positions\ backward,\ spines\ pointwise}\<%
+\\
+\>[0]\AgdaComment{n\ ∘ne\ m\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ (λ\ s\ →\ f\ n\ (f\ m\ s))\ ◃\ (λ\ x\ s\ q\ →\ g\ m\ x\ s\ (g\ n\ x\ (f\ m\ s)\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ ◃\ λ\ x\ s\ q\ →\ h\ n\ x\ (f\ m\ s)\ q\ ∘sp\ h\ m\ x\ s\ (g\ n\ x\ (f\ m\ s)\ q)}\<%
+\\
+\>[0]\AgdaComment{\ \ where\ open\ NeHom}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{ε\ \ \ \ \ \ \ \ ∘sp\ ε\ \ \ \ \ \ \ \ =\ ε}\<%
+\\
+\>[0]\AgdaComment{(m\ ,\ ms)\ ∘sp\ (n\ ,\ ns)\ =\ (m\ ∘nf\ n)\ ,\ (ms\ ∘sp\ ns)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ laws:\ shapes\ and\ positions\ agree\ definitionally,\ spines\ by\ induction}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{idlNf\ :\ (m\ :\ NfHom\ Γ\ t\ u)\ →\ idNf\ u\ ∘nf\ m\ ≡\ m}\<%
+\\
+\>[0]\AgdaComment{idlNe\ :\ (m\ :\ NeHom\ Γ\ spr\ tql)\ →\ idNe\ tql\ ∘ne\ m\ ≡\ m}\<%
+\\
+\>[0]\AgdaComment{idlSp\ :\ (m\ :\ SpHom\ Γ\ ts\ us)\ →\ idSp\ us\ ∘sp\ m\ ≡\ m}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{idlNf\ (lam\ m)\ i\ =\ lam\ (idlNf\ m\ i)}\<%
+\\
+\>[0]\AgdaComment{idlNf\ (ne\ m)\ \ i\ =\ ne\ (idlNe\ m\ i)}\<%
+\\
+\>[0]\AgdaComment{idlNe\ (f\ ◃\ g\ ◃\ h)\ i\ =\ f\ ◃\ g\ ◃\ λ\ x\ s\ q\ →\ idlSp\ (h\ x\ s\ q)\ i}\<%
+\\
+\>[0]\AgdaComment{idlSp\ ε\ \ \ \ \ \ \ \ i\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{idlSp\ (m\ ,\ ms)\ i\ =\ idlNf\ m\ i\ ,\ idlSp\ ms\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{idrNf\ :\ (m\ :\ NfHom\ Γ\ t\ u)\ →\ m\ ∘nf\ idNf\ t\ ≡\ m}\<%
+\\
+\>[0]\AgdaComment{idrNe\ :\ (m\ :\ NeHom\ Γ\ spr\ tql)\ →\ m\ ∘ne\ idNe\ spr\ ≡\ m}\<%
+\\
+\>[0]\AgdaComment{idrSp\ :\ (m\ :\ SpHom\ Γ\ ts\ us)\ →\ m\ ∘sp\ idSp\ ts\ ≡\ m}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{idrNf\ (lam\ m)\ i\ =\ lam\ (idrNf\ m\ i)}\<%
+\\
+\>[0]\AgdaComment{idrNf\ (ne\ m)\ \ i\ =\ ne\ (idrNe\ m\ i)}\<%
+\\
+\>[0]\AgdaComment{idrNe\ (f\ ◃\ g\ ◃\ h)\ i\ =\ f\ ◃\ g\ ◃\ λ\ x\ s\ q\ →\ idrSp\ (h\ x\ s\ q)\ i}\<%
+\\
+\>[0]\AgdaComment{idrSp\ ε\ \ \ \ \ \ \ \ i\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{idrSp\ (m\ ,\ ms)\ i\ =\ idrNf\ m\ i\ ,\ idrSp\ ms\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{assocNf\ :\ \{t′\ :\ Nf\ Γ\ A\}\ (o\ :\ NfHom\ Γ\ u\ w)\ (n\ :\ NfHom\ Γ\ t\ u)\ (m\ :\ NfHom\ Γ\ t′\ t)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ (o\ ∘nf\ n)\ ∘nf\ m\ ≡\ o\ ∘nf\ (n\ ∘nf\ m)}\<%
+\\
+\>[0]\AgdaComment{assocNe\ :\ \{spr\ tql\ vwx\ uvw\ :\ Ne\ Γ\ B\}\ (o\ :\ NeHom\ Γ\ tql\ vwx)\ (n\ :\ NeHom\ Γ\ spr\ tql)\ (m\ :\ NeHom\ Γ\ uvw\ spr)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ (o\ ∘ne\ n)\ ∘ne\ m\ ≡\ o\ ∘ne\ (n\ ∘ne\ m)}\<%
+\\
+\>[0]\AgdaComment{assocSp\ :\ \{ts′\ :\ Sp\ Γ\ A\ B\}\ (o\ :\ SpHom\ Γ\ us\ ws)\ (n\ :\ SpHom\ Γ\ ts\ us)\ (m\ :\ SpHom\ Γ\ ts′\ ts)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ (o\ ∘sp\ n)\ ∘sp\ m\ ≡\ o\ ∘sp\ (n\ ∘sp\ m)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{assocNf\ (lam\ o)\ (lam\ n)\ (lam\ m)\ i\ =\ lam\ (assocNf\ o\ n\ m\ i)}\<%
+\\
+\>[0]\AgdaComment{assocNf\ (ne\ o)\ \ (ne\ n)\ \ (ne\ m)\ \ i\ =\ ne\ (assocNe\ o\ n\ m\ i)}\<%
+\\
+\>[0]\AgdaComment{assocNe\ (f''\ ◃\ g''\ ◃\ h'')\ (f'\ ◃\ g'\ ◃\ h')\ (f\ ◃\ g\ ◃\ h)\ i\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ (λ\ s\ →\ f''\ (f'\ (f\ s)))\ ◃\ (λ\ x\ s\ q\ →\ g\ x\ s\ (g'\ x\ (f\ s)\ (g''\ x\ (f'\ (f\ s))\ q)))\ ◃\ λ\ x\ s\ q\ →}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ assocSp\ (h''\ x\ (f'\ (f\ s))\ q)\ (h'\ x\ (f\ s)\ (g''\ x\ (f'\ (f\ s))\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ (h\ x\ s\ (g'\ x\ (f\ s)\ (g''\ x\ (f'\ (f\ s))\ q)))\ i}\<%
+\\
+\>[0]\AgdaComment{assocSp\ ε\ \ \ \ \ \ \ \ ε\ \ \ \ \ \ \ \ ε\ \ \ \ \ \ \ \ i\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{assocSp\ (o\ ,\ os)\ (n\ ,\ ns)\ (m\ ,\ ms)\ i\ =\ assocNf\ o\ n\ m\ i\ ,\ assocSp\ os\ ns\ ms\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{record\ Category\ :\ Type₂\ where}\<%
+\\
+\>[0]\AgdaComment{\ \ field}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ Ob\ \ \ \ :\ Type₁}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ Hom\ \ \ :\ Ob\ →\ Ob\ →\ Type₁}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ idC\ \ \ :\ (a\ :\ Ob)\ →\ Hom\ a\ a}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \AgdaUnderscore{}∘C\AgdaUnderscore{}\ \ :\ \{a\ b\ c\ :\ Ob\}\ →\ Hom\ b\ c\ →\ Hom\ a\ b\ →\ Hom\ a\ c}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ idl\ \ \ :\ \{a\ b\ :\ Ob\}\ (m\ :\ Hom\ a\ b)\ →\ idC\ b\ ∘C\ m\ ≡\ m}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ idr\ \ \ :\ \{a\ b\ :\ Ob\}\ (m\ :\ Hom\ a\ b)\ →\ m\ ∘C\ idC\ a\ ≡\ m}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ assoc\ :\ \{a\ b\ c\ d\ :\ Ob\}\ (o\ :\ Hom\ c\ d)\ (n\ :\ Hom\ b\ c)\ (m\ :\ Hom\ a\ b)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ →\ (o\ ∘C\ n)\ ∘C\ m\ ≡\ o\ ∘C\ (n\ ∘C\ m)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{HContCat\ :\ Kind\ →\ Category}\<%
+\\
+\>[0]\AgdaComment{HContCat\ A\ =\ record}\<%
+\\
+\>[0]\AgdaComment{\ \ \{\ Ob\ =\ HCont\ A\ ;\ Hom\ =\ HContHom\ ;\ idC\ =\ idNf\ ;\ \AgdaUnderscore{}∘C\AgdaUnderscore{}\ =\ \AgdaUnderscore{}∘nf\AgdaUnderscore{}}\<%
+\\
+\>[0]\AgdaComment{\ \ ;\ idl\ =\ idlNf\ ;\ idr\ =\ idrNf\ ;\ assoc\ =\ assocNf\ \}}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ NeHoms\ with\ the\ same\ shape\ map\ are\ equal\ if\ their\ position\ and\ spine}\<%
+\\
+\>[0]\AgdaComment{--\ maps\ agree\ pointwise;\ pairing\ them\ up\ lets\ the\ spine's\ type\ follow\ g}\<%
+\\
+\>[0]\AgdaComment{module\ \AgdaUnderscore{}\ \{Γ\ B\}\ \{spr\ tql\ :\ Ne\ Γ\ B\}\ where}\<%
+\\
+\>[0]\AgdaComment{\ \ open\ Ne\ spr}\<%
+\\
+\>[0]\AgdaComment{\ \ open\ Ne\ tql\ renaming\ (S\ to\ T;\ P\ to\ Q;\ R\ to\ L)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ NeHom≡\ :\ \{f\ :\ S\ →\ T\}\ \{g\ g'\ :\ \{A\ :\ Kind\}\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ →\ Q\ x\ (f\ s)\ →\ P\ x\ s\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ →\ \{h\ \ :\ \{A\ :\ Kind\}\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ (q\ :\ Q\ x\ (f\ s))\ →\ SpHom\ Γ\ (R\ x\ s\ (g\ \ x\ s\ q))\ (L\ x\ (f\ s)\ q)\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ →\ \{h'\ :\ \{A\ :\ Kind\}\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ (q\ :\ Q\ x\ (f\ s))\ →\ SpHom\ Γ\ (R\ x\ s\ (g'\ x\ s\ q))\ (L\ x\ (f\ s)\ q)\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ →\ (\{A\ :\ Kind\}\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ (q\ :\ Q\ x\ (f\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ \AgdaUnderscore{}≡\AgdaUnderscore{}\ \{A\ =\ Σ[\ p\ ∈\ P\ x\ s\ ]\ SpHom\ Γ\ (R\ x\ s\ p)\ (L\ x\ (f\ s)\ q)\}\ (g\ x\ s\ q\ ,\ h\ x\ s\ q)\ (g'\ x\ s\ q\ ,\ h'\ x\ s\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ →\ \AgdaUnderscore{}≡\AgdaUnderscore{}\ \{A\ =\ NeHom\ Γ\ spr\ tql\}\ (f\ ◃\ g\ ◃\ h)\ (f\ ◃\ g'\ ◃\ h')}\<%
+\\
+\>[0]\AgdaComment{\ \ NeHom≡\ \{f\ =\ f\}\ e\ i\ =\ f\ ◃\ (λ\ x\ s\ q\ →\ proj₁\ (e\ x\ s\ q\ i))\ ◃\ (λ\ x\ s\ q\ →\ proj₂\ (e\ x\ s\ q\ i))}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\{-\ napp\ H\ is\ a\ functor\ -\}}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ weakening\ of\ morphisms}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wkNfH\ :\ (x\ :\ Var\ Γ\ A)\ \{t\ t'\ :\ Nf\ (Γ\ -\ x)\ B\}\ →\ NfHom\ (Γ\ -\ x)\ t\ t'\ →\ NfHom\ Γ\ (wkNf\ x\ t)\ (wkNf\ x\ t')}\<%
+\\
+\>[0]\AgdaComment{wkNeH\ :\ (x\ :\ Var\ Γ\ A)\ \{spr\ tql\ :\ Ne\ (Γ\ -\ x)\ B\}\ →\ NeHom\ (Γ\ -\ x)\ spr\ tql\ →\ NeHom\ Γ\ (wkNe\ x\ spr)\ (wkNe\ x\ tql)}\<%
+\\
+\>[0]\AgdaComment{wkSpH\ :\ (x\ :\ Var\ Γ\ A)\ \{ts\ ts'\ :\ Sp\ (Γ\ -\ x)\ B\ C\}\ →\ SpHom\ (Γ\ -\ x)\ ts\ ts'\ →\ SpHom\ Γ\ (wkSp\ x\ ts)\ (wkSp\ x\ ts')}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wkNfH\ x\ (lam\ m)\ =\ lam\ (wkNfH\ (vs\ x)\ m)}\<%
+\\
+\>[0]\AgdaComment{wkNfH\ x\ (ne\ m)\ \ =\ ne\ (wkNeH\ x\ m)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wkNeH\ \{Γ\}\ x\ \{S\ ◃\ P\ ◃\ R\}\ \{T\ ◃\ Q\ ◃\ L\}\ (f\ ◃\ g\ ◃\ h)\ =\ f\ ◃\ g′\ ◃\ h′}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ N\ \ =\ wkNe\ x\ (S\ ◃\ P\ ◃\ R)}\<%
+\\
+\>[0]\AgdaComment{\ \ N'\ =\ wkNe\ x\ (T\ ◃\ Q\ ◃\ L)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ g′\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ Γ\ C)\ (s\ :\ S)\ →\ N'\ .Ne.P\ y\ (f\ s)\ →\ N\ .Ne.P\ y\ s}\<%
+\\
+\>[0]\AgdaComment{\ \ g′\ y\ s\ q\ with\ eq\ x\ y}\<%
+\\
+\>[0]\AgdaComment{\ \ ...\ |\ diff\ .x\ y′\ =\ g\ y′\ s\ q}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ h′\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ Γ\ C)\ (s\ :\ S)\ (q\ :\ N'\ .Ne.P\ y\ (f\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ SpHom\ Γ\ (N\ .Ne.R\ y\ s\ (g′\ y\ s\ q))\ (N'\ .Ne.R\ y\ (f\ s)\ q)}\<%
+\\
+\>[0]\AgdaComment{\ \ h′\ y\ s\ q\ with\ eq\ x\ y}\<%
+\\
+\>[0]\AgdaComment{\ \ ...\ |\ diff\ .x\ y′\ =\ wkSpH\ x\ (h\ y′\ s\ q)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wkSpH\ x\ ε\ \ \ \ \ \ \ \ =\ ε}\<%
+\\
+\>[0]\AgdaComment{wkSpH\ x\ (m\ ,\ ms)\ =\ wkNfH\ x\ m\ ,\ wkSpH\ x\ ms}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ substitution,\ functorial\ in\ the\ term\ and\ in\ the\ substituted\ term}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{enH\ :\ \{t\ t'\ :\ Nf\ Γ\ *\}\ →\ NfHom\ Γ\ t\ t'\ →\ NeHom\ Γ\ (en\ t)\ (en\ t')}\<%
+\\
+\>[0]\AgdaComment{enH\ (ne\ m)\ =\ m}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ the\ neutral\ case,\ given\ the\ morphisms\ V\ at\ the\ occurrences\ of\ x}\<%
+\\
+\>[0]\AgdaComment{--\ and\ W\ at\ the\ other\ variables}\<%
+\\
+\>[0]\AgdaComment{subNe\ :\ (x\ :\ Var\ Γ\ A)\ (u\ u'\ :\ Nf\ (Γ\ -\ x)\ A)\ (spr\ tql\ :\ Ne\ Γ\ *)}\<%
+\\
+\>[0]\AgdaComment{\ \ (f\ :\ Ne.S\ spr\ →\ Ne.S\ tql)}\<%
+\\
+\>[0]\AgdaComment{\ \ (g\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ Γ\ C)\ (s\ :\ Ne.S\ spr)\ →\ Ne.P\ tql\ y\ (f\ s)\ →\ Ne.P\ spr\ y\ s)}\<%
+\\
+\>[0]\AgdaComment{\ \ (V\ :\ (s\ :\ Ne.S\ spr)\ (q\ :\ Ne.P\ tql\ x\ (f\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ NeHom\ (Γ\ -\ x)\ (en\ (u\ \ ◇\ (Ne.R\ spr\ x\ s\ (g\ x\ s\ q)\ <\ x\ :=\ u\ \ >)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (en\ (u'\ ◇\ (Ne.R\ tql\ x\ (f\ s)\ q\ \ \ \ \ <\ x\ :=\ u'\ >))))}\<%
+\\
+\>[0]\AgdaComment{\ \ (W\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ (Γ\ -\ x)\ C)\ (s\ :\ Ne.S\ spr)\ (q\ :\ Ne.P\ tql\ (wkv\ x\ y)\ (f\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ SpHom\ (Γ\ -\ x)\ (Ne.R\ spr\ (wkv\ x\ y)\ s\ (g\ (wkv\ x\ y)\ s\ q)\ <\ x\ :=\ u\ \ >)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (Ne.R\ tql\ (wkv\ x\ y)\ (f\ s)\ q\ \ \ \ \ \ \ \ \ \ \ \ \ \ <\ x\ :=\ u'\ >))}\<%
+\\
+\>[0]\AgdaComment{\ \ →\ NeHom\ (Γ\ -\ x)\ (en\ (ne\ spr\ [\ x\ :=\ u\ ]))\ (en\ (ne\ tql\ [\ x\ :=\ u'\ ]))}\<%
+\\
+\>[0]\AgdaComment{subNe\ \{Γ\}\ x\ u\ u'\ (S\ ◃\ P\ ◃\ R)\ (T\ ◃\ Q\ ◃\ L)\ f\ g\ V\ W\ =\ f₁\ ◃\ g₁\ ◃\ h₁}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ N\ \ =\ en\ (ne\ (S\ ◃\ P\ ◃\ R)\ [\ x\ :=\ u\ ])}\<%
+\\
+\>[0]\AgdaComment{\ \ N'\ =\ en\ (ne\ (T\ ◃\ Q\ ◃\ L)\ [\ x\ :=\ u'\ ])}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ f₁\ :\ N\ .Ne.S\ →\ N'\ .Ne.S}\<%
+\\
+\>[0]\AgdaComment{\ \ f₁\ (s\ ,\ k)\ =\ f\ s\ ,\ λ\ q\ →\ V\ s\ q\ .NeHom.f\ (k\ (g\ x\ s\ q))}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ g₁\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ (Γ\ -\ x)\ C)\ (s\ :\ N\ .Ne.S)\ →\ N'\ .Ne.P\ y\ (f₁\ s)\ →\ N\ .Ne.P\ y\ s}\<%
+\\
+\>[0]\AgdaComment{\ \ g₁\ y\ (s\ ,\ k)\ (inj₁\ q)\ \ \ \ \ \ \ \ =\ inj₁\ (g\ (wkv\ x\ y)\ s\ q)}\<%
+\\
+\>[0]\AgdaComment{\ \ g₁\ y\ (s\ ,\ k)\ (inj₂\ (q\ ,\ q'))\ =\ inj₂\ (g\ x\ s\ q\ ,\ V\ s\ q\ .NeHom.g\ y\ (k\ (g\ x\ s\ q))\ q')}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ h₁\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ (Γ\ -\ x)\ C)\ (s\ :\ N\ .Ne.S)\ (q\ :\ N'\ .Ne.P\ y\ (f₁\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ SpHom\ (Γ\ -\ x)\ (N\ .Ne.R\ y\ s\ (g₁\ y\ s\ q))\ (N'\ .Ne.R\ y\ (f₁\ s)\ q)}\<%
+\\
+\>[0]\AgdaComment{\ \ h₁\ y\ (s\ ,\ k)\ (inj₁\ q)\ \ \ \ \ \ \ \ =\ W\ y\ s\ q}\<%
+\\
+\>[0]\AgdaComment{\ \ h₁\ y\ (s\ ,\ k)\ (inj₂\ (q\ ,\ q'))\ =\ V\ s\ q\ .NeHom.h\ y\ (k\ (g\ x\ s\ q))\ q'}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{subNfH\ :\ \{t\ t'\ :\ Nf\ Γ\ B\}\ →\ NfHom\ Γ\ t\ t'\ →\ (x\ :\ Var\ Γ\ A)\ \{u\ u'\ :\ Nf\ (Γ\ -\ x)\ A\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ NfHom\ (Γ\ -\ x)\ u\ u'\ →\ NfHom\ (Γ\ -\ x)\ (t\ [\ x\ :=\ u\ ])\ (t'\ [\ x\ :=\ u'\ ])}\<%
+\\
+\>[0]\AgdaComment{subSpH\ :\ \{ts\ ts'\ :\ Sp\ Γ\ B\ C\}\ →\ SpHom\ Γ\ ts\ ts'\ →\ (x\ :\ Var\ Γ\ A)\ \{u\ u'\ :\ Nf\ (Γ\ -\ x)\ A\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ NfHom\ (Γ\ -\ x)\ u\ u'\ →\ SpHom\ (Γ\ -\ x)\ (ts\ <\ x\ :=\ u\ >)\ (ts'\ <\ x\ :=\ u'\ >)}\<%
+\\
+\>[0]\AgdaComment{nappH\ \ :\ \{t\ t'\ :\ Nf\ Γ\ (A\ ⇒\ B)\}\ \{u\ u'\ :\ Nf\ Γ\ A\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ NfHom\ Γ\ t\ t'\ →\ NfHom\ Γ\ u\ u'\ →\ NfHom\ Γ\ (napp\ t\ u)\ (napp\ t'\ u')}\<%
+\\
+\>[0]\AgdaComment{◇H\ \ \ \ \ :\ \{t\ t'\ :\ Nf\ Γ\ A\}\ \{ts\ ts'\ :\ Sp\ Γ\ A\ B\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ NfHom\ Γ\ t\ t'\ →\ SpHom\ Γ\ ts\ ts'\ →\ NfHom\ Γ\ (t\ ◇\ ts)\ (t'\ ◇\ ts')}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{subNfH\ (lam\ m)\ x\ mu\ =\ lam\ (subNfH\ m\ (vs\ x)\ (wkNfH\ vz\ mu))}\<%
+\\
+\>[0]\AgdaComment{subNfH\ \{t\ =\ ne\ spr\}\ \{ne\ tql\}\ (ne\ (f\ ◃\ g\ ◃\ h))\ x\ \{u\}\ \{u'\}\ mu\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ ne\ (subNe\ x\ u\ u'\ spr\ tql\ f\ g}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ (λ\ s\ q\ →\ enH\ (◇H\ mu\ (subSpH\ (h\ x\ s\ q)\ x\ mu)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ (λ\ y\ s\ q\ →\ subSpH\ (h\ (wkv\ x\ y)\ s\ q)\ x\ mu))}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{subSpH\ ε\ \ \ \ \ \ \ \ x\ mu\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{subSpH\ (m\ ,\ ms)\ x\ mu\ =\ subNfH\ m\ x\ mu\ ,\ subSpH\ ms\ x\ mu}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{nappH\ (lam\ m)\ mu\ =\ subNfH\ m\ vz\ mu}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{◇H\ m\ ε\ \ \ \ \ \ \ \ =\ m}\<%
+\\
+\>[0]\AgdaComment{◇H\ m\ (n\ ,\ ns)\ =\ ◇H\ (nappH\ m\ n)\ ns}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ the\ functor\ napp\ H\ :\ Nf\ Γ\ A\ →\ Nf\ Γ\ B}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{napp₁\ :\ (H\ :\ Nf\ Γ\ (A\ ⇒\ B))\ \{u\ u'\ :\ Nf\ Γ\ A\}\ →\ NfHom\ Γ\ u\ u'\ →\ NfHom\ Γ\ (napp\ H\ u)\ (napp\ H\ u')}\<%
+\\
+\>[0]\AgdaComment{napp₁\ H\ m\ =\ nappH\ (idNf\ H)\ m}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\{-\ the\ functor\ laws\ -\}}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ weakening}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-idNf\ :\ (x\ :\ Var\ Γ\ A)\ (t\ :\ Nf\ (Γ\ -\ x)\ B)\ →\ wkNfH\ x\ (idNf\ t)\ ≡\ idNf\ (wkNf\ x\ t)}\<%
+\\
+\>[0]\AgdaComment{wk-idNe\ :\ (x\ :\ Var\ Γ\ A)\ (spr\ :\ Ne\ (Γ\ -\ x)\ B)\ →\ wkNeH\ x\ (idNe\ spr)\ ≡\ idNe\ (wkNe\ x\ spr)}\<%
+\\
+\>[0]\AgdaComment{wk-idSp\ :\ (x\ :\ Var\ Γ\ A)\ (ts\ :\ Sp\ (Γ\ -\ x)\ B\ C)\ →\ wkSpH\ x\ (idSp\ ts)\ ≡\ idSp\ (wkSp\ x\ ts)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-idNf\ x\ (lam\ t)\ \ i\ =\ lam\ (wk-idNf\ (vs\ x)\ t\ i)}\<%
+\\
+\>[0]\AgdaComment{wk-idNf\ x\ (ne\ spr)\ i\ =\ ne\ (wk-idNe\ x\ spr\ i)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-idNe\ \{Γ\}\ x\ (S\ ◃\ P\ ◃\ R)\ =\ NeHom≡\ pt}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ N\ =\ wkNe\ x\ (S\ ◃\ P\ ◃\ R)}\<%
+\\
+\>[0]\AgdaComment{\ \ M\ =\ wkNeH\ x\ (idNe\ (S\ ◃\ P\ ◃\ R))}\<%
+\\
+\>[0]\AgdaComment{\ \ pt\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ Γ\ C)\ (s\ :\ S)\ (q\ :\ N\ .Ne.P\ y\ s)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ \AgdaUnderscore{}≡\AgdaUnderscore{}\ \{A\ =\ Σ[\ p\ ∈\ N\ .Ne.P\ y\ s\ ]\ SpHom\ Γ\ (N\ .Ne.R\ y\ s\ p)\ (N\ .Ne.R\ y\ s\ q)\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ (M\ .NeHom.g\ y\ s\ q\ ,\ M\ .NeHom.h\ y\ s\ q)\ (q\ ,\ idSp\ (N\ .Ne.R\ y\ s\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ pt\ y\ s\ q\ with\ eq\ x\ y}\<%
+\\
+\>[0]\AgdaComment{\ \ ...\ |\ diff\ .x\ y′\ =\ λ\ i\ →\ q\ ,\ wk-idSp\ x\ (R\ y′\ s\ q)\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-idSp\ x\ ε\ \ \ \ \ \ \ \ i\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{wk-idSp\ x\ (t\ ,\ ts)\ i\ =\ wk-idNf\ x\ t\ i\ ,\ wk-idSp\ x\ ts\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-∘Nf\ :\ (x\ :\ Var\ Γ\ A)\ \{t\ t'\ t''\ :\ Nf\ (Γ\ -\ x)\ B\}\ (m'\ :\ NfHom\ (Γ\ -\ x)\ t'\ t'')\ (m\ :\ NfHom\ (Γ\ -\ x)\ t\ t')}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ wkNfH\ x\ (m'\ ∘nf\ m)\ ≡\ wkNfH\ x\ m'\ ∘nf\ wkNfH\ x\ m}\<%
+\\
+\>[0]\AgdaComment{wk-∘Ne\ :\ (x\ :\ Var\ Γ\ A)\ \{spr\ tql\ vwx\ :\ Ne\ (Γ\ -\ x)\ B\}\ (m'\ :\ NeHom\ (Γ\ -\ x)\ tql\ vwx)\ (m\ :\ NeHom\ (Γ\ -\ x)\ spr\ tql)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ wkNeH\ x\ (m'\ ∘ne\ m)\ ≡\ wkNeH\ x\ m'\ ∘ne\ wkNeH\ x\ m}\<%
+\\
+\>[0]\AgdaComment{wk-∘Sp\ :\ (x\ :\ Var\ Γ\ A)\ \{ts\ ts'\ ts''\ :\ Sp\ (Γ\ -\ x)\ B\ C\}\ (m'\ :\ SpHom\ (Γ\ -\ x)\ ts'\ ts'')\ (m\ :\ SpHom\ (Γ\ -\ x)\ ts\ ts')}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ →\ wkSpH\ x\ (m'\ ∘sp\ m)\ ≡\ wkSpH\ x\ m'\ ∘sp\ wkSpH\ x\ m}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-∘Nf\ x\ (lam\ m')\ (lam\ m)\ i\ =\ lam\ (wk-∘Nf\ (vs\ x)\ m'\ m\ i)}\<%
+\\
+\>[0]\AgdaComment{wk-∘Nf\ x\ (ne\ m')\ \ (ne\ m)\ \ i\ =\ ne\ (wk-∘Ne\ x\ m'\ m\ i)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-∘Ne\ \{Γ\}\ x\ \{spr@(S\ ◃\ \AgdaUnderscore{}\ ◃\ \AgdaUnderscore{})\}\ \{\AgdaUnderscore{}\ ◃\ \AgdaUnderscore{}\ ◃\ \AgdaUnderscore{}\}\ \{wmv@(\AgdaUnderscore{}\ ◃\ \AgdaUnderscore{}\ ◃\ \AgdaUnderscore{})\}\ m'@(f'\ ◃\ g'\ ◃\ h')\ m@(f\ ◃\ g\ ◃\ h)\ =\ NeHom≡\ pt}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ N\ \ =\ wkNe\ x\ spr}\<%
+\\
+\>[0]\AgdaComment{\ \ N''\ =\ wkNe\ x\ wmv}\<%
+\\
+\>[0]\AgdaComment{\ \ M\ \ =\ wkNeH\ x\ (m'\ ∘ne\ m)}\<%
+\\
+\>[0]\AgdaComment{\ \ M₂\ =\ wkNeH\ x\ m'\ ∘ne\ wkNeH\ x\ m}\<%
+\\
+\>[0]\AgdaComment{\ \ pt\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ Γ\ C)\ (s\ :\ S)\ (q\ :\ N''\ .Ne.P\ y\ (f'\ (f\ s)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ \AgdaUnderscore{}≡\AgdaUnderscore{}\ \{A\ =\ Σ[\ p\ ∈\ N\ .Ne.P\ y\ s\ ]\ SpHom\ Γ\ (N\ .Ne.R\ y\ s\ p)\ (N''\ .Ne.R\ y\ (f'\ (f\ s))\ q)\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ (M\ .NeHom.g\ y\ s\ q\ ,\ M\ .NeHom.h\ y\ s\ q)\ (M₂\ .NeHom.g\ y\ s\ q\ ,\ M₂\ .NeHom.h\ y\ s\ q)}\<%
+\\
+\>[0]\AgdaComment{\ \ pt\ y\ s\ q\ with\ eq\ x\ y}\<%
+\\
+\>[0]\AgdaComment{\ \ ...\ |\ diff\ .x\ y′\ =\ λ\ i\ →\ g\ y′\ s\ (g'\ y′\ (f\ s)\ q)\ ,\ wk-∘Sp\ x\ (h'\ y′\ (f\ s)\ q)\ (h\ y′\ s\ (g'\ y′\ (f\ s)\ q))\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{wk-∘Sp\ x\ ε\ \ \ \ \ \ \ \ \ \ ε\ \ \ \ \ \ \ \ i\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{wk-∘Sp\ x\ (m'\ ,\ ms')\ (m\ ,\ ms)\ i\ =\ wk-∘Nf\ x\ m'\ m\ i\ ,\ wk-∘Sp\ x\ ms'\ ms\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ en}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{en-id\ :\ (t\ :\ Nf\ Γ\ *)\ →\ enH\ (idNf\ t)\ ≡\ idNe\ (en\ t)}\<%
+\\
+\>[0]\AgdaComment{en-id\ (ne\ spr)\ =\ refl}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{en-∘\ :\ \{t\ t'\ t''\ :\ Nf\ Γ\ *\}\ (m'\ :\ NfHom\ Γ\ t'\ t'')\ (m\ :\ NfHom\ Γ\ t\ t')\ →\ enH\ (m'\ ∘nf\ m)\ ≡\ enH\ m'\ ∘ne\ enH\ m}\<%
+\\
+\>[0]\AgdaComment{en-∘\ (ne\ m')\ (ne\ m)\ =\ refl}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ the\ neutral\ case:\ identities\ and\ composites\ of\ V\ and\ W\ give}\<%
+\\
+\>[0]\AgdaComment{--\ identities\ and\ composites,\ case\ by\ case\ definitionally}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{subNe-id\ :\ (x\ :\ Var\ Γ\ A)\ (u\ :\ Nf\ (Γ\ -\ x)\ A)\ (spr\ :\ Ne\ Γ\ *)}\<%
+\\
+\>[0]\AgdaComment{\ \ →\ subNe\ x\ u\ u\ spr\ spr\ (λ\ s\ →\ s)\ (λ\ y\ s\ q\ →\ q)\ (λ\ s\ q\ →\ idNe\ \AgdaUnderscore{})\ (λ\ y\ s\ q\ →\ idSp\ \AgdaUnderscore{})}\<%
+\\
+\>[0]\AgdaComment{\ \ ≡\ idNe\ (en\ (ne\ spr\ [\ x\ :=\ u\ ]))}\<%
+\\
+\>[0]\AgdaComment{subNe-id\ x\ u\ (S\ ◃\ P\ ◃\ R)\ =\ NeHom≡\ λ\ \{\ y\ s\ (inj₁\ q)\ →\ refl\ ;\ y\ s\ (inj₂\ q)\ →\ refl\ \}}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{subNe-∘\ :\ (x\ :\ Var\ Γ\ A)\ (u\ u'\ u''\ :\ Nf\ (Γ\ -\ x)\ A)\ (spr\ tql\ wmv\ :\ Ne\ Γ\ *)}\<%
+\\
+\>[0]\AgdaComment{\ \ (f\ :\ Ne.S\ spr\ →\ Ne.S\ tql)\ (g\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ Γ\ C)\ (s\ :\ Ne.S\ spr)\ →\ Ne.P\ tql\ y\ (f\ s)\ →\ Ne.P\ spr\ y\ s)}\<%
+\\
+\>[0]\AgdaComment{\ \ (f'\ :\ Ne.S\ tql\ →\ Ne.S\ wmv)\ (g'\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ Γ\ C)\ (s\ :\ Ne.S\ tql)\ →\ Ne.P\ wmv\ y\ (f'\ s)\ →\ Ne.P\ tql\ y\ s)}\<%
+\\
+\>[0]\AgdaComment{\ \ (V\ :\ (s\ :\ Ne.S\ spr)\ (q\ :\ Ne.P\ tql\ x\ (f\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ NeHom\ (Γ\ -\ x)\ (en\ (u\ ◇\ (Ne.R\ spr\ x\ s\ (g\ x\ s\ q)\ <\ x\ :=\ u\ >)))\ (en\ (u'\ ◇\ (Ne.R\ tql\ x\ (f\ s)\ q\ <\ x\ :=\ u'\ >))))}\<%
+\\
+\>[0]\AgdaComment{\ \ (W\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ (Γ\ -\ x)\ C)\ (s\ :\ Ne.S\ spr)\ (q\ :\ Ne.P\ tql\ (wkv\ x\ y)\ (f\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ SpHom\ (Γ\ -\ x)\ (Ne.R\ spr\ (wkv\ x\ y)\ s\ (g\ (wkv\ x\ y)\ s\ q)\ <\ x\ :=\ u\ >)\ (Ne.R\ tql\ (wkv\ x\ y)\ (f\ s)\ q\ <\ x\ :=\ u'\ >))}\<%
+\\
+\>[0]\AgdaComment{\ \ (V'\ :\ (s\ :\ Ne.S\ tql)\ (q\ :\ Ne.P\ wmv\ x\ (f'\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ NeHom\ (Γ\ -\ x)\ (en\ (u'\ ◇\ (Ne.R\ tql\ x\ s\ (g'\ x\ s\ q)\ <\ x\ :=\ u'\ >)))\ (en\ (u''\ ◇\ (Ne.R\ wmv\ x\ (f'\ s)\ q\ <\ x\ :=\ u''\ >))))}\<%
+\\
+\>[0]\AgdaComment{\ \ (W'\ :\ \{C\ :\ Kind\}\ (y\ :\ Var\ (Γ\ -\ x)\ C)\ (s\ :\ Ne.S\ tql)\ (q\ :\ Ne.P\ wmv\ (wkv\ x\ y)\ (f'\ s))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ SpHom\ (Γ\ -\ x)\ (Ne.R\ tql\ (wkv\ x\ y)\ s\ (g'\ (wkv\ x\ y)\ s\ q)\ <\ x\ :=\ u'\ >)\ (Ne.R\ wmv\ (wkv\ x\ y)\ (f'\ s)\ q\ <\ x\ :=\ u''\ >))}\<%
+\\
+\>[0]\AgdaComment{\ \ →\ subNe\ x\ u\ u''\ spr\ wmv\ (λ\ s\ →\ f'\ (f\ s))\ (λ\ y\ s\ q\ →\ g\ y\ s\ (g'\ y\ (f\ s)\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ (λ\ s\ q\ →\ V'\ (f\ s)\ q\ ∘ne\ V\ s\ (g'\ x\ (f\ s)\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ (λ\ y\ s\ q\ →\ W'\ y\ (f\ s)\ q\ ∘sp\ W\ y\ s\ (g'\ (wkv\ x\ y)\ (f\ s)\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ ≡\ subNe\ x\ u'\ u''\ tql\ wmv\ f'\ g'\ V'\ W'\ ∘ne\ subNe\ x\ u\ u'\ spr\ tql\ f\ g\ V\ W}\<%
+\\
+\>[0]\AgdaComment{subNe-∘\ x\ u\ u'\ u''\ (\AgdaUnderscore{}\ ◃\ \AgdaUnderscore{}\ ◃\ \AgdaUnderscore{})\ (\AgdaUnderscore{}\ ◃\ \AgdaUnderscore{}\ ◃\ \AgdaUnderscore{})\ (\AgdaUnderscore{}\ ◃\ \AgdaUnderscore{}\ ◃\ \AgdaUnderscore{})\ f\ g\ f'\ g'\ V\ W\ V'\ W'\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ NeHom≡\ λ\ \{\ y\ s\ (inj₁\ q)\ →\ refl\ ;\ y\ s\ (inj₂\ q)\ →\ refl\ \}}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ substitution\ preserves\ identities}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{sub-idNf\ :\ (t\ :\ Nf\ Γ\ B)\ (x\ :\ Var\ Γ\ A)\ (u\ :\ Nf\ (Γ\ -\ x)\ A)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ →\ subNfH\ (idNf\ t)\ x\ (idNf\ u)\ ≡\ idNf\ (t\ [\ x\ :=\ u\ ])}\<%
+\\
+\>[0]\AgdaComment{sub-idSp\ :\ (ts\ :\ Sp\ Γ\ B\ C)\ (x\ :\ Var\ Γ\ A)\ (u\ :\ Nf\ (Γ\ -\ x)\ A)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ →\ subSpH\ (idSp\ ts)\ x\ (idNf\ u)\ ≡\ idSp\ (ts\ <\ x\ :=\ u\ >)}\<%
+\\
+\>[0]\AgdaComment{napp-id\ \ :\ (t\ :\ Nf\ Γ\ (A\ ⇒\ B))\ (u\ :\ Nf\ Γ\ A)\ →\ nappH\ (idNf\ t)\ (idNf\ u)\ ≡\ idNf\ (napp\ t\ u)}\<%
+\\
+\>[0]\AgdaComment{◇-id\ \ \ \ \ :\ (t\ :\ Nf\ Γ\ A)\ (ts\ :\ Sp\ Γ\ A\ B)\ →\ ◇H\ (idNf\ t)\ (idSp\ ts)\ ≡\ idNf\ (t\ ◇\ ts)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{sub-idNf\ (lam\ t)\ x\ u\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ (λ\ i\ →\ lam\ (subNfH\ (idNf\ t)\ (vs\ x)\ (wk-idNf\ vz\ u\ i)))\ ∙\ (λ\ i\ →\ lam\ (sub-idNf\ t\ (vs\ x)\ (wkNf\ vz\ u)\ i))}\<%
+\\
+\>[0]\AgdaComment{sub-idNf\ (ne\ spr@(S\ ◃\ P\ ◃\ R))\ x\ u\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ (λ\ i\ →\ ne\ (subNe\ x\ u\ u\ spr\ spr\ (λ\ s\ →\ s)\ (λ\ y\ s\ q\ →\ q)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (λ\ s\ q\ →\ V≡\ s\ q\ i)\ (λ\ y\ s\ q\ →\ sub-idSp\ (R\ (wkv\ x\ y)\ s\ q)\ x\ u\ i)))}\<%
+\\
+\>[0]\AgdaComment{\ \ ∙\ (λ\ i\ →\ ne\ (subNe-id\ x\ u\ spr\ i))}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ V≡\ :\ (s\ :\ S)\ (q\ :\ P\ x\ s)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ enH\ (◇H\ (idNf\ u)\ (subSpH\ (idSp\ (R\ x\ s\ q))\ x\ (idNf\ u)))\ ≡\ idNe\ (en\ (u\ ◇\ (R\ x\ s\ q\ <\ x\ :=\ u\ >)))}\<%
+\\
+\>[0]\AgdaComment{\ \ V≡\ s\ q\ =\ (λ\ i\ →\ enH\ (◇H\ (idNf\ u)\ (sub-idSp\ (R\ x\ s\ q)\ x\ u\ i)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ ∙\ (λ\ i\ →\ enH\ (◇-id\ u\ (R\ x\ s\ q\ <\ x\ :=\ u\ >)\ i))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ ∙\ en-id\ (u\ ◇\ (R\ x\ s\ q\ <\ x\ :=\ u\ >))}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{sub-idSp\ ε\ \ \ \ \ \ \ \ x\ u\ i\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{sub-idSp\ (t\ ,\ ts)\ x\ u\ i\ =\ sub-idNf\ t\ x\ u\ i\ ,\ sub-idSp\ ts\ x\ u\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{napp-id\ (lam\ t)\ u\ =\ sub-idNf\ t\ vz\ u}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{◇-id\ t\ ε\ \ \ \ \ \ \ \ =\ refl}\<%
+\\
+\>[0]\AgdaComment{◇-id\ t\ (u\ ,\ us)\ =\ (λ\ i\ →\ ◇H\ (napp-id\ t\ u\ i)\ (idSp\ us))\ ∙\ ◇-id\ (napp\ t\ u)\ us}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ substitution\ preserves\ composition}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{sub-∘Nf\ :\ \{t\ t'\ t''\ :\ Nf\ Γ\ B\}\ (m'\ :\ NfHom\ Γ\ t'\ t'')\ (m\ :\ NfHom\ Γ\ t\ t')\ (x\ :\ Var\ Γ\ A)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \{u\ u'\ u''\ :\ Nf\ (Γ\ -\ x)\ A\}\ (n'\ :\ NfHom\ (Γ\ -\ x)\ u'\ u'')\ (n\ :\ NfHom\ (Γ\ -\ x)\ u\ u')}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ subNfH\ (m'\ ∘nf\ m)\ x\ (n'\ ∘nf\ n)\ ≡\ subNfH\ m'\ x\ n'\ ∘nf\ subNfH\ m\ x\ n}\<%
+\\
+\>[0]\AgdaComment{sub-∘Sp\ :\ \{ts\ ts'\ ts''\ :\ Sp\ Γ\ B\ C\}\ (m'\ :\ SpHom\ Γ\ ts'\ ts'')\ (m\ :\ SpHom\ Γ\ ts\ ts')\ (x\ :\ Var\ Γ\ A)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \{u\ u'\ u''\ :\ Nf\ (Γ\ -\ x)\ A\}\ (n'\ :\ NfHom\ (Γ\ -\ x)\ u'\ u'')\ (n\ :\ NfHom\ (Γ\ -\ x)\ u\ u')}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ subSpH\ (m'\ ∘sp\ m)\ x\ (n'\ ∘nf\ n)\ ≡\ subSpH\ m'\ x\ n'\ ∘sp\ subSpH\ m\ x\ n}\<%
+\\
+\>[0]\AgdaComment{napp-∘\ \ :\ \{t\ t'\ t''\ :\ Nf\ Γ\ (A\ ⇒\ B)\}\ \{u\ u'\ u''\ :\ Nf\ Γ\ A\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ (m'\ :\ NfHom\ Γ\ t'\ t'')\ (m\ :\ NfHom\ Γ\ t\ t')\ (n'\ :\ NfHom\ Γ\ u'\ u'')\ (n\ :\ NfHom\ Γ\ u\ u')}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ nappH\ (m'\ ∘nf\ m)\ (n'\ ∘nf\ n)\ ≡\ nappH\ m'\ n'\ ∘nf\ nappH\ m\ n}\<%
+\\
+\>[0]\AgdaComment{◇-∘\ \ \ \ \ :\ \{t\ t'\ t''\ :\ Nf\ Γ\ A\}\ \{ts\ ts'\ ts''\ :\ Sp\ Γ\ A\ B\}}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ (m'\ :\ NfHom\ Γ\ t'\ t'')\ (m\ :\ NfHom\ Γ\ t\ t')\ (ns'\ :\ SpHom\ Γ\ ts'\ ts'')\ (ns\ :\ SpHom\ Γ\ ts\ ts')}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ ◇H\ (m'\ ∘nf\ m)\ (ns'\ ∘sp\ ns)\ ≡\ ◇H\ m'\ ns'\ ∘nf\ ◇H\ m\ ns}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{sub-∘Nf\ (lam\ m')\ (lam\ m)\ x\ n'\ n\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ (λ\ i\ →\ lam\ (subNfH\ (m'\ ∘nf\ m)\ (vs\ x)\ (wk-∘Nf\ vz\ n'\ n\ i)))}\<%
+\\
+\>[0]\AgdaComment{\ \ ∙\ (λ\ i\ →\ lam\ (sub-∘Nf\ m'\ m\ (vs\ x)\ (wkNfH\ vz\ n')\ (wkNfH\ vz\ n)\ i))}\<%
+\\
+\>[0]\AgdaComment{sub-∘Nf\ \{t\ =\ ne\ spr\}\ \{ne\ tql\}\ \{ne\ wmv\}\ (ne\ (f'\ ◃\ g'\ ◃\ h'))\ (ne\ (f\ ◃\ g\ ◃\ h))\ x\ \{u\}\ \{u'\}\ \{u''\}\ n'\ n\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ (λ\ i\ →\ ne\ (subNe\ x\ u\ u''\ spr\ wmv\ (λ\ s\ →\ f'\ (f\ s))\ (λ\ y\ s\ q\ →\ g\ y\ s\ (g'\ y\ (f\ s)\ q))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (λ\ s\ q\ →\ V≡\ s\ q\ i)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (λ\ y\ s\ q\ →\ sub-∘Sp\ (h'\ (wkv\ x\ y)\ (f\ s)\ q)\ (h\ (wkv\ x\ y)\ s\ (g'\ (wkv\ x\ y)\ (f\ s)\ q))\ x\ n'\ n\ i)))}\<%
+\\
+\>[0]\AgdaComment{\ \ ∙\ (λ\ i\ →\ ne\ (subNe-∘\ x\ u\ u'\ u''\ spr\ tql\ wmv\ f\ g\ f'\ g'}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (λ\ s\ q\ →\ enH\ (◇H\ n\ (subSpH\ (h\ x\ s\ q)\ x\ n)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (λ\ y\ s\ q\ →\ subSpH\ (h\ (wkv\ x\ y)\ s\ q)\ x\ n)}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (λ\ s\ q\ →\ enH\ (◇H\ n'\ (subSpH\ (h'\ x\ s\ q)\ x\ n')))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (λ\ y\ s\ q\ →\ subSpH\ (h'\ (wkv\ x\ y)\ s\ q)\ x\ n')\ i))}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ V≡\ :\ (s\ :\ Ne.S\ spr)\ (q\ :\ Ne.P\ wmv\ x\ (f'\ (f\ s)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ →\ enH\ (◇H\ (n'\ ∘nf\ n)\ (subSpH\ (h'\ x\ (f\ s)\ q\ ∘sp\ h\ x\ s\ (g'\ x\ (f\ s)\ q))\ x\ (n'\ ∘nf\ n)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ ≡\ enH\ (◇H\ n'\ (subSpH\ (h'\ x\ (f\ s)\ q)\ x\ n'))\ ∘ne\ enH\ (◇H\ n\ (subSpH\ (h\ x\ s\ (g'\ x\ (f\ s)\ q))\ x\ n))}\<%
+\\
+\>[0]\AgdaComment{\ \ V≡\ s\ q\ =\ (λ\ i\ →\ enH\ (◇H\ (n'\ ∘nf\ n)\ (sub-∘Sp\ h'q\ hq\ x\ n'\ n\ i)))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ ∙\ (λ\ i\ →\ enH\ (◇-∘\ n'\ n\ (subSpH\ h'q\ x\ n')\ (subSpH\ hq\ x\ n)\ i))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ ∙\ en-∘\ (◇H\ n'\ (subSpH\ h'q\ x\ n'))\ (◇H\ n\ (subSpH\ hq\ x\ n))}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ where\ h'q\ =\ h'\ x\ (f\ s)\ q}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ \ \ hq\ \ =\ h\ x\ s\ (g'\ x\ (f\ s)\ q)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{sub-∘Sp\ ε\ \ \ \ \ \ \ \ \ \ ε\ \ \ \ \ \ \ \ x\ n'\ n\ i\ =\ ε}\<%
+\\
+\>[0]\AgdaComment{sub-∘Sp\ (m'\ ,\ ms')\ (m\ ,\ ms)\ x\ n'\ n\ i\ =\ sub-∘Nf\ m'\ m\ x\ n'\ n\ i\ ,\ sub-∘Sp\ ms'\ ms\ x\ n'\ n\ i}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{napp-∘\ (lam\ m')\ (lam\ m)\ n'\ n\ =\ sub-∘Nf\ m'\ m\ vz\ n'\ n}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{◇-∘\ m'\ m\ ε\ \ \ \ \ \ \ \ \ \ ε\ \ \ \ \ \ \ \ =\ refl}\<%
+\\
+\>[0]\AgdaComment{◇-∘\ m'\ m\ (n'\ ,\ ns')\ (n\ ,\ ns)\ =}\<%
+\\
+\>[0]\AgdaComment{\ \ (λ\ i\ →\ ◇H\ (napp-∘\ m'\ m\ n'\ n\ i)\ (ns'\ ∘sp\ ns))\ ∙\ ◇-∘\ (nappH\ m'\ n')\ (nappH\ m\ n)\ ns'\ ns}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{--\ hence\ napp\ H\ is\ a\ functor\ Nf\ Γ\ A\ →\ Nf\ Γ\ B,\ in\ particular\ HCont\ A\ →\ HCont\ B}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{napp₁-id\ :\ (H\ :\ Nf\ Γ\ (A\ ⇒\ B))\ (u\ :\ Nf\ Γ\ A)\ →\ napp₁\ H\ (idNf\ u)\ ≡\ idNf\ (napp\ H\ u)}\<%
+\\
+\>[0]\AgdaComment{napp₁-id\ =\ napp-id}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{napp₁-∘\ :\ (H\ :\ Nf\ Γ\ (A\ ⇒\ B))\ \{u\ u'\ u''\ :\ Nf\ Γ\ A\}\ (m'\ :\ NfHom\ Γ\ u'\ u'')\ (m\ :\ NfHom\ Γ\ u\ u')}\<%
+\\
+\>[0]\AgdaComment{\ \ \ \ \ \ \ \ →\ napp₁\ H\ (m'\ ∘nf\ m)\ ≡\ napp₁\ H\ m'\ ∘nf\ napp₁\ H\ m}\<%
+\\
+\>[0]\AgdaComment{napp₁-∘\ H\ m'\ m\ =\ (λ\ i\ →\ nappH\ (idlNf\ (idNf\ H)\ (\textasciitilde{}\ i))\ (m'\ ∘nf\ m))\ ∙\ napp-∘\ (idNf\ H)\ (idNf\ H)\ m'\ m}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\{-\ Algebraic\ Structures\ -\}}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{Πnf\ :\ (I\ :\ Type)\ →\ (I\ →\ Nf\ Γ\ A)\ →\ Nf\ Γ\ A}\<%
+\\
+\>[0]\AgdaComment{Πnf\ \{Γ\}\ \{A\ ⇒\ B\}\ I\ ts\ =\ lam\ (Πnf\ I\ (λ\ i\ →\ ap\ (ts\ i)))}\<%
+\\
+\>[0]\AgdaComment{Πnf\ \{Γ\}\ \{*\}\ I\ ts\ =\ ne\ (S\ ◃\ P\ ◃\ R)}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ S\ :\ Type}\<%
+\\
+\>[0]\AgdaComment{\ \ S\ =\ (i\ :\ I)\ →\ en\ (ts\ i)\ .Ne.S}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ P\ :\ Var\ Γ\ A\ →\ S\ →\ Type}\<%
+\\
+\>[0]\AgdaComment{\ \ P\ x\ f\ =\ Σ[\ i\ ∈\ I\ ]\ en\ (ts\ i)\ .Ne.P\ x\ (f\ i)}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ R\ :\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ →\ P\ x\ s\ →\ Sp\ Γ\ A\ *}\<%
+\\
+\>[0]\AgdaComment{\ \ R\ x\ f\ (i\ ,\ p)\ =\ en\ (ts\ i)\ .Ne.R\ x\ (f\ i)\ p}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{Σnf\ :\ (I\ :\ Type)\ →\ (I\ →\ Nf\ Γ\ A)\ →\ Nf\ Γ\ A}\<%
+\\
+\>[0]\AgdaComment{Σnf\ \{Γ\}\ \{A\ ⇒\ B\}\ I\ ts\ =\ lam\ (Σnf\ I\ (λ\ i\ →\ ap\ (ts\ i)))}\<%
+\\
+\>[0]\AgdaComment{Σnf\ \{Γ\}\ \{*\}\ I\ ts\ =\ ne\ (S\ ◃\ P\ ◃\ R)}\<%
+\\
+\>[0]\AgdaComment{\ \ where}\<%
+\\
+\>[0]\AgdaComment{\ \ S\ :\ Type}\<%
+\\
+\>[0]\AgdaComment{\ \ S\ =\ Σ[\ i\ ∈\ I\ ]\ en\ (ts\ i)\ .Ne.S}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ P\ :\ Var\ Γ\ A\ →\ S\ →\ Type}\<%
+\\
+\>[0]\AgdaComment{\ \ P\ x\ (i\ ,\ s)\ =\ en\ (ts\ i)\ .Ne.P\ x\ s}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{\ \ R\ :\ (x\ :\ Var\ Γ\ A)\ (s\ :\ S)\ →\ P\ x\ s\ →\ Sp\ Γ\ A\ *}\<%
+\\
+\>[0]\AgdaComment{\ \ R\ x\ (i\ ,\ s)\ p\ =\ en\ (ts\ i)\ .Ne.R\ x\ s\ p}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{infix\ 2\ Σnf-syntax}\<%
+\\
+\>[0]\AgdaComment{Σnf-syntax\ :\ (I\ :\ Type)\ →\ (I\ →\ Nf\ Γ\ A)\ →\ Nf\ Γ\ A}\<%
+\\
+\>[0]\AgdaComment{Σnf-syntax\ =\ Σnf}\<%
+\\
+\>[0]\AgdaComment{syntax\ Σnf-syntax\ A\ (λ\ x\ →\ B)\ =\ Σnf[\ x\ ∈\ A\ ]\ B}\<%
+\\
+\>[0]\<%
+\\
+\>[0]\AgdaComment{infix\ 2\ Πnf-syntax}\<%
+\\
+\>[0]\AgdaComment{Πnf-syntax\ :\ (I\ :\ Type)\ →\ (I\ →\ Nf\ Γ\ A)\ →\ Nf\ Γ\ A}\<%
+\\
+\>[0]\AgdaComment{Πnf-syntax\ =\ Πnf}\<%
+\\
+\>[0]\AgdaComment{syntax\ Πnf-syntax\ A\ (λ\ x\ →\ B)\ =\ Πnf[\ x\ ∈\ A\ ]\ B}\<%
+\\
+\>[0]\AgdaComment{-\}}\<%
 \end{code}

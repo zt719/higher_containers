@@ -1,0 +1,14 @@
+\[
+\begin{tikzcd}[column sep=8em, row sep=large]
+  \AgdaBound{A}
+    \arrow[r, dashed, "\AgdaFunction{unfoldM}\,\AgdaBound{α}"]
+    \arrow[d, "\AgdaBound{α}"'] &
+  \AgdaRecord{M}\,\AgdaBound{SP}
+    \arrow[d, "\AgdaField{inf}"] \\
+  \AgdaFunction{⟦}\,\AgdaBound{SP}\,\AgdaFunction{⟧}\,\AgdaBound{A}
+    \arrow[r, "\AgdaFunction{⟦}\,\AgdaBound{SP}\,\AgdaFunction{⟧₁}\,
+      \AgdaSymbol{(}\AgdaFunction{unfoldM}\,\AgdaBound{α}\AgdaSymbol{)}"] &
+  \AgdaFunction{⟦}\,\AgdaBound{SP}\,\AgdaFunction{⟧}\,
+  \AgdaSymbol{(}\AgdaRecord{M}\,\AgdaBound{SP}\AgdaSymbol{)}
+\end{tikzcd}
+\]

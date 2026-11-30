@@ -2,7 +2,7 @@
 \label{sec:nogo}
 
 In this section, we sketch an argument showing that, in the present setting,
-W-types beyond \AgdaFunction{2W} cannot exist. Suppose the general higher-order
+W-types beyond \AgdaFunction{2W} cannot exist. Suppose general higher-order
 W-types exist, that is, we \AgdaKeyword{postulate}
 
 \input{code/hw}
@@ -12,13 +12,13 @@ higher-order container:
 
 \input{code/sigwc}
 
-morally, \AgdaFunction{SigWᶜ} represents the operation
+Morally, \AgdaFunction{SigWᶜ} represents the operation
 \AgdaBound{F}\;\AgdaBound{G}\;\AgdaSymbol{↦}\;\AgdaBound{G}\;\AgdaSymbol{(}\AgdaBound{F}\;\AgdaBound{G}\AgdaSymbol{)}. Combining the two, we obtain a so-called \emph{internal} W-type. By internal, we mean an operator represented as a higher-order container in our calculus.
 
 \input{code/wc}
 
-Correspondingly, the \emph{external} W-type means the functor derived by applying the
-functorial interpretation on the internal one:
+Correspondingly, the \emph{external} W-type is the functor obtained by applying the
+functor interpretation to the internal one:
 
 \input{code/wext}
 
@@ -28,7 +28,7 @@ and
 \AgdaFunction{HCont}\;\AgdaInductiveConstructor{*}\;\AgdaSymbol{≃}\;\AgdaPrimitive{Type},
 the external operator \AgdaFunction{W} has type
 \AgdaRecord{Cont}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type} and coincides with the
-ordinary W-type defined inductively using Agda \emph{data} keyword: \AgdaKeyword{data}\;\AgdaDatatype{W}\;\AgdaSymbol{(}\AgdaBound{SP}\;\AgdaSymbol{:}\;\AgdaPostulate{Cont}\AgdaSymbol{)}\;\AgdaSymbol{:}\;\AgdaPrimitive{Type}. This is a satisfying result so far, which means we can present external W-types inside our calculus.
+ordinary W-type defined inductively using Agda's \AgdaKeyword{data} keyword: \AgdaKeyword{data}\;\AgdaDatatype{W}\;\AgdaSymbol{(}\AgdaBound{SP}\;\AgdaSymbol{:}\;\AgdaPostulate{Cont}\AgdaSymbol{)}\;\AgdaSymbol{:}\;\AgdaPrimitive{Type}. So far this is satisfying: the ordinary W-type can be represented inside our calculus.
 
 However, if we instead use the type interpretation, we obtain
 

@@ -87,6 +87,8 @@ single Σ/Π expression.
 3. Ends in Set (explicit wedge formula) give: ends commute with Π and
    Σ; covariant K gives =K 0=, contravariant K gives =K 1=; empty at 0
    gives ∅; fresh element =∫_A (A → L A A) ≅ ∫_A L A (A + 1)=.
+   (See "Limits and ends" below for why the pure-variance cases are
+   just evaluation.)
 4. Key Lemma. Let Γ = mon P R be a monomial, and write the inner
    container at occurrence p as R p = S'_p ◃ M'_p, i.e.
    S'_p = S (R p) are its shapes and M'_p = M (R p) : S'_p → 2Mon its
@@ -101,6 +103,38 @@ single Σ/Π expression.
    which is =(M s ⊗_C R p) ⇒² L q= by induction. The type-theoretic axiom
    of choice turns =Π s. Σ t= and =Π q. Σ p= into =fS= and =fP=. Hence
    =Nat (H , J) ≅ H ⇒² J=.
+
+* Limits and ends
+
+A limit is an end of a functor that only depends on its covariant
+argument: for =D : J → Set=,
+
+: lim_J D = ∫_(j : J) D j
+
+(D regarded as =J^op × J → Set=, ignoring the first argument).
+Conversely every end is a limit, over the twisted arrow category of J.
+
+The fact used in step 3 is not about Set in particular:
+
+#+begin_quote
+If J has an initial object 0, then =lim_J D = D 0=.
+#+end_quote
+
+since the cone component at 0 determines all others via the unique
+maps =0 → j=. All end variables in the derivation range over categories
+with an initial object:
+
+| variable ranges over      | initial object        | covariant end   | contravariant end         |
+|---------------------------+-----------------------+-----------------+---------------------------|
+| Set (an arity A)          | ∅                     | =K ∅=           | =K 1= (Set^op: initial 1) |
+| Set^P (a family B)        | the empty family      | =K (λ _ → ∅)=   | =K (λ _ → 1)=             |
+| [Set,Set] (the functor F) | the constant functor ∅ | =S 0=          | —                         |
+
+The last row is used as =Nat (1 , S) = S 0=, e.g. to show that =π_X=
+and nested occurrences contribute nothing. So pure-variance ends are
+just evaluation. The genuinely non-trivial ends are the mixed-variance
+ones, such as =∫_A (A → 1 + A) = Nat (Id , 1 + Id)=, which need the
+fresh-element lemma.
 
 * Relation to the old definition
 

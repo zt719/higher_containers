@@ -1,6 +1,8 @@
 \section{Fixed Points in Cartesian Closed Wild Categories}\label{sec:fixedpoints}
 
-Taking a step back from the specific notions of this paper, we can consider abstractly the question of the existence of fixed points, and obtain a no-go theorem for the naïve setup where the kind ∗ is interpreted as \AgdaPrimitive{Type} and function types are preserved by the semantics, so that for instance the interpretation of a container $C$ of kind $(∗ → ∗) → ∗$ becomes an operation \AgdaSymbol{(}\AgdaPrimitive{Type}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}. Our chosen setting here is the notion of a cartesian closed wild category, and the naïve semantics would be a cartesian closed functor into the wild category of large types, sending the kind ∗ to \AgdaPrimitive{Type}.
+Taking a step back from the specific notions of this paper, we can consider abstractly the question of the existence of fixed points, and obtain a no-go theorem for the naïve setup where the kind ∗ is interpreted as \AgdaPrimitive{Type} and function types are preserved by the semantics (so that for instance the interpretation of a container $C$ of kind $(∗ → ∗) → ∗$ becomes an operation \AgdaSymbol{(}\AgdaPrimitive{Type}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}). Our chosen setting here is the notion of a cartesian closed wild category \cite{CapriottiK18,SattlerW26}, and the naïve semantics would be a cartesian closed functor into the wild category of large types, sending the kind ∗ to \AgdaPrimitive{Type}.
+
+From this point of view, we also see that this is an application of Böhm's operator in λ-calculus, and the setting below is essentially that of Bloom and Ésik \cite{BloomE96}.
 
 \begin{definition}
 A wild category $ℂ$, with $\Hom_ℂ(A,B)$ the type of morphisms from $A$ to $B$, is \emph{cartesian closed} if it is equipped with the following.
@@ -30,6 +32,8 @@ A \emph{functor} $F : ℂ → 𝔻$ of wild categories consists of an object $F�
 \end{itemize}
 \end{definition}
 
+The below is often called a parameterised fixed point \cite{BloomE96}. We have opted to call it an $A$-fixed point, to highlight the parameter space.
+
 \begin{definition}
 Let $f : A×B → B$ be a morphism in a cartesian closed wild category $ℂ$. An \emph{$A$-fixed point} of $f$ is a morphism $x : A → B$ together with an identification $f ∘ 〈\id, x〉 = x$.
 \end{definition}
@@ -43,6 +47,8 @@ For an endomorphism $g : B → B$, a $1$-fixed point of $g ∘ π₂ : 1×B → 
 \begin{proof}
 Let $x$ be an $A$-fixed point of $f : A×B → B$. We show that $F␣x$ is an $F␣A$-fixed point of $F␣f ∘ q$, where $q$ is any inverse of the canonical comparison map $F␣(A×B) → F␣A × F␣B$: \[F␣f ∘ q ∘ 〈\id, F␣x〉 = F␣f ∘ F␣〈\id, x〉 = F␣(f ∘ 〈\id, x〉) = F␣x.\]
 \end{proof}
+
+The standard notion of a fixed point operator \cite{Crole94} carries through in this setting.
 
 \begin{definition}
 An \emph{internal fixed point operator} on an object $A$ of a cartesian closed wild category $ℂ$ is a morphism $y : [A,A] → A$ together with an identification $\id · y = y$.
@@ -80,8 +86,10 @@ Let $y$ be an internal fixed point operator on $A$. We show that $F␣y ∘ m$ i
 = F␣\ev ∘ q ∘ 〈\id, F␣y〉 ∘ m = F␣y ∘ m.\] Here $q$ is as in the proof of Lemma \ref{lem:fixed-preserved}, so that $c = Λ(F␣\ev ∘ q)$, and the last step is that lemma applied to $y$ as an $[A,A]$-fixed point of $\ev$.
 \end{proof}
 
+Next, we define the Böhm operator, which characterises fixed point operators as its fixed points. For a broader overview of the surrounding λ-calculus theory, see Polonsky \cite{Polonsky20}.
+
 \begin{definition}
-For an object $A$ of a cartesian closed wild category, let $Φ_A : [[A,A],A] → [[A,A],A]$ be the morphism $Λ(π₂ · (π₁ · π₂))$ (which is $λ M f. f (M f)$, via the Curry--Howard--Lambek correspondence).
+For an object $A$ of a cartesian closed wild category, let $Φ_A : [[A,A],A] → [[A,A],A]$ be the morphism $Λ(π₂ · (π₁ · π₂))$ (which is $λ M f. f (M f)$, via the Curry--Howard--Lambek correspondence \cite{LambekS86}).
 \end{definition}
 
 \begin{lemma}
@@ -102,6 +110,8 @@ A cartesian closed wild category with $1$-fixed points of $g ∘ π₂$ for all 
 \begin{proof}
 Take $g ≔ Φ_A$ and apply Lemma \ref{lem:names}.
 \end{proof}
+
+In order to state the no-go theorem, we need a category of types where the semantics can take place. Since the type of type operations \AgdaPrimitive{Type}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type} where we interpret containers is large, we will use the wild category of large types. But we use very little about this category, except that it lacks an internal fixed point operator.
 
 \begin{definition}
 Let $\mathcal{T}$ be the wild category of large types: its objects are the types of the universe $\AgdaPrimitive{Type₁}$, among them $\AgdaPrimitive{Type}$, and its morphisms are functions. It is cartesian closed, with the unit type, product types and function types.

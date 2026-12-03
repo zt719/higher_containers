@@ -1,0 +1,789 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Cat}{\mathcal{C}}
+\newcommand{\uSet}{\underline{\Set}}
+\newcommand{\uFun}{(\uSet \to \uSet)}
+\newcommand{\uFam}[1]{(#1 \to \uSet)}
+\newcommand{\Cont}{\mathsf{Cont}}
+\newcommand{\Mon}{\mathsf{Mon}}
+\newcommand{\Contt}{\mathsf{Cont}_2}
+\newcommand{\cont}{\mathbin{\lhd}}
+\newcommand{\pr}[1]{.\mathsf{#1}}
+\newcommand{\mon}{\mathsf{mon}}
+\newcommand{\case}{\mathsf{case}}
+\newcommand{\inl}{\mathsf{inl}}
+\newcommand{\inr}{\mathsf{inr}}
+\newcommand{\id}{\mathsf{id}}
+\newcommand{\Id}{\mathsf{Id}}
+\newcommand{\Mor}{\Rightarrow}
+\newcommand{\oC}{\otimes_{C}}
+\newcommand{\E}[1]{\int_{#1}}
+\newcommand{\CE}[1]{\int^{#1}}
+\newcommand{\SIG}[2]{\Sigma\,(#1).\,#2}
+\newcommand{\PI}[2]{(#1)\to #2}
+\newcommand{\why}[1]{\\ &\hspace{3em}\text{\small(#1)}}
+
+\title{Morphisms of second-order containers\\[2pt]
+\large a note on deriving their representation by end calculus}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+\subsection{First-order containers}
+
+A container $H = S \cont P$ is a record with fields $H\pr{S} : \Set$ (shapes)
+and $H\pr{P} : H\pr{S} \to \Set$ (positions). Its extension is the functor
+\[
+  H\,X = \SIG{s : H\pr{S}}{H\pr{P}\,s \to X}.
+\]
+To find out what a morphism of containers should be, we calculate the natural
+transformations between two containers $H$ and $J$:
+\begin{align*}
+  \E{X} H\,X \to J\,X
+  &\cong \PI{s : H\pr{S}}{\E{X} (H\pr{P}\,s \to X) \to J\,X}
+    \why{map out of $\Sigma$}\\
+  &\cong \PI{s : H\pr{S}}{J\,(H\pr{P}\,s)}
+    \why{Yoneda}\\
+  &= \PI{s : H\pr{S}}{\SIG{t : J\pr{S}}{J\pr{P}\,t \to H\pr{P}\,s}}
+\end{align*}
+Reading off the result, with TAC turning $\PI{s}{\SIG{t}{}}$ into a function,
+gives the definition.
+
+\begin{definition}
+  A morphism $f : H \Mor J$ is a record with fields
+  \begin{align*}
+    f\pr{S} &: H\pr{S} \to J\pr{S}
+      &&\text{shapes forwards,}\\
+    f\pr{P} &: \PI{s : H\pr{S}}{J\pr{P}\,(f\pr{S}\,s) \to H\pr{P}\,s}
+      &&\text{positions backwards.}
+  \end{align*}
+\end{definition}
+
+By construction, $\E{X} H\,X \to J\,X \cong H \Mor J$. This is the
+representation theorem for containers.
+
+\subsection{The question}
+
+Containers have been generalised to higher kinds: their extensions are
+functors such as $(\ast\to\ast)\to\ast$ or $(\ast\to\ast)\to(\ast\to\ast)$, for
+example $H\,F = F\,(F\,1)$ or $H\,F\,X = X \times F\,X$. What is the
+corresponding notion of morphism?
+
+The obvious generalisation keeps shapes forwards and positions backwards, and
+adds a morphism between the containers nested under each occurrence of $F$.
+Section~\ref{sec:examples} shows that this misses natural transformations: the
+nested morphism must be allowed to use the \emph{context}, i.e.\ everything
+that is in scope at the outer level. Section~\ref{sec:second-order} derives the
+correct notion for kind $(\ast\to\ast)\to\ast$ by the same kind of
+calculation as above, and Section~\ref{sec:fx} extends it to kind
+$(\ast\to\ast)\to(\ast\to\ast)$.
+
+\subsection{Conventions}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Pointwise notation.} We never write $\mathrm{Nat}(H,J)$.
+  Natural transformations are written as ends, e.g.\ $\E{X} H\,X \to J\,X$
+  or $\E{F} H\,F \to J\,F$, and every functor is applied to its argument.
+  We identify a container with its extension.
+\item \textbf{The category of sets.} $\Set$ is the type of sets, so
+  $A : \Set$ is a set and $B : I \to \Set$ is a family of sets. We write
+  $\uSet$ for the category of sets. Between categories, $\to$ means functors:
+  $\Cat \to \mathcal{D}$ is the category of functors, so $\uFam{I}$ is the
+  category of families and $\uFun$ the category of functors on sets.
+\item \textbf{Records.} Containers, monomials and morphisms are records, and we
+  use projections such as $H\pr{S}$, $\Gamma\pr{P}$, $f\pr{R}$, as in Agda.
+\item \textbf{TAC.} Each derivation ends in a type of the form
+  $\PI{a : A}{\SIG{b : B\,a}{C\,a\,b}}$. We read the function $a \mapsto b$
+  directly as a field $f\pr{B} : \PI{a : A}{B\,a}$ of the record being
+  defined, and continue with $\PI{a : A}{C\,a\,(f\pr{B}\,a)}$. This is the
+  type-theoretic axiom of choice
+  \[
+    \PI{a : A}{\SIG{b : B\,a}{C\,a\,b}}
+    \;\cong\;
+    \SIG{g : \PI{a : A}{B\,a}}{\PI{a : A}{C\,a\,(g\,a)}},
+  \]
+  which is an isomorphism in type theory. We apply it silently together with
+  the projection.
+\end{itemize}
+
+\section{Ends and coends, explicitly}\label{sec:ends}
+
+\subsection{Definitions}
+
+We use explicit, Agda-style definitions. Let $\Cat$ be a category and
+$K : \Cat^{op} \times \Cat \to \uSet$. We write $K\,f\,Y$ and $K\,X\,f$ for
+the actions on morphisms in the contravariant and covariant argument.
+
+\begin{definition}[End]
+  \[
+    \E{X} K\,X\,X
+    \;:=\;
+    \SIG{\alpha : \PI{X : \Cat}{K\,X\,X}}
+        {\PI{f : X \to Y}{K\,X\,f\,(\alpha\,X) = K\,f\,Y\,(\alpha\,Y)}}
+  \]
+  An element is a \emph{wedge}. We usually suppress the naturality condition
+  and write a wedge as a polymorphic function $\lambda X.\,\alpha\,X$.
+\end{definition}
+
+\begin{definition}[Coend]
+  \[
+    \CE{X} K\,X\,X
+    \;:=\;
+    \bigl(\SIG{X : \Cat}{K\,X\,X}\bigr) /\!\sim,
+    \qquad
+    (X,\,K\,f\,X\,k) \sim (Y,\,K\,Y\,f\,k)
+  \]
+  for $f : X \to Y$ and $k : K\,Y\,X$. In cubical Agda this is a
+  set-truncated higher inductive type.
+\end{definition}
+
+When $K$ only depends on its covariant argument, the end is the limit
+$\E{X} K\,X$. When $\Cat$ is large, as for $\Cat = \uSet$ or
+$\Cat = \uFun$, ends and coends live in a larger universe. All the
+results below are small again.
+
+\subsection{Basic facts}
+
+\begin{lemma}\label{lem:basic}
+  The following hold, writing $K_1 + K_2$ and $K_1 \times K_2$ pointwise.
+  \begin{enumerate}[label=(\roman*)]
+  \item \emph{Map out of a coend:}
+    $(\CE{X} K\,X\,X) \to L \cong \E{X} K\,X\,X \to L$.
+  \item \emph{Fubini:} $\E{X}\E{Y} K \cong \E{Y}\E{X} K$.
+  \item \emph{Products:} ends commute with $\times$ and with $\Pi$ over a
+    set not depending on the end variable. In particular
+    $\E{X} A \to K\,X\,X \cong A \to \E{X} K\,X\,X$.
+  \item \emph{Initial object:} if $\Cat$ has an initial object $0$ and $K$
+    is covariant, then $\E{X} K\,X \cong K\,0$.
+  \item \emph{Empty at $0$:} if $\Cat$ has an initial object and
+    $K\,0\,0 = \emptyset$, then $\E{X} K\,X\,X = \emptyset$.
+  \item \emph{Sums:} if $\Cat$ has an initial object, then
+    $\E{X} (K_1 + K_2)\,X\,X \cong \E{X} K_1\,X\,X + \E{X} K_2\,X\,X$.
+  \end{enumerate}
+  In particular, (iv) and (v) apply to $\Cat = \uSet$, whose initial object is
+  $\emptyset$.
+\end{lemma}
+
+\begin{proof}
+  (i) A function on the quotient is a family $\PI{X}{K\,X\,X \to L}$
+  respecting $\sim$, which is exactly the wedge condition.
+  (ii) and (iii) Both sides unfold to the same families with the same
+  conditions.
+  (iv) Map a wedge $\alpha$ to $\alpha\,0$. The condition at $! : 0 \to Y$
+  gives $\alpha\,Y = K\,!\,(\alpha\,0)$, so $\alpha$ is determined by
+  $\alpha\,0$. Conversely $Y \mapsto K\,!\,x$ is a wedge for any
+  $x : K\,0$, because $f \circ {!} = {!}$.
+  (v) A wedge has a component at $0$.
+  (vi) Let $\alpha$ be a wedge for $K_1 + K_2$ and suppose
+  $\alpha\,0 = \mathsf{in}_i\,k$. The wedge condition at $! : 0 \to Y$ reads
+  \[
+    (K_1+K_2)\,0\,!\,(\alpha\,0) = (K_1+K_2)\,!\,Y\,(\alpha\,Y)
+    \quad\text{in}\quad
+    K_1\,0\,Y + K_2\,0\,Y.
+  \]
+  The actions preserve summands, and summands are disjoint, so
+  $\alpha\,Y = \mathsf{in}_i\,(\beta\,Y)$ for all $Y$. Since
+  $\mathsf{in}_i$ is injective, $\beta$ is a wedge for $K_i$. The inverse
+  wraps a wedge with $\mathsf{in}_i$.
+\end{proof}
+
+\begin{remark}
+  Only connectedness of $\Cat$ is needed in (vi). In general ends do
+  \emph{not} commute with sums: over the discrete category with two objects
+  the end is a binary product. In terms of the directed type-theoretic axiom
+  of choice, (vi) says $\E{X}\Sigma_{i:2} K_i\,X\,X \cong
+  \Sigma_{g : (\Cat \to 2)} \E{X} K_{g\,X}\,X\,X$, and $(\Cat \to 2) \cong 2$
+  because $\Cat$ is connected.
+\end{remark}
+
+\subsection{Yoneda}
+
+\begin{lemma}[Yoneda and Coyoneda]
+  For a covariant $K : \Cat \to \uSet$ and $A : \Cat$:
+  \[
+    \E{X} \Cat(A,X) \to K\,X \;\cong\; K\,A,
+    \qquad
+    K\,A \;\cong\; \CE{X} K\,X \times \Cat(X,A).
+  \]
+  For Yoneda, a wedge $\alpha$ is sent to $\alpha\,A\,\id$, and $k$ to
+  $\lambda X\,f.\,K\,f\,k$. For Coyoneda, $(X,k,f)$ is sent to $K\,f\,k$,
+  and $k$ to $(A,k,\id)$.
+\end{lemma}
+
+We use this for three categories:
+\begin{itemize}[leftmargin=*]
+\item $\Cat = \uSet$, where it reads $\E{X} (A \to X) \to K\,X \cong K\,A$;
+\item $\Cat = \uFam{I}$, families of sets indexed by $I$;
+\item $\Cat = \uFun$, where the hom-set is
+  $\E{X} G\,X \to F\,X$, so that
+  \[
+    \E{F} \bigl(\E{X} G\,X \to F\,X\bigr) \to J\,F \;\cong\; J\,G.
+  \]
+\end{itemize}
+
+\subsection{Connected functors}
+
+\begin{definition}
+  A functor $\Delta : \uFun \to \uSet$ is \emph{connected} if
+  $\Delta\,1 = 1$, where $1$ is the constant functor.
+\end{definition}
+
+\begin{lemma}\label{lem:connected}
+  If $\Delta$ is connected and $L_1, L_2$ are covariant, then
+  \[
+    \E{F} \Delta\,F \to L_1\,F + L_2\,F
+    \;\cong\;
+    \bigl(\E{F} \Delta\,F \to L_1\,F\bigr) + \bigl(\E{F} \Delta\,F \to L_2\,F\bigr).
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $\alpha$ be natural and $d : \Delta\,F$. Naturality along $! : F \to 1$
+  gives $(L_1+L_2)\,!\,(\alpha\,F\,d) = \alpha\,1\,(\Delta\,!\,d) = \alpha\,1\,\ast$.
+  The action preserves summands, so $\alpha\,F\,d$ lies in the same summand as
+  the fixed element $\alpha\,1\,\ast$.
+\end{proof}
+
+The sum is inside the codomain of a function space here, so
+Lemma~\ref{lem:basic}(vi) does not apply directly; this is what connectedness
+is for. Without it the result fails: $\E{F} (1+1) \to L_1\,F + L_2\,F \cong
+(L_1\,0 + L_2\,0)^2$.
+
+\subsection{Shift and fresh element}
+
+\begin{lemma}[Shift]\label{lem:shift}
+  Let $\Cat$ have binary coproducts, let $c : \Cat$, and let
+  $K, L : \Cat \to \uSet$ be covariant. Then
+  \[
+    \E{d} \Cat(c,d) \times K\,d \to L\,d
+    \;\cong\;
+    \E{d} K\,d \to L\,(c + d).
+  \]
+\end{lemma}
+
+\begin{proof}
+  From right to left, $\alpha\,d\,(u,k) = L\,(\case\,u\,\id)\,(\beta\,d\,k)$. From
+  left to right, $\beta\,d\,k = \alpha\,(c+d)\,(\inl,\,K\,\inr\,k)$. They are
+  inverse by naturality. Conceptually, the copresheaf exponential is
+  $L^{\Cat(c,-)} \cong L\,(c + -)$, because
+  $\Cat(c,-) \times \Cat(d,-) \cong \Cat(c+d,-)$, and the lemma is currying.
+\end{proof}
+
+For $\Cat = \uSet$ this gives $L^{(A \to -)} \cong L\,(A + -)$, the
+construction of exponentials of containers. We mostly use the case
+$\Cat = \uFun$ and $c = G$:
+\[
+  \E{F} \bigl(\E{X} G\,X \to F\,X\bigr) \times \Delta\,F \to L\,F
+  \;\cong\;
+  \E{F} \Delta\,F \to L\,(G + F).
+\]
+Intuitively, instead of an arbitrary $u : G \to F$ we use the generic one,
+$\inl : G \to G + F$, and every other $u$ factors through it via $\case\,u\,\id$.
+
+\begin{lemma}[Fresh element]\label{lem:fresh}
+  Let $L : \uFam{I}^{op} \times \uFam{I} \to \uSet$, let $i : I$, and let
+  $\delta_i$ be the family that is $1$ at $i$ and $0$ elsewhere. Then
+  \[
+    \E{A} (A\,i \to L\,A\,A) \;\cong\; \E{A} L\,A\,(A + \delta_i).
+  \]
+\end{lemma}
+
+\begin{proof}
+  From right to left, $x\,A\,a = L\,A\,(\case\,\id\,a)\,(y\,A)$, where
+  $\case\,\id\,a : A + \delta_i \to A$ sends the fresh element to $a$. From left to
+  right, $y\,A = L\,\inl\,(A+\delta_i)\,(x\,(A+\delta_i)\,\ast)$: use the fresh
+  element $\ast$ of $A + \delta_i$, then restrict the contravariant argument
+  along $\inl : A \to A + \delta_i$. Checking that these are inverse uses the
+  wedge conditions.
+\end{proof}
+
+The extra $\delta_i$ goes into the \emph{covariant} argument, where the
+element is used. Two sanity checks, for $I = 1$:
+\begin{itemize}[leftmargin=*]
+\item $L\,A^-\,A^+ = A^+$: we get $\E{A} (A \to A) = 1$ and
+  $\E{A} (A+1) = 0 + 1 = 1$, by Lemma~\ref{lem:basic}(iv).
+\item $L\,A^-\,A^+ = A^- \to A^+$: we get $\E{A} (A \to A \to A) = 2$, the
+  Church booleans, and $\E{A} (A \to A + 1) = 2$, by Yoneda with
+  $\Id = (1 \to -)$.
+\end{itemize}
+
+\section{Examples}\label{sec:examples}
+
+In this section $F$ ranges over $\uFun$ and $J$ is any functor
+$\uFun \to \uSet$.
+
+\begin{example}[$H\,F = F\,A$]\label{ex:rep}
+  Here $H$ is representable, by applying Yoneda twice. First, by Yoneda in
+  $\uSet$,
+  \[
+    F\,A \;\cong\; \E{X} (A \to X) \to F\,X,
+  \]
+  which is the hom-set from $(A \to -)$ to $F$ in $\uFun$. Then, by
+  Yoneda in $\uFun$,
+  \[
+    \E{F} H\,F \to J\,F
+    \;\cong\; \E{F} \bigl(\E{X} (A \to X) \to F\,X\bigr) \to J\,F
+    \;\cong\; J\,(A \to -).
+  \]
+  For $A = 1$ the representing functor is $\Id$.
+\end{example}
+
+\begin{example}[$F\,1 \to F\,(F\,1)$]\label{ex:f1ff1}
+  By Example~\ref{ex:rep}, with $J\,F = F\,(F\,1)$:
+  \[
+    \E{F} F\,1 \to F\,(F\,1) \;\cong\; \Id\,(\Id\,1) = 1.
+  \]
+  The unique transformation is $e \mapsto F\,(\lambda\_.\,e)\,e$: it copies
+  the element $e$ into every position of itself.
+\end{example}
+
+\begin{example}[$F\,(F\,1) \to J$]\label{ex:ff1}
+  Now $H\,F = F\,(F\,1)$ is not representable. Coyoneda separates the two
+  occurrences of $F$:
+  \[
+    H\,F \;\cong\; \CE{A} F\,A \times (A \to F\,1).
+  \]
+  The trick is to find a functor $G_A$ with
+  $F\,A \times (A \to F\,1) \cong \E{X} G_A\,X \to F\,X$. We solve the two
+  factors separately, and the sum of the solutions solves the product:
+  \[
+    G_A\,X = (A \to X) + A \times X.
+  \]
+  The first summand comes from the outer occurrence $F\,A$. The second comes
+  from the inner occurrence $F\,1$: it carries the index $a : A$ of the outer
+  position. Indeed,
+  \begin{align*}
+    \E{X} G_A\,X \to F\,X
+    &= \E{X} \bigl((A \to X) + A \times X\bigr) \to F\,X\\
+    &\cong \bigl(\E{X} (A \to X) \to F\,X\bigr)
+      \times \bigl(\E{X} A \times X \to F\,X\bigr)
+      \why{Lemma~\ref{lem:basic}(iii)}\\
+    &\cong F\,A \times \E{X} A \to (X \to F\,X)
+      \why{Yoneda, currying}\\
+    &\cong F\,A \times \bigl(A \to \E{X} (1 \to X) \to F\,X\bigr)
+      \why{Lemma~\ref{lem:basic}(iii)}\\
+    &\cong F\,A \times (A \to F\,1)
+      \why{Yoneda}
+  \end{align*}
+  So $H\,F \cong \CE{A} \E{X} G_A\,X \to F\,X$ is a coend of representables,
+  and
+  \begin{align*}
+    \E{F} H\,F \to J\,F
+    &\cong \E{F} \bigl(\CE{A} \E{X} G_A\,X \to F\,X\bigr) \to J\,F\\
+    &\cong \E{A}\E{F} \bigl(\E{X} G_A\,X \to F\,X\bigr) \to J\,F
+      \why{Lemma~\ref{lem:basic}(i), (ii)}\\
+    &\cong \E{A} J\,G_A
+      \why{Yoneda in $\uFun$}
+  \end{align*}
+  Note that $G_A$ is contravariant in $A$ through $A \to X$ and covariant
+  through $A \times X$. Both $\CE{A}$ and $\E{A}$ are taken over this mixed
+  variance, which matches the mixed variance of $F\,A \times (A \to F\,1)$.
+
+  More generally, $F\,A \times (A \to F\,C) \cong \E{X} G_A\,X \to F\,X$ for
+  $G_A\,X = (A \to X) + A \times (C \to X)$: only the second summand changes.
+\end{example}
+
+\begin{example}[$F\,(F\,1) \to F\,(F\,1)$]\label{ex:ff1ff1}
+  Take $J = H$ in Example~\ref{ex:ff1}. Since
+  $G_A\,1 = (A \to 1) + A \times 1 \cong 1 + A$,
+  \begin{align*}
+    \E{F} H\,F \to H\,F
+    &\cong \E{A} H\,G_A
+    = \E{A} G_A\,(G_A\,1)\\
+    &\cong \E{A} (A \to 1 + A) + A \times (1 + A)\\
+    &\cong \E{A} (A \to 1 + A) + \E{A} A \times (1 + A)
+      \why{Lemma~\ref{lem:basic}(vi)}\\
+    &\cong \E{A} (A \to 1 + A)
+      \why{Lemma~\ref{lem:basic}(iv): $0 \times (1+0) = 0$}\\
+    &\cong (1 + \Id)\,1 = 2
+      \why{Yoneda, $\Id = (1 \to -)$}
+  \end{align*}
+  The last end is also the set of container morphisms
+  $(1 \cont 1) \Mor (2 \cont \lambda b.\,b = 1)$, i.e.\
+  $\SIG{f : 1 \to 2}{\PI{x : 1}{(f\,x = 1) \to 1}} \cong 2$.
+  Writing $y = F\,!\,x : F\,1$ for $x : F\,(F\,1)$, the two transformations
+  are
+  \[
+    x \mapsto x
+    \qquad\text{and}\qquad
+    x \mapsto F\,(\lambda\_.\,y)\,y.
+  \]
+  The second one collapses $x$ to its outer shape $y$, then relabels every
+  position with $y$. For $F = \mathsf{List}$ it replaces each entry of a list
+  of natural numbers with the length of the list.
+\end{example}
+
+\begin{remark}[The obvious generalisation is too small]\label{rem:naive}
+  The obvious notion of morphism maps shapes forwards, maps occurrences of $F$
+  backwards, and recursively gives a morphism between the nested containers
+  at corresponding occurrences. In Example~\ref{ex:f1ff1} the nested source
+  container is the constant $1$, which has no occurrence of $F$, while the
+  nested target container is $F\,1$; so there is no morphism, although there
+  is one transformation. In Example~\ref{ex:ff1ff1} the obvious notion only
+  finds the identity. The missing transformations use the outer element
+  inside the nested position. So the nested morphism must be able to use the
+  \emph{context}: everything that is in scope at the outer level.
+\end{remark}
+
+\section{Morphisms of containers of kind $(\ast\to\ast)\to\ast$}
+\label{sec:second-order}
+
+\subsection{Syntax}
+
+Second-order containers are sums of monomials. We define two mutually
+inductive records:
+\begin{align*}
+  \Gamma : \Mon \quad&\text{with}\quad
+    \Gamma\pr{P} : \Set,\quad
+    \Gamma\pr{R} : \Gamma\pr{P} \to \Contt,\\
+  H : \Contt \quad&\text{with}\quad
+    H\pr{S} : \Set,\quad
+    H\pr{M} : H\pr{S} \to \Mon.
+\end{align*}
+We write $\mon\,P\,R$ and $S \cont M$ for the constructors. The extensions are
+\[
+  \Gamma\,F = \PI{p : \Gamma\pr{P}}{F\,(\Gamma\pr{R}\,p\,F)},
+  \qquad
+  H\,F = \SIG{s : H\pr{S}}{H\pr{M}\,s\,F}.
+\]
+So $\Gamma\pr{P}$ is the set of occurrences of $F$ in the monomial, and
+$\Gamma\pr{R}\,p$ is the container nested under occurrence $p$. Every monomial
+is connected, since $\Gamma\,1 = 1$.
+
+The product of monomials concatenates occurrences:
+\[
+  \mon\,P\,R \otimes \mon\,P'\,R' = \mon\,(P + P')\,(\case\,R\,R'),
+  \qquad
+  (\Gamma \otimes \Delta)\,F \cong \Gamma\,F \times \Delta\,F.
+\]
+The product of a monomial with a container distributes over the sum:
+\[
+  \Gamma \oC (S \cont M) = S \cont \lambda s.\,\Gamma \otimes M\,s,
+  \qquad
+  (\Gamma \oC H)\,F \cong \Gamma\,F \times H\,F.
+\]
+
+\begin{example}
+  $F\,1 = 1 \cont \lambda\_.\,\mon\,1\,(\lambda\_.\,\mathbf{1})$, where
+  $\mathbf{1} = 1 \cont \lambda\_.\,\mon\,0\,!$ is the constant $1$.
+  $F\,(F\,1) = 1 \cont \lambda\_.\,\mon\,1\,(\lambda\_.\,F\,1)$.
+\end{example}
+
+\subsection{The key lemma}
+
+The key lemma handles a target with a single occurrence of $F$ at the top.
+
+\begin{lemma}[Key lemma]\label{lem:key}
+  Let $\Gamma : \Mon$ and write $R_p = \Gamma\pr{R}\,p$. For any
+  $K : \uFun \to \uSet$,
+  \[
+    \E{F} \Gamma\,F \to F\,(K\,F)
+    \;\cong\;
+    \SIG{p : \Gamma\pr{P}}{\PI{s : R_p\pr{S}}{\E{F} (\Gamma \otimes R_p\pr{M}\,s)\,F \to K\,F}}.
+  \]
+\end{lemma}
+
+Read the right-hand side as follows. The target $F$ must come from one of the
+top-level occurrences $p$ of the source. Then we do case analysis on the
+shape $s$ of the container nested at $p$, and continue with the target $K\,F$
+in the context $\Gamma$ extended by the monomial $R_p\pr{M}\,s$.
+
+\begin{proof}
+  \emph{Coyoneda.} The coend variable ranges over families
+  $A : \PI{p : \Gamma\pr{P}}{R_p\pr{S} \to \Set}$, refining the arity of
+  occurrence $p$ by the shape of $R_p$. Coyoneda in this category of families
+  gives
+  \[
+    \Gamma\,F \;\cong\; \CE{A} \bigl(\E{X} G_A\,X \to F\,X\bigr) \times \Delta_A\,F,
+  \]
+  where
+  \begin{align*}
+    G_A\,X &= \SIG{p : \Gamma\pr{P}}{\bigl(\SIG{s : R_p\pr{S}}{A\,p\,s}\bigr) \to X},\\
+    \Delta_A\,F &= \PI{p : \Gamma\pr{P}}{\PI{s : R_p\pr{S}}{A\,p\,s \to R_p\pr{M}\,s\,F}}.
+  \end{align*}
+  The first factor is Yoneda in $\uSet$ applied to
+  $\PI{p}{F\,(\SIG{s}{A\,p\,s})}$. The second factor, $\Delta_A$, is a
+  product of monomials, hence a monomial and connected.
+
+  \emph{Derivation.}
+  \begin{align*}
+    &\E{F} \Gamma\,F \to F\,(K\,F)\\
+    &\cong \E{A}\E{F} \bigl(\E{X} G_A\,X \to F\,X\bigr) \times \Delta_A\,F \to F\,(K\,F)
+      \why{Lemma~\ref{lem:basic}(i), (ii)}\\
+    &\cong \E{A}\E{F} \Delta_A\,F \to G_A\,(K\,(G_A + F)) + F\,(K\,(G_A + F))
+      \why{shift}\\
+    &\cong \E{A}\E{F} \Delta_A\,F \to G_A\,(K\,(G_A + F)) \;+\;
+      \E{A}\E{F} \Delta_A\,F \to F\,(K\,(G_A + F))
+      \why{Lemmas~\ref{lem:connected}, \ref{lem:basic}(vi)}\\
+    &\cong \E{A}\E{F} \Delta_A\,F \to G_A\,(K\,(G_A + F))
+      \why{see below}\\
+    &\cong \SIG{p}{\E{A}\E{F} \Delta_A\,F \to \bigl(\SIG{s}{A\,p\,s}\bigr) \to K\,(G_A + F)}
+      \why{Lemmas~\ref{lem:connected}, \ref{lem:basic}(vi)}\\
+    &\cong \SIG{p}{\PI{s}{\E{A}\E{F} A\,p\,s \times \Delta_A\,F \to K\,(G_A + F)}}
+      \why{Lemma~\ref{lem:basic}(iii), currying}\\
+    &\cong \SIG{p}{\PI{s}{\E{A}\E{F} \Delta_A\,F \times R_p\pr{M}\,s\,F \to K\,(G_A + F)}}
+      \why{fresh element}\\
+    &\cong \SIG{p}{\PI{s}{\E{A}\E{F} \bigl(\E{X} G_A\,X \to F\,X\bigr) \times \Delta_A\,F \times R_p\pr{M}\,s\,F \to K\,F}}
+      \why{shift}\\
+    &\cong \SIG{p}{\PI{s}{\E{F} \bigl(\CE{A}\bigl(\E{X} G_A\,X \to F\,X\bigr) \times \Delta_A\,F\bigr) \times R_p\pr{M}\,s\,F \to K\,F}}
+      \why{Lemma~\ref{lem:basic}(i), (ii)}\\
+    &\cong \SIG{p}{\PI{s}{\E{F} (\Gamma \otimes R_p\pr{M}\,s)\,F \to K\,F}}
+      \why{Coyoneda}
+  \end{align*}
+
+  \emph{The second summand vanishes.} At the empty family $A = 0$ we have
+  $\Delta_0\,F = 1$ and $G_0\,X = \Gamma\pr{P}$, a constant functor. So the
+  component at $A = 0$ is $\E{F} F\,(K\,(\Gamma\pr{P} + F))$, which is
+  covariant in $F$. By Lemma~\ref{lem:basic}(iv) it is its value at the
+  constant functor $0$, which is $\emptyset$. By
+  Lemma~\ref{lem:basic}(v) the whole end over $A$ is empty. This is the step
+  where the occurrences nested under an $F$ are excluded: they cannot escape
+  the outer $F$.
+
+  \emph{Fresh element.} As a function of $A$, the integrand is
+  $A\,p\,s \to L\,A\,A$ with
+  $L\,A^-\,A^+ = \E{F} \Delta_{A^+}\,F \to K\,(G_{A^-} + F)$. Here $\Delta$
+  occupies the covariant slot: it is contravariant in $A$ and occurs in a
+  domain. Lemma~\ref{lem:fresh} replaces $A^+$ by $A + \delta_{p,s}$, and
+  $\Delta_{A+\delta_{p,s}}\,F \cong \Delta_A\,F \times R_p\pr{M}\,s\,F$.
+
+  \emph{Undoing.} The last three steps undo the shift (now with $L = K$ and
+  the context extended by $R_p\pr{M}\,s$) and the Coyoneda step. They are
+  needed so that the result has the same form as the start: a monomial source
+  and a target.
+\end{proof}
+
+\begin{remark}
+  The undoing can be avoided by working in shifted form throughout, with the
+  invariant $\E{A}\E{F} \Delta_A\,F \to J\,(G_A + F)$. Then each new context
+  $R_p\pr{M}\,s$ is opened by Coyoneda and shift on its own, which extends
+  $G_A$. This matches the reading of morphisms as terms in context, with
+  $G_A$ as the variables in scope.
+\end{remark}
+
+\subsection{The representation theorem}
+
+\begin{definition}
+  A morphism $f : H \Mor J$ of second-order containers is a record with
+  fields
+  \begin{align*}
+    f\pr{S} &: H\pr{S} \to J\pr{S},\\
+    f\pr{P} &: \PI{s : H\pr{S}}{(J\pr{M}\,(f\pr{S}\,s))\pr{P} \to (H\pr{M}\,s)\pr{P}},\\
+    f\pr{R} &: \PI{s : H\pr{S}}{\PI{q : (J\pr{M}\,(f\pr{S}\,s))\pr{P}}{
+      H\pr{M}\,s \oC (H\pr{M}\,s)\pr{R}\,(f\pr{P}\,s\,q)
+      \;\Mor\;
+      (J\pr{M}\,(f\pr{S}\,s))\pr{R}\,q}}.
+  \end{align*}
+  The definition is by recursion on the target $J$, which is an inductive
+  type, so it is well founded. The source grows: it accumulates contexts.
+\end{definition}
+
+Shapes go forwards and occurrences of $F$ go backwards, as before. The
+difference to the obvious generalisation is the source of the recursive call:
+$H\pr{M}\,s \oC R$ instead of $R$, so the nested morphism can use the
+context $H\pr{M}\,s$. Deeper down, $f\pr{P}$ can therefore point to any
+occurrence of an enclosing monomial.
+
+\begin{theorem}
+  $\E{F} H\,F \to J\,F \;\cong\; H \Mor J$.
+\end{theorem}
+
+\begin{proof}
+  Write $\Gamma_s = H\pr{M}\,s$ and $\Theta_t = J\pr{M}\,t$. Then
+  \begin{align*}
+    &\E{F} H\,F \to J\,F\\
+    &\cong \PI{s : H\pr{S}}{\E{F} \Gamma_s\,F \to J\,F}
+      \why{map out of $\Sigma$, Lemma~\ref{lem:basic}(iii)}\\
+    &\cong \PI{s}{\SIG{t : J\pr{S}}{\E{F} \Gamma_s\,F \to \Theta_t\,F}}
+      \why{$\Gamma_s$ connected}\\
+    &\cong \PI{s}{\SIG{t}{\PI{q : \Theta_t\pr{P}}{\E{F} \Gamma_s\,F \to F\,(\Theta_t\pr{R}\,q\,F)}}}
+      \why{Lemma~\ref{lem:basic}(iii)}\\
+    &\cong \PI{s}{\SIG{t}{\PI{q}{\SIG{p : \Gamma_s\pr{P}}{\PI{s' : (\Gamma_s\pr{R}\,p)\pr{S}}{
+      \E{F} (\Gamma_s \otimes (\Gamma_s\pr{R}\,p)\pr{M}\,s')\,F \to \Theta_t\pr{R}\,q\,F}}}}}
+      \why{key lemma}\\
+    &\cong \PI{s}{\SIG{t}{\PI{q}{\SIG{p}{
+      \E{F} (\Gamma_s \oC \Gamma_s\pr{R}\,p)\,F \to \Theta_t\pr{R}\,q\,F}}}}
+      \why{map out of $\Sigma$}\\
+    &\cong \PI{s}{\SIG{t}{\PI{q}{\SIG{p}{
+      \Gamma_s \oC \Gamma_s\pr{R}\,p \;\Mor\; \Theta_t\pr{R}\,q}}}}
+      \why{induction}
+  \end{align*}
+  Applying TAC to $\PI{s}{\SIG{t}{}}$ gives $f\pr{S}$, applying it to
+  $\PI{q}{\SIG{p}{}}$ gives $f\pr{P}$, and the remaining function is
+  $f\pr{R}$.
+\end{proof}
+
+The transformation of a morphism $f$ is
+\[
+  f\,F\,(s,\gamma) = \bigl(f\pr{S}\,s,\;
+    \lambda q.\,F\,(\lambda h.\,f\pr{R}\,s\,q\,F\,(\gamma,h))\,(\gamma\,(f\pr{P}\,s\,q))\bigr),
+\]
+where $(\gamma,h)$ pairs the context $\gamma : \Gamma_s\,F$ with the element
+$h$ found under $F$, as an element of $(\Gamma_s \oC \Gamma_s\pr{R}\,p)\,F$.
+
+\begin{example}
+  For $F\,(F\,1) \Mor F\,(F\,1)$, the fields $f\pr{S}$ and $f\pr{P}$ are
+  trivial. The field $f\pr{R} : \mon\,1\,(\lambda\_.\,F\,1) \oC F\,1 \Mor F\,1$
+  has a source with one shape and two occurrences of $F$, each with nested
+  $\mathbf{1}$. Its $f\pr{P}$ chooses one of the two occurrences, and the
+  rest is unique. So there are $2$ morphisms, as in
+  Example~\ref{ex:ff1ff1}. Similarly $F\,1 \Mor F\,(F\,1)$ has exactly one
+  morphism, as in Example~\ref{ex:f1ff1}.
+\end{example}
+
+\section{Morphisms of containers of kind $(\ast\to\ast)\to(\ast\to\ast)$}
+\label{sec:fx}
+
+\subsection{Uncurrying}
+
+A functor of kind $(\ast\to\ast)\to(\ast\to\ast)$ is, after uncurrying, a
+copresheaf on $\Cat = \uFun \times \uSet$. Its representables are
+\[
+  \Cat((G,B),(F,X)) = \bigl(\E{Y} G\,Y \to F\,Y\bigr) \times (B \to X),
+\]
+so positions for $X$ are a second kind of representable. Coproducts in $\Cat$
+are pointwise, and $(0,0)$ and $(1,1)$ are initial and terminal. Everything in
+Section~\ref{sec:ends} applies to $\Cat$, with ends written
+$\E{F,X}$.
+
+\subsection{Syntax}
+
+Monomials get a field for the positions of $X$:
+\begin{align*}
+  \Gamma : \Mon \quad&\text{with}\quad
+    \Gamma\pr{PX} : \Set,\quad
+    \Gamma\pr{P} : \Set,\quad
+    \Gamma\pr{R} : \Gamma\pr{P} \to \Contt,\\
+  \Gamma\,(F,X) &= (\Gamma\pr{PX} \to X) \times
+    \PI{p : \Gamma\pr{P}}{F\,(\Gamma\pr{R}\,p\,(F,X))},
+\end{align*}
+and $H : \Contt$ is a sum of monomials as before. The product $\otimes$
+concatenates both kinds of positions. For example $X$ is
+$1 \cont \lambda\_.\,\mon\,1\,0\,!$, and $F\,X$ is
+$1 \cont \lambda\_.\,\mon\,0\,1\,(\lambda\_.\,X)$. The kind
+$(\ast\to\ast)\to\ast$ is the special case where all $\Gamma\pr{PX}$ are empty.
+
+\subsection{Lemmas}
+
+\begin{lemma}[$X$-lemma]
+  $\E{F,X} \Gamma\,(F,X) \to X \;\cong\; \Gamma\pr{PX}$.
+\end{lemma}
+
+\begin{proof}
+  Coyoneda as in the key lemma, now with representable
+  $\Cat((G_A,\Gamma\pr{PX}),(F,X))$ and context $\Delta_A$. The shift
+  turns the target into $\Gamma\pr{PX} + X$. Since $\Delta_A$ is connected,
+  the end splits into
+  \[
+    \E{A}\E{F,X} \Delta_A\,(F,X) \to \Gamma\pr{PX}
+    \;+\;
+    \E{A}\E{F,X} \Delta_A\,(F,X) \to X.
+  \]
+  The first summand is $\Gamma\pr{PX}$, because the integrand is constant and
+  connected. The second is empty at $A = 0$: there $\Delta_0 = 1$, and
+  $\E{F,X} X$ is the value at $(0,0)$, which is $\emptyset$.
+\end{proof}
+
+So a target position of $X$ can only come from a position of $X$ in the
+context, never from one nested under $F$.
+
+\begin{lemma}[Key lemma]
+  With $R_p = \Gamma\pr{R}\,p$ and any $K : \Cat \to \uSet$,
+  \begin{align*}
+    &\E{F,X} \Gamma\,(F,X) \to F\,(K\,(F,X))\\
+    &\quad\cong\;
+    \SIG{p : \Gamma\pr{P}}{\PI{s : R_p\pr{S}}{\E{F,X} (\Gamma \otimes R_p\pr{M}\,s)\,(F,X) \to K\,(F,X)}}.
+  \end{align*}
+\end{lemma}
+
+\begin{proof}
+  As for Lemma~\ref{lem:key}, on $\Cat$. The context extension
+  $\Gamma \otimes R_p\pr{M}\,s$ now also adds the positions of $X$ of
+  $R_p\pr{M}\,s$.
+\end{proof}
+
+\subsection{The representation theorem}
+
+\begin{definition}
+  A morphism $f : H \Mor J$ has the fields $f\pr{S}$, $f\pr{P}$ and $f\pr{R}$
+  as in Section~\ref{sec:second-order}, and in addition
+  \[
+    f\pr{X} : \PI{s : H\pr{S}}{(J\pr{M}\,(f\pr{S}\,s))\pr{PX} \to (H\pr{M}\,s)\pr{PX}}.
+  \]
+\end{definition}
+
+\begin{theorem}
+  $\E{F,X} H\,(F,X) \to J\,(F,X) \;\cong\; H \Mor J$.
+\end{theorem}
+
+\begin{proof}
+  As before, with $\Gamma_s = H\pr{M}\,s$ and $\Theta_t = J\pr{M}\,t$:
+  \begin{align*}
+    &\E{F,X} H\,(F,X) \to J\,(F,X)\\
+    &\cong \PI{s}{\SIG{t}{\E{F,X} \Gamma_s\,(F,X) \to \Theta_t\,(F,X)}}\\
+    &\cong \PI{s}{\SIG{t}{\bigl(\Theta_t\pr{PX} \to \E{F,X} \Gamma_s\,(F,X) \to X\bigr)
+      \times \PI{q}{\E{F,X} \Gamma_s\,(F,X) \to F\,(\Theta_t\pr{R}\,q\,(F,X))}}}\\
+    &\cong \PI{s}{\SIG{t}{\bigl(\Theta_t\pr{PX} \to \Gamma_s\pr{PX}\bigr)
+      \times \PI{q}{\SIG{p}{\Gamma_s \oC \Gamma_s\pr{R}\,p \;\Mor\; \Theta_t\pr{R}\,q}}}}
+  \end{align*}
+  by the $X$-lemma, the key lemma and induction. TAC gives $f\pr{S}$,
+  $f\pr{X}$, $f\pr{P}$ and $f\pr{R}$.
+\end{proof}
+
+Without occurrences of $F$ this is exactly the first-order morphism
+$(f\pr{S}, f\pr{X})$. The transformation of $f$ is as before, with the
+positions of $X$ precomposed:
+$(s,(\xi,\varphi)) \mapsto (f\pr{S}\,s,\; \xi \circ f\pr{X}\,s,\; \dots)$.
+
+\begin{example}[$X \times F\,X \to F\,X$]
+  The source has one shape, one position of $X$ (call it $x$), and one
+  occurrence of $F$ (call it $e$) with nested $X$. The fields $f\pr{S}$ and
+  $f\pr{X}$ are trivial, and $f\pr{P}$ must pick $e$. Then
+  $f\pr{R} : \Gamma \oC X \Mor X$, and both sides have one shape and no
+  occurrence of $F$, so $f\pr{R}$ is a choice of one of the two positions of
+  $X$ in $\Gamma \otimes \mon\,1\,0\,!$:
+  \begin{itemize}
+  \item the inner one gives $(x,e) \mapsto e$;
+  \item the outer one gives $(x,e) \mapsto F\,(\lambda\_.\,x)\,e$.
+  \end{itemize}
+  The obvious generalisation only finds the first.
+\end{example}
+
+\section{Agda and open questions}
+
+The definitions are formalised in Agda:
+\begin{itemize}
+\item kind $(\ast\to\ast)\to\ast$ in \texttt{src/Data/2ContF.agda};
+\item kind $(\ast\to\ast)\to(\ast\to\ast)$ in \texttt{src/Data/2ContFX.agda}.
+\end{itemize}
+Open points:
+\begin{itemize}
+\item explicit definitions of identity and composition on the representation
+  $\Mor$. They exist abstractly, by transport along the representation
+  theorem. Defined directly, the identity needs weakening, since $f\pr{R}$
+  has the extended source $\Gamma \oC R$, and composition needs substitution
+  of contexts;
+\item a formal proof of the representation theorems, in particular the shift,
+  fresh-element and key lemmas;
+\item the general case of higher kinds.
+\end{itemize}
+
+\end{document}

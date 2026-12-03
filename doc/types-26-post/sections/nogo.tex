@@ -2,11 +2,18 @@
 \label{sec:nogo}
 
 In this section, we sketch an argument showing that, in the present setting,
-W-types beyond \AgdaFunction{2W} cannot exist. Suppose general higher-order
-W-types exist, that is, we \AgdaKeyword{postulate}
+W-types beyond \AgdaFunction{2W} cannot exist.
+
+\begin{theorem}
+\label{thm:nogo}
+Suppose general higher-order W-types exist, that is, we \AgdaKeyword{postulate}
 
 \input{code/hw}
 
+Then \AgdaDatatype{⊥} is derivable.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
 Within the calculus, we can define the signature of the ordinary W-type as a
 higher-order container:
 
@@ -44,3 +51,4 @@ positive functors: taking
 we would obtain a type \AgdaBound{D} with
 \AgdaBound{D}\;\AgdaSymbol{≃}\;\AgdaSymbol{(}\AgdaBound{D}\;\AgdaSymbol{→}\;\AgdaDatatype{⊥}\AgdaSymbol{)},
 from which \AgdaDatatype{⊥} is derivable. Hence we arrive at a contradiction.
+\end{proof}

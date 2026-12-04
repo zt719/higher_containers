@@ -22,6 +22,20 @@ record _→²ᶜ_ (H J : 2Cont) : Type₁ where
     fPF : (s : S) → QF (fS s) → PF s
     fRF : (s : S) (qF : QF (fS s)) → RF s (fPF s qF) →²ᶜ LF (fS s) qF
 
+-- Identity and composition
+
+id²ᶜ : (H : 2Cont) → H →²ᶜ H
+id²ᶜ (S ◃ PX + PF + RF) =
+  id ◃ (λ s → id) + (λ s → id) + λ s pF → id²ᶜ (RF s pF)
+
+infixr 9 _∘²ᶜ_
+_∘²ᶜ_ : {H J K : 2Cont} → J →²ᶜ K → H →²ᶜ J → H →²ᶜ K
+(βS ◃ βPX + βPF + βRF) ∘²ᶜ (αS ◃ αPX + αPF + αRF) =
+  (βS ∘ αS)
+  ◃ (λ s → αPX s ∘ βPX (αS s))
+  + (λ s → αPF s ∘ βPF (αS s))
+  + λ s rF → βRF (αS s) rF ∘²ᶜ αRF s (βPF (αS s) rF)
+
 -- Interpretation / Application
 
 app→²ᶜS : {H J : 2Cont} → H →²ᶜ J

@@ -44,7 +44,7 @@ data Tm : (Θ : ConK) → ConT Θ → Ty Θ * → Set₁ where
   pair : (F : I → Ty Θ *) → ((i : I) → Tm Θ Δ (F i)) → Tm Θ Δ (Π I F)
 
 {-
-Simple semantics (GAT / SOGAT style)
+Simple semantics (GAT style)
 
 Notation: ⟦_⟧ is the interpretation.  C ⇒ D is the category of functors
 from C to D (also read as "a functor C → D").  |C| is the objects of C,

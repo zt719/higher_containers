@@ -1,0 +1,65 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+
+-- Second-order containers as first presented in the paper (Definition
+-- "Second-order containers"), with their functor interpretation and
+-- second-order W-types. The formalization in src/ uses the equivalent
+-- mutual definition with monomials.
+
+module SecondNaive where
+
+open import Prelude
+open import Data.Cont.Base using (Cont; _◃_)
+\end{code}
+%split:2cont
+\begin{code}
+record 2Cont : Type₁ where
+  pattern
+  inductive
+  constructor _◃_+_+_
+  field
+    S : Type
+    PX : S → Type
+    PF : S → Type
+    RF : (s : S) → PF s → 2Cont
+
+2⟦_⟧ : 2Cont → (Type → Type) → Type → Type
+2⟦ S ◃ PX + PF + RF ⟧ F X =
+  Σ[ s ∈ S ] ((PX s → X) × ((pF : PF s) → F (2⟦ RF s pF ⟧ F X)))
+\end{code}
+%split:2app
+\begin{code}
+appS : 2Cont → Cont → Type
+appS (S ◃ PX + PF + RF) (T ◃ Q) =
+  Σ[ s ∈ S ] ((pF : PF s) → Σ[ t ∈ T ] (Q t → appS (RF s pF) (T ◃ Q)))
+
+appP : (H : 2Cont) (F : Cont) → appS H F → Type
+appP (S ◃ PX + PF + RF) (T ◃ Q) (s , f) =
+  PX s ⊎ Σ[ pF ∈ PF s ] let (t , g) = f pF in
+    Σ[ q ∈ Q t ] appP (RF s pF) (T ◃ Q) (g q)
+
+app : 2Cont → Cont → Cont
+app H F = appS H F ◃ appP H F
+\end{code}
+%split:2w-d
+\begin{code}
+mutual
+  record 2WS-d (H' H : 2Cont) : Type where
+    constructor mk
+    inductive
+    pattern
+    open 2Cont H'
+    field
+      s : S
+      f : (pF : PF s) → Σ[ t ∈ 2WS-d H H ] (2WP-d H H t → 2WS-d (RF s pF) H)
+
+  data 2WP-d (H' H : 2Cont) (2ws : 2WS-d H' H) : Type where
+    posX : (open 2Cont H') (open 2WS-d 2ws)
+         → PX s
+         → 2WP-d H' H 2ws
+    posF : (open 2Cont H') (open 2WS-d 2ws)
+         → (Σ[ pF ∈ PF s ] let (t , g) = f pF in
+             Σ[ q ∈ 2WP-d H H t ] 2WP-d (RF s pF) H (g q))
+         → 2WP-d H' H 2ws
+\end{code}
+%split:end

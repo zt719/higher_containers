@@ -76,14 +76,14 @@ For every second-order container \AgdaBound{H}, \AgdaFunction{2W}\;\AgdaBound{H}
 \end{theorem}
 
 \begin{proof}
-See \agdamodule{Data.2W.Properties}{Data/2W/Properties.agda}.
+See \formalization{Data/2W/Properties.agda}.
 \end{proof}
 
 Dually, we define the type \AgdaFunction{2M} by coinduction-induction. The construction is almost identical, except that corecursive definitions must be guarded.
 
 \begin{definition}[Second-order M-types]
   \label{def:2m}
-  A second-order M-type is defined by coinduction-induction, where the shape \AgdaRecord{2MS-d} is given by turning \AgdaRecord{2WS-d} into coinduction, and the positions \AgdaRecord{2MP-d} are identical to \AgdaRecord{2WP-d}. See \agdamodule{Data.2M.Base}{Data/2M/Base.agda} for the explicit construction.
+  A second-order M-type is defined by coinduction-induction, where the shape \AgdaRecord{2MS-d} is given by turning \AgdaRecord{2WS-d} into coinduction, and the positions \AgdaRecord{2MP-d} are identical to \AgdaRecord{2WP-d}. See \formalization{Data/2M/Base.agda} for the explicit construction.
 
 \end{definition}
 
@@ -93,7 +93,7 @@ For every second-order container \AgdaBound{H}, \AgdaFunction{2M}\;\AgdaBound{H}
 \end{theorem}
 
 \begin{proof}
-See \agdamodule{Data.2M.Properties}{Data/2M/Properties.agda}. The uniqueness of the unfold is accepted with a \texttt{TERMINATING} pragma: it is proved by mutual recursion that is coinductive on shapes and inductive on positions, which Agda's termination checker does not recognise.
+See \formalization{Data/2M/Properties.agda}.\footnote{The uniqueness of the unfold is accepted with a \texttt{TERMINATING} pragma: it is proved by mutual recursion that is coinductive on shapes and inductive on positions, which Agda's termination checker does not recognise.}
 \end{proof}
 
 We also want to obtain a notion of the morphisms of second-order containers. Their interpretation should correspond to polymorphic functions in both \AgdaBound{X} and \AgdaBound{F}. However, it turns out that they are more involved. We may need to change our naive definition of second-order containers and some more auxiliary construction.
@@ -133,5 +133,5 @@ For first-order containers, identity and composition of morphisms are given comp
 \end{proposition}
 
 \begin{proof}
-  See \agdamodule{Data.2Cont.Category}{Data/2Cont/Category.agda}.
+  See \formalization{Data/2Cont/Category.agda}.
 \end{proof}

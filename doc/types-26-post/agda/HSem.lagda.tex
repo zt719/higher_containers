@@ -1,0 +1,41 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+
+module HSem where
+
+open import Agda.Primitive using (lsuc; lzero)
+open import Prelude
+open import HNf
+\end{code}
+\begin{code}
+⟦_⟧k : Kind → Type₁
+⟦ * ⟧k = Type
+⟦ A ⇒ B ⟧k = ⟦ A ⟧k → ⟦ B ⟧k
+
+H⟦_⟧ : HCont A → ⟦ A ⟧k
+\end{code}
+\begin{code}[hide]
+⟦_⟧c : ConK → Type₁
+⟦ • ⟧c = Lift (lsuc lzero) ⊤
+⟦ Γ ▹ A ⟧c = ⟦ Γ ⟧c × ⟦ A ⟧k
+
+⟦_⟧v : Var Γ A → ⟦ Γ ⟧c → ⟦ A ⟧k
+⟦ vz ⟧v (as , a) = a
+⟦ vs x ⟧v (as , a) = ⟦ x ⟧v as
+
+⟦_⟧nf : Nf Γ A → ⟦ Γ ⟧c → ⟦ A ⟧k
+⟦_⟧ne : Ne Γ * → ⟦ Γ ⟧c → Type
+⟦_⟧sp : Sp Γ A B → ⟦ Γ ⟧c → ⟦ A ⟧k → ⟦ B ⟧k
+
+⟦ lam t ⟧nf as a = ⟦ t ⟧nf (as , a)
+⟦ ne n ⟧nf as = ⟦ n ⟧ne as
+
+⟦_⟧ne {Γ} (S ◃ M) as =
+  Σ[ s ∈ S ] ({A : Kind} (x : Var Γ A) (p : Mon.P (M s) x)
+  → ⟦ Mon.R (M s) x p ⟧sp as (⟦ x ⟧v as))
+
+⟦ ε ⟧sp as a = a
+⟦ t , ts ⟧sp as f = ⟦ ts ⟧sp as (f (⟦ t ⟧nf as))
+
+H⟦ t ⟧ = ⟦ t ⟧nf (lift tt)
+\end{code}

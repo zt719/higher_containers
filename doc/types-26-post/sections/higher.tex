@@ -64,7 +64,7 @@ The interesting case of substitution is a neutral term. Variables other than \ab
 \end{proposition}
 
 \begin{proof}
-  By mutual induction following the definition of hereditary substitution, generalized to open normal forms: interpreting \AgdaBound{t}\;\AgdaFunction{[}\;\AgdaBound{x}\;\AgdaFunction{:=}\;\AgdaBound{u}\;\AgdaFunction{]} in an environment is the same as interpreting \AgdaBound{t} in the environment extended by the interpretation of \AgdaBound{u} at \AgdaBound{x}. In the neutral case, the two sides are related by the type-theoretic axiom of choice and by distributing products over the positions of \AgdaBound{x}; at kind \AgdaInductiveConstructor{*} the resulting isomorphisms become paths by univalence. See \agdamodule{Data.HCont.Correctness}{Data/HCont/Correctness.agda}.
+  By mutual induction following the definition of hereditary substitution, generalized to open normal forms: interpreting \AgdaBound{t}\;\AgdaFunction{[}\;\AgdaBound{x}\;\AgdaFunction{:=}\;\AgdaBound{u}\;\AgdaFunction{]} in an environment is the same as interpreting \AgdaBound{t} in the environment extended by the interpretation of \AgdaBound{u} at \AgdaBound{x}. In the neutral case, the two sides are related by the type-theoretic axiom of choice and by distributing products over the positions of \AgdaBound{x}; at kind \AgdaInductiveConstructor{*} the resulting isomorphisms become paths by univalence. See \formalization{Data/HCont/Correctness.agda}.
 \end{proof}
 
 

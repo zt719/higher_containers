@@ -43,5 +43,5 @@ The shape \AgdaRecord{S} is inductive because we are constructing an initial alg
 \end{proposition}
 
 \begin{proof}
-See our formalization.
+The algebra map sends the two summands of \AgdaFunction{SigBushᶜ}\;\AgdaFunction{Bushᶜ} to the two cases of \AgdaField{desS}, and the fold is defined by mutual induction on shapes and positions. Commutation holds by computation, and uniqueness follows by induction-induction. See \formalization{Data/Bush.agda}.
 \end{proof}

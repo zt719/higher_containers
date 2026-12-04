@@ -1,0 +1,38 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+module Second2Hom where
+
+open import Prelude
+open import Second2Prod hiding (_+_+_)
+
+infixr 0 _→²ᶜ_
+\end{code}
+\begin{code}
+record _→²ᶜ_ (H J : 2Cont) : Type where
+  pattern
+  inductive
+  constructor _◃_+_+_
+  open 2Cont H
+  open 2Cont J renaming (S to T ; M to N)
+  open 2Mon
+  field
+    fS : S → T
+    fPX : (s : S) → PX (N (fS s)) → PX (M s)
+    fPF : (s : S) → PF (N (fS s)) → PF (M s)
+    fRF : (s : S) (qF : PF (N (fS s)))
+        → M s ⋉ RF (M s) (fPF s qF) →²ᶜ RF (N (fS s)) qF
+\end{code}
+\begin{code}[hide]
+2pair : (N : 2Mon) (K : 2Cont) {F : Type → Type} {X : Type}
+      → 2⟦ N ⟧ᵐ F X → 2⟦ K ⟧ F X → 2⟦ N ⋉ K ⟧ F X
+2pair N (S ◃ M) (k , f) (s , l , g) =
+  s , case k l , λ { (inj₁ pF) → f pF ; (inj₂ qF) → g qF }
+\end{code}
+\begin{code}
+⟦_⟧→²ᶜ : {H J : 2Cont} → H →²ᶜ J
+       → (X : Type) (F : Type → Type) {F₁ : {X Y : Type} → (X → Y) → F X → F Y}
+       → 2⟦ H ⟧ F X → 2⟦ J ⟧ F X
+⟦_⟧→²ᶜ {S ◃ M} {T ◃ N} (αS ◃ αPX + αPF + αRF) X F {F₁} (s , k , f) =
+  αS s , k ∘ αPX s , λ qF → let pF = αPF s qF in
+    F₁ (λ r → ⟦ αRF s qF ⟧→²ᶜ X F {F₁} (2pair (M s) (2Mon.RF (M s) pF) (k , f) r)) (f pF)
+\end{code}

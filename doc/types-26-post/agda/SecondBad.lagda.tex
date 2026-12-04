@@ -1,0 +1,31 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+
+-- The direct inductive-inductive definition of 2W, which Agda rejects as
+-- not strictly positive. It is checked here with the positivity check
+-- switched off, only to render it in the paper.
+
+module SecondBad where
+
+open import Prelude
+open import Data.Cont.Base using (Cont; _◃_)
+open import SecondNaive using (2Cont; appS; appP)
+
+{-# NO_POSITIVITY_CHECK #-}
+\end{code}
+%split:bad2w
+\begin{code}
+mutual
+  data 2WS (H : 2Cont) : Type where
+    2supS : appS H (2W H) → 2WS H
+
+  data 2WP (H : 2Cont) (2ws : 2WS H) : Type where
+    2supP⁻ : appP H (2W H) (2supS⁻ 2ws) → 2WP H 2ws
+
+  2W : 2Cont → Cont
+  2W H = 2WS H ◃ 2WP H
+
+  2supS⁻ : {H : 2Cont} → 2WS H → appS H (2W H)
+  2supS⁻ (2supS s) = s
+\end{code}
+%split:end

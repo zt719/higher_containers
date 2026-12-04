@@ -1,0 +1,37 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+module Second2Prod where
+
+open import Prelude
+
+infixr 5 _⋉_
+\end{code}
+\begin{code}
+mutual
+  record 2Cont : Type₁ where
+    pattern
+    inductive
+    constructor _◃_
+    field
+      S : Type
+      M : S → 2Mon
+
+  record 2Mon : Type₁ where
+    inductive
+    eta-equality
+    constructor _+_+_
+    field
+      PX : Type
+      PF : Type
+      RF : PF → 2Cont
+
+_⋉_ : 2Mon → 2Cont → 2Cont
+(PX + PF + RF) ⋉ (S ◃ M) = S ◃ λ s → let QX + QF + LF = M s in
+  (PX ⊎ QX) + (PF ⊎ QF) + λ { (inj₁ pF) → RF pF ; (inj₂ qF) → LF qF }
+\end{code}
+\begin{code}[hide]
+2⟦_⟧ : 2Cont → (Type → Type) → Type → Type
+2⟦_⟧ᵐ : 2Mon → (Type → Type) → Type → Type
+2⟦ S ◃ M ⟧ F X = Σ[ s ∈ S ] 2⟦ M s ⟧ᵐ F X
+2⟦ PX + PF + RF ⟧ᵐ F X = (PX → X) × ((pF : PF) → F (2⟦ RF pF ⟧ F X))
+\end{code}

@@ -5,46 +5,7 @@ module HHom where
 
 open import Prelude
 
-infixr 20 _⇒_
-data Kind : Type where
-  * : Kind
-  _⇒_ : Kind → Kind → Kind
-
-variable A B C : Kind
-
-infixl 5 _▹_
-data ConK : Type where
-  •   : ConK
-  _▹_ : ConK → Kind → ConK
-
-variable Γ Δ Θ : ConK
-
-data Var : ConK → Kind → Type where
-  vz : Var (Γ ▹ A) A
-  vs : Var Γ A → Var (Γ ▹ B) A
-
-infixr 4 _,_
-
-mutual
-
-  data Nf : ConK → Kind → Type₁ where
-    lam : Nf (Γ ▹ A) B → Nf Γ (A ⇒ B)
-    ne  : Ne Γ → Nf Γ *
-
-  record Ne (Γ : ConK) : Type₁ where
-    constructor _◃_◃_
-    inductive
-    field
-      S : Type
-      P : S → Var Γ A → Type
-      R : (s : S) (x : Var Γ A) → P s x → Sp Γ A
-
-  data Sp : ConK → Kind → Type₁ where
-    ε   : Sp Γ A
-    _,_ : Nf Γ A → Sp Γ B → Sp Γ (A ⇒ B)
-
-HCont : Kind → Type₁
-HCont = Nf •
+open import HNf
 
 -- Weakening
 
@@ -71,67 +32,70 @@ eq (vs x) (vs y) with eq x y
 ... | diff y′ = diff (vs y′)
 
 wkNf : (x : Var Γ A) → Nf (Γ - x) B → Nf Γ B
-wkNe : (x : Var Γ A) → Ne (Γ - x) → Ne Γ
-wkSp : (x : Var Γ A) → Sp (Γ - x) B → Sp Γ B
+wkNe : (x : Var Γ A) → Ne (Γ - x) B → Ne Γ B
+wkMon : (x : Var Γ A) → Mon (Γ - x) B → Mon Γ B
+wkSp : (x : Var Γ A) → Sp (Γ - x) B C → Sp Γ B C
 
 wkNf x (lam t) = lam (wkNf (vs x) t)
 wkNf x (ne n) = ne (wkNe x n)
 
-wkNe {Γ} x (S ◃ P ◃ R) = S ◃ P′ ◃ R′
-  where
-  P′ : S → Var Γ B → Type
-  P′ s y with eq x y
-  ... | same = ⊥
-  ... | diff y′ = P s y′
+wkNe x (S ◃ M) = S ◃ λ s → wkMon x (M s)
 
-  R′ : (s : S) (y : Var Γ B) → P′ s y → Sp Γ B
-  R′ s y p with eq x y
-  ... | diff y′ = wkSp x (R s y′ p)
+wkMon {Γ} {A} {B} x (P + R) = P′ + R′
+  where
+  P′ : {D : Kind} → Var Γ D → Type
+  P′ y with eq x y
+  ... | same = ⊥
+  ... | diff y′ = P y′
+
+  R′ : {D : Kind} (y : Var Γ D) → P′ y → Sp Γ D B
+  R′ y p with eq x y
+  ... | diff y′ = wkSp x (R y′ p)
 
 wkSp x ε = ε
 wkSp x (t , ts) = wkNf x t , wkSp x ts
 
-infixl 6 _∣_
-infixl 5 _×Ne_
-infixr 5 _×Nf_ _⋉_
-_∣_ : (H : Ne Γ) → Ne.S H → Ne Γ
-(S ◃ P ◃ R) ∣ s = ⊤ ◃ (λ _ → P s) ◃ (λ _ → R s)
+variable
+  t u : Nf Γ A
+  ts us : Sp Γ B C
 
-_×Ne_ : Ne Γ → Ne Γ → Ne Γ
-(S ◃ P ◃ R) ×Ne (T ◃ Q ◃ L) = (S × T)
-  ◃ (λ (s , t) x → P s x ⊎ Q t x)
-  ◃ (λ (s , t) x → λ { (inj₁ p) → R s x p ; (inj₂ q) → L t x q })
+infixr 5 _·_ _⋉Ne_ _⋉Nf_ _⋉sp_
+_·_ : Mon Γ B → Mon Γ B → Mon Γ B
+(P + R) · (Q + L) = (λ x → P x ⊎ Q x) + λ x → λ { (inj₁ p) → R x p ; (inj₂ q) → L x q }
+
+_⋉Ne_ : Mon Γ B → Ne Γ B → Ne Γ B
+m ⋉Ne (S ◃ M) = S ◃ λ s → m · M s
 
 mutual
-  _×Nf_ : Ne Γ → Nf Γ A → Nf Γ A
-  m ×Nf lam t = lam (wkNe vz m ×Nf t)
-  m ×Nf ne n = ne (m ×Ne n)
+  _⋉Nf_ : Mon Γ * → Nf Γ A → Nf Γ A
+  m ⋉Nf lam t = lam (wkMon vz m ⋉Nf t)
+  m ⋉Nf ne n = ne (m ⋉Ne n)
 
-  _⋉_ : Ne Γ → Sp Γ A → Sp Γ A
-  m ⋉ ε = ε
-  m ⋉ (t , ts) = (m ×Nf t) , (m ⋉ ts)
+  _⋉sp_ : Mon Γ * → Sp Γ A B → Sp Γ A B
+  m ⋉sp ε = ε
+  m ⋉sp (t , ts) = (m ⋉Nf t) , (m ⋉sp ts)
 \end{code}
 \begin{code}
 mutual
   data NfHom : Nf Γ A → Nf Γ A → Type₁ where
     lam : {t u : Nf (Γ ▹ A) B} → NfHom t u → NfHom (lam t) (lam u)
-    ne  : {H J : Ne Γ} → NeHom H J → NfHom (ne H) (ne J)
+    ne  : {H J : Ne Γ *} → NeHom H J → NfHom (ne H) (ne J)
 
-  record NeHom {Γ : ConK} (H J : Ne Γ) : Type₁ where
+  record NeHom {Γ : ConK} (H J : Ne Γ *) : Type₁ where
     constructor _◃_◃_
     inductive
     open Ne H
-    open Ne J renaming (S to T ; P to Q ; R to L)
+    open Ne J renaming (S to T ; M to N)
+    open Mon
     field
       fS : S → T
-      fP : (s : S) (x : Var Γ A) → Q (fS s) x → P s x
-      fR : (s : S) (x : Var Γ A) (q : Q (fS s) x)
-         → SpHom (H ∣ s ⋉ R s x (fP s x q)) (L (fS s) x q)
+      fP : (s : S) (x : Var Γ A) → P (N (fS s)) x → P (M s) x
+      fR : (s : S) (x : Var Γ A) (q : P (N (fS s)) x)
+         → SpHom (M s ⋉sp R (M s) x (fP s x q)) (R (N (fS s)) x q)
 
-  data SpHom : Sp Γ A → Sp Γ A → Type₁ where
+  data SpHom : Sp Γ A B → Sp Γ A B → Type₁ where
     ε   : SpHom {Γ} {A} ε ε
-    _,_ : {t u : Nf Γ A} {ts us : Sp Γ B}
-        → NfHom t u → SpHom ts us → SpHom (t , ts) (u , us)
+    _,_ : NfHom t u → SpHom ts us → SpHom (t , ts) (u , us)
 
 HContHom : HCont A → HCont A → Type₁
 HContHom = NfHom

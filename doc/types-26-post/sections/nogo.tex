@@ -6,7 +6,7 @@ W-types beyond \AgdaFunction{2W} cannot exist.
 
 \begin{theorem}
 \label{thm:nogo}
-Suppose general higher-order W-types exist, that is, we \AgdaKeyword{postulate}
+Suppose general higher-order W-types exist, that is, we \AgdaKeyword{postulate} an operator \AgdaPostulate{HW} which yields a fixed-point of every higher-order container of kind \AgdaGeneralizable{A}\;\AgdaOperator{\AgdaInductiveConstructor{⇒}}\;\AgdaGeneralizable{A}:
 
 \input{code/hw}
 
@@ -24,8 +24,8 @@ Morally, \AgdaFunction{SigWᶜ} represents the operation
 
 \input{code/wc}
 
-Correspondingly, the \emph{external} W-type is the functor obtained by applying the
-functor interpretation to the internal one:
+Correspondingly, the \emph{external} W-type is obtained by applying the internal one
+within the calculus, using hereditary substitution:
 
 \input{code/wext}
 
@@ -41,9 +41,13 @@ However, if we instead use the type interpretation, we obtain
 
 \input{code/wbad}
 
-which assigns a fixed-point
+Since the type interpretation commutes with application, that is,
+\[
+\AgdaFunction{H⟦}\;\AgdaFunction{napp}\;\AgdaBound{H}\;\AgdaBound{u}\;\AgdaFunction{⟧}\;\AgdaSymbol{≃}\;\AgdaFunction{H⟦}\;\AgdaBound{H}\;\AgdaFunction{⟧}\;\AgdaSymbol{(}\AgdaFunction{H⟦}\;\AgdaBound{u}\;\AgdaFunction{⟧}\AgdaSymbol{)}
+\]
+the equation \AgdaPostulate{HW-fix}\;\AgdaFunction{SigWᶜ} yields a fixed-point
 \AgdaFunction{W-bad}\;\AgdaBound{F}\;\AgdaSymbol{≃}\;\AgdaBound{F}\;\AgdaSymbol{(}\AgdaFunction{W-bad}\;\AgdaBound{F}\AgdaSymbol{)}
-to \emph{every} function
+for \emph{every} function
 \AgdaBound{F}\;\AgdaSymbol{:}\;\AgdaPrimitive{Type}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}.
 This cannot hold, since fixed-points are only guaranteed to exist for strictly
 positive functors: taking
@@ -52,3 +56,6 @@ we would obtain a type \AgdaBound{D} with
 \AgdaBound{D}\;\AgdaSymbol{≃}\;\AgdaSymbol{(}\AgdaBound{D}\;\AgdaSymbol{→}\;\AgdaDatatype{⊥}\AgdaSymbol{)},
 from which \AgdaDatatype{⊥} is derivable. Hence we arrive at a contradiction.
 \end{proof}
+
+\paragraph*{A categorical perspective}
+The argument above is an instance of a general no-go theorem, which we only summarize here; details will appear in a separate note~\cite{FixedPointsNote}. Kind contexts and normal forms form a cartesian closed wild category~\cite{CapriottiK18,SattlerW26}, with hereditary substitution as composition, and the type interpretation is a cartesian closed functor into the wild category of large types, sending \AgdaInductiveConstructor{*} to \AgdaPrimitive{Type}. Cartesian closed functors preserve parameterized fixed points~\cite{BloomE96}, and hence internal fixed point operators. Using Böhm's operator $\Phi_A = \lambda M\,f.\,f\,(M\,f)$~\cite{Polonsky20}, internal fixed point operators on an object $A$ correspond to fixed points of $\Phi_A$, which lives two orders higher than $A$. Since \AgdaPrimitive{Type} has no internal fixed point operator, as $D \simeq (D \to \bot)$ is contradictory, $\Phi_{*}$ has no fixed point. As \AgdaFunction{SigWᶜ} is precisely the name of $\Phi_{*}$, no higher-order container is a fixed point of \AgdaFunction{SigWᶜ}. Thus not only is there no operator \AgdaPostulate{HW} as in Theorem~\ref{thm:nogo}, there is not even a single fixed point of this particular higher-order container.

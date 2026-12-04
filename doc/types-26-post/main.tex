@@ -62,7 +62,7 @@
 \ccsdesc[500]{Theory of computation~Type theory}
 \ccsdesc[300]{Theory of computation~Categorical semantics}
 
-\keywords{containers, higher-kinded types, proof assistant}
+\keywords{containers, nested datatypes, higher-kinded types, W-types, hereditary substitution, Cubical Agda}
 
 \category{} %optional, e.g. invited paper
 
@@ -70,11 +70,12 @@
 %\relatedversiondetails[linktext={opt. text shown instead of the URL}, cite=DBLP:books/mk/GrayR93]{Classification (e.g. Full Version, Extended Version, Previous Version}{URL to related version} %linktext and cite are optional
 
 %\supplement{}%optional, e.g. related research data, source code, ... hosted on a repository like zenodo, figshare, GitHub, ...
+\supplementdetails{Software}{https://github.com/zt719/higher_containers}
 %\supplementdetails[linktext={opt. text shown instead of the URL}, cite=DBLP:books/mk/GrayR93, subcategory={Description, Subcategory}, swhid={Software Heritage Identifier}]{General Classification (e.g. Software, Dataset, Model, ...)}{URL to related version} %linktext, cite, and subcategory are optional
 
 %\funding{(Optional) general funding statement \dots}%optional, to capture a funding statement, which applies to all authors. Please enter author specific funding statements as fifth argument of the \author macro.
 
-\acknowledgements{I want to thank \dots}%optional
+\acknowledgements{We want to thank Szumi Xie.}
 
 \nolinenumbers %uncomment to disable line numbering
 
@@ -109,7 +110,7 @@ functions on types using infinite products and coproducts. We show that, in this
 beyond the second order do not exist: a third-order fixed-point operator would
 yield an internal fixed-point for every type operator, which contradicts Cantor's
 theorem. We discuss ways to overcome this limitation and to further extend
-higher containers. All results are formalized in Cubical Agda.
+higher containers. Our results are formalized in Cubical Agda.
 \end{abstract}
 
 \input{sections/introduction}
@@ -119,10 +120,12 @@ higher containers. All results are formalized in Cubical Agda.
 \input{sections/second}
 \input{sections/higher}
 \input{sections/nogo}
-\input{sections/fixedpoints}
+% \input{sections/fixedpoints} % summarized at the end of Section 7; details in the arXiv note
 \input{sections/conclusions}
 
-Bibliography
+
+\paragraph*{Use of AI tools}
+Claude (Anthropic) was used to assist with editing the text and with parts of the Agda formalization. All content was checked by the authors, who take full responsibility for it.
 
 \bibliography{references}
 

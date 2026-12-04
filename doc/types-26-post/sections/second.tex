@@ -3,7 +3,7 @@
 
 In this section, we discuss how the example of Section~\ref{sec:bush} generalizes to second-order containers and second-order W-types.
 
-The signature of bush can be read as the polynomial $h(f , x) = 1 + x \times f(f(x))$ in a type variable $x$ and a function variable $f$. In general, we may think of a notion of \emph{second-order polynomial} as an infinitary polynomial in $x$ and $f$, where each occurrence of $f$ is applied to an inner such polynomial. This leads to a definition of second-order containers.
+The signature of \AgdaDatatype{Bush} can be read as the second-order polynomial $h(f , x) = 1 + x \times f(f(x))$ in a type variable $x$ and a function variable $f$. In general, we may think of a notion of \emph{second-order polynomial} as an infinitary polynomial in $x$ and $f$, where each occurrence of $f$ is applied to an inner such polynomial. This leads to a definition of second-order containers.
 
 \begin{definition}[Second-order containers]
 \label{def:2cont}
@@ -13,11 +13,11 @@ A second-order container is given by a type \AgdaField{S} of shapes indexing the
 
 \end{definition}
 
-For example, the \AgdaDatatype{SigBushᶜ} is define by taking \AgdaField{S} to be \AgdaDatatype{Bool}; at shape \AgdaInductiveConstructor{false}, which stands for the summand \AgdaRecord{⊤}, both \AgdaField{PX} and \AgdaField{PF} are \AgdaDatatype{⊥}; at shape \AgdaInductiveConstructor{true}, which stands for the summand \AgdaBound{X}\;\AgdaDatatype{×}\;\AgdaBound{F}\;\AgdaSymbol{(}\AgdaBound{F}\;\AgdaBound{X}\AgdaSymbol{)}, both are \AgdaDatatype{⊤}; and for the single occurrence of varaible under \AgdaBound{F}; \AgdaField{RF} gives the \AgdaRecord{2Cont} representing the polynomial \AgdaFunction{H'}\;\AgdaBound{F}\;\AgdaBound{X}\;\AgdaSymbol{=}\;\AgdaBound{F}\;\AgdaBound{X}.
+For example, \AgdaDatatype{SigBushᶜ} is defined by taking \AgdaField{S} to be \AgdaDatatype{Bool}; at shape \AgdaInductiveConstructor{false}, which stands for the summand \AgdaRecord{⊤}, both \AgdaField{PX} and \AgdaField{PF} are \AgdaDatatype{⊥}; at shape \AgdaInductiveConstructor{true}, which stands for the summand \AgdaBound{X}\;\AgdaDatatype{×}\;\AgdaBound{F}\;\AgdaSymbol{(}\AgdaBound{F}\;\AgdaBound{X}\AgdaSymbol{)}, both are \AgdaDatatype{⊤}; and for the single occurrence of the variable under \AgdaBound{F}, \AgdaField{RF} gives the \AgdaRecord{2Cont} representing the polynomial \AgdaFunction{H'}\;\AgdaBound{F}\;\AgdaBound{X}\;\AgdaSymbol{=}\;\AgdaBound{F}\;\AgdaBound{X}.
 
 \begin{definition}[Functor interpretation]
   \label{def:2app}
-  Analogously to \AgdaFunction{SigBushᶜ}, a second-order container can also be interpreted as endofunctor on first-order containers.
+  Analogously to \AgdaFunction{SigBushᶜ}, a second-order container can also be interpreted as an endofunctor on first-order containers.
 
 \input{code/2app}
 \end{definition}
@@ -35,7 +35,7 @@ Assuming \AgdaBound{H}\;\AgdaSymbol{=}\;\AgdaBound{S}\;\AgdaOperator{\AgdaInduct
 \input{code/equationapp}
 \end{proof}
 
-We also hope to construct a notion of second-order W-types \AgdaFunction{2W}, which serves as the initial algebra of functors given by a second-order containers. We begin with observation of equation of being a fixpoint:
+We now construct second-order W-types \AgdaFunction{2W}, the initial algebras of the functors given by second-order containers. We begin with the fixed-point equation:
 
 \[ \AgdaFunction{2W}\;\AgdaBound{H}\;\AgdaFunction{≃}\;\AgdaFunction{app}\;\AgdaBound{H}\;(\AgdaFunction{2W}\;\AgdaBound{H}) \]
 
@@ -83,13 +83,13 @@ Dually, we define the type \AgdaFunction{2M} by coinduction-induction. The const
 
 \begin{definition}[Second-order M-types]
   \label{def:2m}
-  A second-order M-type is defined by a coinduction-induction, where the shape \AgdaRecord{2MS-d} is given by turning \AgdaRecord{2WS-d} into coinduction, and position \AgdaRecord{2MP-d} is identical to \AgdaRecord{2WP-d}. See formalization for explicit construction.
+  A second-order M-type is defined by coinduction-induction, where the shape \AgdaRecord{2MS-d} is given by turning \AgdaRecord{2WS-d} into coinduction, and the positions \AgdaRecord{2MP-d} are identical to \AgdaRecord{2WP-d}. See the formalization for the explicit construction.
 
 \end{definition}
 
 \begin{theorem}
 \label{thm:2m-terminal}
-For every second-order container \AgdaBound{H}, \AgdaFunction{2M}\;\AgdaBound{H} is the terminal coalgebra of \AgdaFunction{app}\;\AgdaBound{H}. See formalization for the explicit construction.
+For every second-order container \AgdaBound{H}, \AgdaFunction{2M}\;\AgdaBound{H} is the terminal coalgebra of \AgdaFunction{app}\;\AgdaBound{H}.
 \end{theorem}
 
 \begin{proof}
@@ -108,15 +108,28 @@ We redefine second-order containers as a sum of second-order monomials. It is tr
 
 \begin{definition}[Second-order container morphisms]
 \label{def:2hom}
-A morphism of second-order containers is given as follows. The components \AgdaField{fS} and \AgdaField{fPX} are as in the first-order case: shapes are mapped forwards, and the positions of \AgdaBound{X} backwards. Likewise, \AgdaField{fPF} maps the positions of variable begin with \AgdaBound{F} backwards. Finally, \AgdaField{fRF} recursively gives a morphism into the inner polynomial of the target occurrence. Its source is not just the inner container \AgdaField{RF}\;\AgdaSymbol{(}\AgdaField{M}\;\AgdaBound{s}\AgdaSymbol{)}\;\AgdaSymbol{(}\AgdaField{fPF}\;\AgdaBound{s}\;\AgdaBound{qF}\AgdaSymbol{)} of the source occurrence, but that container glued with the whole surrounding monomial \AgdaField{M}\;\AgdaBound{s}. The corresponding polymorphic function is recovered by the interpretation \AgdaFunction{⟦\_⟧→²ᶜ}, which requires \AgdaBound{F} to be functorial.
+A morphism of second-order containers is given as follows. The components \AgdaField{fS} and \AgdaField{fPX} are as in the first-order case: shapes are mapped forwards, and the positions of \AgdaBound{X} backwards. Likewise, \AgdaField{fPF} maps the positions of \AgdaBound{F} backwards. Finally, \AgdaField{fRF} recursively gives a morphism into the inner polynomial of the target occurrence. Its source is not just the inner container \AgdaField{RF}\;\AgdaSymbol{(}\AgdaField{M}\;\AgdaBound{s}\AgdaSymbol{)}\;\AgdaSymbol{(}\AgdaField{fPF}\;\AgdaBound{s}\;\AgdaBound{qF}\AgdaSymbol{)} of the source occurrence, but that container glued with the whole surrounding monomial \AgdaField{M}\;\AgdaBound{s}. The corresponding polymorphic function is recovered by the interpretation \AgdaFunction{⟦\_⟧→²ᶜ}, which requires \AgdaBound{F} to be functorial.
 
 \input{code/2hom}
 
 \end{definition}
 
+Here \AgdaFunction{2pair}\;\AgdaSymbol{(}\AgdaBound{M}\;\AgdaBound{s}\AgdaSymbol{)}\;\AgdaBound{H'}\;\AgdaSymbol{(}\AgdaBound{k}\;\AgdaInductiveConstructor{,}\;\AgdaBound{f}\AgdaSymbol{)}\;\AgdaBound{r} pairs the data \AgdaSymbol{(}\AgdaBound{k}\;\AgdaInductiveConstructor{,}\;\AgdaBound{f}\AgdaSymbol{)} of the source monomial with an inner value \AgdaBound{r}, yielding a value of the glued container \AgdaBound{M}\;\AgdaBound{s}\;\AgdaFunction{⋉}\;\AgdaBound{H'}; this is the semantic counterpart of the gluing in \AgdaField{fRF}.
+
 For example, consider the second-order polymorphic function \AgdaFunction{α}, which pairs every element inside \AgdaBound{u} with the element \AgdaBound{x} outside:
 
 \input{code/alpha}
 
-Both the domain and the codomain of \AgdaFunction{α} have a single shape, so on shapes \AgdaFunction{α} is the unique map. The codomain has no position of $x$ at the top level, and a single position of $f$, whose content is built from the data \AgdaBound{u} under $f$. The only way to act on \AgdaBound{u} is to define, recursively, another polymorphic function underneath $f$, and to apply it using the functorial action \AgdaBound{F₁}; this is why we require $f$ to be functorial. Notice that this inner function \AgdaSymbol{λ}\;\AgdaBound{y}\;\AgdaSymbol{→}\;\AgdaBound{x}\;\AgdaInductiveConstructor{,}\;\AgdaBound{y} uses not only the inner variable \AgdaBound{y} but also the variable \AgdaBound{x} from the outer context. This is why the source of \AgdaField{fRF} includes the enclosing monomial \AgdaField{M}\;\AgdaBound{s}.
+Both the domain and the codomain of \AgdaFunction{α} have a single shape, so on shapes \AgdaFunction{α} is the unique map. The codomain has no position of \AgdaBound{X} at the top level, and a single position of \AgdaBound{F}, whose content is built from the data \AgdaBound{u} under \AgdaBound{F}. The only way to act on \AgdaBound{u} is to define, recursively, another polymorphic function underneath \AgdaBound{F}, and to apply it using the functorial action \AgdaBound{F₁}; this is why we require \AgdaBound{F} to be functorial. Notice that this inner function \AgdaSymbol{λ}\;\AgdaBound{y}\;\AgdaSymbol{→}\;\AgdaBound{x}\;\AgdaInductiveConstructor{,}\;\AgdaBound{y} uses not only the inner variable \AgdaBound{y} but also the variable \AgdaBound{x} from the outer context. This is why the source of \AgdaField{fRF} includes the enclosing monomial \AgdaField{M}\;\AgdaBound{s}.
 
+
+We conjecture that the interpretation \AgdaFunction{⟦\_⟧→²ᶜ} is also complete, that is, that every polymorphic function between \AgdaFunction{2⟦}\;\AgdaBound{H}\;\AgdaFunction{⟧} and \AgdaFunction{2⟦}\;\AgdaBound{J}\;\AgdaFunction{⟧}, natural in \AgdaBound{F} and \AgdaBound{X} and restricted to h-sets, is induced by a unique morphism \AgdaBound{H}\;\AgdaFunction{→²ᶜ}\;\AgdaBound{J}.
+
+For first-order containers, identity and composition of morphisms are given componentwise (Proposition~\ref{prop:cont-category}). For second-order containers this is no longer the case, because of the gluing in \AgdaField{fRF}. The identity needs, at each occurrence of $F$, a morphism \AgdaBound{M}\;\AgdaBound{s}\;\AgdaFunction{⋉}\;\AgdaBound{H'}\;\AgdaFunction{→²ᶜ}\;\AgdaBound{H'}, which is given by weakening, that is, by forgetting the surrounding monomial. For composition, the recursive component of the second morphism lives in the context of the intermediate monomial, and has to be reindexed along the first morphism before it can be composed with the recursive component of the first; this amounts to a form of hereditary substitution.
+
+\begin{conjecture}
+  \label{conj:2contcat}
+  Second-order containers and their morphisms form a (wild) category.
+\end{conjecture}
+
+We have formalized identity, composition and the category laws for the simpler notion of morphism without gluing; the case of Definition~\ref{def:2hom} is work in progress.

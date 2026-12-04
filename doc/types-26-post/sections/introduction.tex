@@ -1,7 +1,7 @@
 \section{Introduction}
 \label{sec:introduction}
 
-Inductive and coinductive types are central to both functional programming and type theory. Semantically, an inductive type is the initial algebra of a functor, and a coinductive type is the terminal coalgebra of a functor. However, not every functor has such fixed-points: the functor \AgdaBound{X}\;\AgdaSymbol{↦}\;\AgdaSymbol{(}\AgdaSymbol{(}\AgdaBound{X}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}\AgdaSymbol{)} has none, since a fixed-point \AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaSymbol{(}\AgdaBound{X}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool} would contradict Cantor's theorem. A well-behaved class of functors is given by \emph{containers}~\cite{AbbottAG03,AbbottAG05}, which represent exactly the strictly positive functors on types. Every container has an initial algebra, the \emph{W-type}~\cite{MartinLof84,GambinoH03}, and a terminal coalgebra, the \emph{M-type}~\cite{AhrensCS15}.
+Inductive and coinductive types are central to both functional programming and type theory. Semantically, an inductive type is the initial algebra of a functor, and a coinductive type is the terminal coalgebra of a functor. However, not every functor has such fixed-points: classically, the functor \AgdaBound{X}\;\AgdaSymbol{↦}\;\AgdaSymbol{(}\AgdaSymbol{(}\AgdaBound{X}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}\AgdaSymbol{)} has none, since a fixed-point \AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaSymbol{(}\AgdaBound{X}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool} would contradict Cantor's theorem. A well-behaved class of functors is given by \emph{containers}~\cite{AbbottAG03,AbbottAG05}, which represent exactly the strictly positive functors on types. Every container has an initial algebra, the \emph{W-type}~\cite{MartinLof84,GambinoH03}, and a terminal coalgebra, the \emph{M-type}~\cite{AhrensCS15}.
 
 % Containers have since been generalized to indexed containers~\cite{AltenkirchGHMM15}, and have been used to study operations on datatypes, such as derivatives~\cite{AbbottAGM05} and Dirichlet products~\cite{NiuS25}.
 
@@ -17,6 +17,6 @@ More concretely, our contributions are as follows.
 
 \item We define higher-order containers as normal forms of a simply-typed λ-calculus with infinite products and coproducts, and we give a type interpretation. We also give a syntax for the higher-order morphisms (Section~\ref{sec:higher}).
 
-\item We show that, in this setting, fixed-points cannot exist beyond the second order: any higher-order fixed-point operator that allows us to construct an internal W-type would yield fixed-points for every type operator, including non-positive ones (Section~\ref{sec:nogo}).
+\item We show that, in this setting, fixed-points cannot exist beyond the second order: any higher-order fixed-point operator that allows us to construct an internal W-type would yield fixed-points for every type operator, including non-positive ones. We relate this to a general no-go theorem for fixed points in cartesian closed wild categories (Section~\ref{sec:nogo}).
   
 \end{itemize}

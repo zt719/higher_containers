@@ -14,7 +14,7 @@ where binary sums $M + N$ are a special case of $\Sigma$, indexed over \AgdaData
 \begin{definition}[Kinds, contexts and variables]
   \label{def:kinds}
 
-  We first present a standard definitions of kinds, kind contexts and variables.
+  We first present the standard definitions of kinds, kind contexts and variables.
 \input{code/TyConVar}
 \end{definition}
 
@@ -22,26 +22,38 @@ Here \AgdaDatatype{Kind} describes kinds as binary trees, and \AgdaDatatype{ConK
 
 \begin{definition}[Higher-order containers]
   \label{def:hcont}
-   Inspired by the standard presentation of β-normal, η-long forms of the simply-typed λ-calculus~\cite{KellerA10}, which allows hereditary substitution to be defined in a structurally recursive way, we mutually define a syntax of normal forms, neutral terms, monomials and spines.
+   Following the presentation of normal forms in~\cite{KellerA10}, which allows hereditary substitution to be defined by structural recursion, we mutually define normal forms, neutral terms, monomials and spines.
 \input{code/nfnaive}
 \end{definition}
 
 A neutral term \AgdaRecord{Ne} is the most container-like definition: it consists of a type of shapes \AgdaField{S} and, for each shape, a monomial \AgdaField{M}. A monomial \AgdaRecord{Mon} consists of a family of positions \AgdaField{P} for each variable in the context, and a family of applications \AgdaField{R} describing the arguments that need to be applied at a position of a function variable. A spine \AgdaDatatype{Sp} is essentially a list of normal forms \AgdaDatatype{Nf}, which serves as the sequence of arguments applied to a variable of function kind. More precisely, a spine \AgdaBound{ts}\;\AgdaSymbol{:}\;\AgdaDatatype{Sp}\;\AgdaBound{Γ}\;\AgdaBound{A}\;\AgdaBound{B} turns a variable of kind \AgdaBound{A} into a term of kind \AgdaBound{B} by applying it successively to the arguments in \AgdaBound{ts}. The extra kind index is needed for the spine to be built up argument by argument, and is shared with the neutral terms and monomials; since neutral terms only appear in normal forms at kind \AgdaInductiveConstructor{*}, in practice one always has \AgdaBound{B}\;\AgdaSymbol{=}\;\AgdaInductiveConstructor{*} at the top level. A normal form \AgdaDatatype{Nf} is either a neutral term \AgdaInductiveConstructor{ne} or a $λ$-abstraction \AgdaInductiveConstructor{lam}. Finally, higher-order containers are the special case of normal forms in the empty context.
 
+\newcommand{\sem}[1]{\AgdaFunction{⟦}\,#1\,\AgdaFunction{⟧}}
+\newcommand{\ab}[1]{\AgdaBound{#1}}
+\newcommand{\af}[1]{\AgdaFunction{#1}}
+\newcommand{\ac}[1]{\AgdaInductiveConstructor{#1}}
 \begin{definition}[Type interpretation]
   \label{def:nfunc}
-  We give a type interpretation, which decodes the syntax into the corresponding polynomial function. \AgdaFunction{⟦\_⟧k} is the trivial interpretation of kinds, and \AgdaFunction{H⟦\_⟧} gives the types at a higher kinds.
+  The type interpretation decodes the syntax into the corresponding polynomial function. Kinds are interpreted in the evident way by \AgdaFunction{⟦\_⟧k}, and a higher-order container of kind \ab{A} is interpreted as an element of \AgdaFunction{⟦}\;\ab{A}\;\AgdaFunction{⟧k}:
 \input{code/nfunc}
 \end{definition}
 
+The complete definition can be found in our formalization; here we only explain the idea. Since normal forms may contain free variables, they are interpreted relative to an environment assigning a value to every variable in the context. A λ-abstraction becomes a function extending the environment with its argument. A neutral term \ab{S}\;\ac{◁}\;\ab{M} becomes, as for ordinary containers, a sum over its shapes \ab{s}\;\AgdaSymbol{:}\;\ab{S} of the interpretation of the monomial \ab{M}\;\ab{s}. A monomial becomes a product over all variables \ab{x} and their positions \ab{p}: at each position, the value of \ab{x} in the environment is applied to the arguments in the spine \ab{R}\;\ab{x}\;\ab{p}, each of which is again interpreted recursively. For a variable of kind \ac{*} the spine is empty, giving the familiar exponent \ab{P}\;\ab{x}\;\AgdaSymbol{→}\;\ab{X}. A higher-order container is closed and is thus interpreted in the empty environment. At kind \AgdaSymbol{(}\ac{*}\;\ac{⇒}\;\ac{*}\AgdaSymbol{)}\;\ac{⇒}\;\ac{*}\;\ac{⇒}\;\ac{*}, this recovers the interpretation \AgdaFunction{2⟦\_⟧} of second-order containers (Definition~\ref{def:2cont}).
+
+For second-order containers we also gave a functor interpretation \AgdaFunction{app} (Definition~\ref{def:2app}), which interprets them as endofunctors on containers. We do not define the corresponding functor interpretation of higher-order containers here; this is left for future work.
+
+
 \begin{definition}[Hereditary substitution]
-  We generalize the second-order application \AgdaFunction{app} to arbitary higher-kind. The function \AgdaFunction{napp} morally applies a higher-order container as a function on another higher-order container as the input value. This machinary is hereditary substitution, defined mutually with other auxiliary functions.
+  We generalize the second-order application \AgdaFunction{app} to arbitrary higher kinds. The function \AgdaFunction{napp} applies a higher-order container, viewed as a function, to another higher-order container. This machinery is hereditary substitution, defined mutually with other auxiliary functions.
 \label{def:substitution}
 \input{code/substitution}
 \end{definition}
 
 Here \AgdaBound{t}\;\AgdaFunction{[}\;\AgdaBound{x}\;\AgdaFunction{:=}\;\AgdaBound{u}\;\AgdaFunction{]} substitutes the normal form \AgdaBound{u} for the variable \AgdaBound{x} in the normal form \AgdaBound{t}, and \AgdaBound{ts}\;\AgdaFunction{<}\;\AgdaBound{x}\;\AgdaFunction{:=}\;\AgdaBound{u}\;\AgdaFunction{>} distributes the substitution over the spine \AgdaBound{ts}. The application \AgdaFunction{napp} pattern matches on its first argument, which must be of the form \AgdaInductiveConstructor{lam}\;\AgdaBound{t}, and substitutes \AgdaBound{u} for the variable \AgdaInductiveConstructor{vz} in \AgdaBound{t}.
 The helper function \AgdaBound{t}\;\AgdaFunction{◇}\;\AgdaBound{ts} applies \AgdaBound{t} to all the arguments of the spine \AgdaBound{ts} in turn, using \AgdaFunction{napp}.
+The context \ab{Γ}\;\af{-}\;\ab{x} is \ab{Γ} with the variable \ab{x} removed, defined by recursion on \ab{x}: \AgdaSymbol{(}\ab{Γ}\;\ac{▷}\;\ab{A}\AgdaSymbol{)}\;\af{-}\;\ac{vz}\;\AgdaSymbol{=}\;\ab{Γ} and \AgdaSymbol{(}\ab{Γ}\;\ac{▷}\;\ab{B}\AgdaSymbol{)}\;\af{-}\;\AgdaSymbol{(}\ac{vs}\;\ab{x}\AgdaSymbol{)}\;\AgdaSymbol{=}\;\AgdaSymbol{(}\ab{Γ}\;\af{-}\;\ab{x}\AgdaSymbol{)}\;\ac{▷}\;\ab{B}.
+
+The interesting case of substitution is a neutral term. Variables other than \ab{x} keep their positions, with the substitution applied to their spines. Each position \ab{p} of \ab{x} itself is replaced by the normal form \ab{u}\;\af{◇}\;\AgdaSymbol{(}\ab{R}\;\ab{x}\;\ab{p}\;\af{<}\;\ab{x}\;\af{:=}\;\ab{u}\;\af{>}\AgdaSymbol{)}, which is of kind \ac{*}, and these normal forms are multiplied into the monomial using the infinitary products and sums of normal forms. That this mutual recursion terminates follows, as for the simply-typed λ-calculus~\cite{KellerA10}, by a lexicographic argument: the calls of \af{\_[\_:=\_]} and \af{\_<\_:=\_>} keep the kind \ab{A} of the substituted variable fixed and recurse on structurally smaller terms, whereas \af{◇} and \af{napp} only substitute for variables whose kinds are the argument kinds of \ab{A}, and hence structurally smaller than \ab{A}.
 
 
 \begin{definition}[Higher-order container morphisms]
@@ -51,3 +63,5 @@ Morphisms of higher-order containers are defined mutually over the morphisms of 
 \input{code/hhom}
 
 \end{definition}
+
+As in the second-order case, we conjecture that these morphisms are complete with respect to natural transformations between the type interpretations, restricted to h-sets.

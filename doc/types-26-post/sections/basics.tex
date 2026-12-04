@@ -25,6 +25,8 @@ A morphism of containers is given by a function \AgdaField{fS} describing how sh
 
 For example, let \AgdaFunction{head}\;\AgdaSymbol{:}\; \AgdaSymbol{(}\AgdaBound{X}\;\AgdaSymbol{:}\;\AgdaPrimitive{Type}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{List}\;\AgdaBound{X}\;\AgdaSymbol{→}\;\AgdaDatatype{Maybe}\;\AgdaBound{X} be the total function that returns the first element of a list. It is represented by the container morphism from \AgdaFunction{Listᶜ} to \AgdaFunction{Maybeᶜ} given by \AgdaField{fS}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}, which sends \AgdaInductiveConstructor{zero} to \AgdaInductiveConstructor{false} and \AgdaInductiveConstructor{suc}\;\AgdaBound{n} to \AgdaInductiveConstructor{true}, together with \AgdaField{fP}\;\AgdaSymbol{:}\;\AgdaSymbol{(}\AgdaBound{n}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaFunction{isTrue}\;\AgdaSymbol{(}\AgdaField{fS}\;\AgdaBound{n}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{Fin}\;\AgdaBound{n}, which is vacuous when \AgdaBound{n} is \AgdaInductiveConstructor{zero}, since then there are no positions in the target, and otherwise always returns \AgdaInductiveConstructor{fzero}.
 
+In fact, the interpretation \AgdaFunction{⟦\_⟧→ᶜ} is full and faithful~\cite{AbbottAG05}: every natural transformation between the functors \AgdaFunction{⟦}\;\AgdaBound{SP}\;\AgdaFunction{⟧} and \AgdaFunction{⟦}\;\AgdaBound{TQ}\;\AgdaFunction{⟧}, restricted to h-sets, is induced by a unique container morphism. We refer to this property as \emph{completeness}.
+
 \begin{proposition}
 \label{prop:cont-category}
 Containers and their morphisms form a category.
@@ -36,7 +38,7 @@ For the constructions in later sections, we present the definitions of the nulla
 \input{code/categorical}
 \end{definition}
 
-The meaning of these operators is straightforward: \AgdaFunction{⊤ᶜ} and \AgdaFunction{⊥ᶜ} represent the constant functors returning \AgdaRecord{⊤} and \AgdaDatatype{⊥}; \AgdaFunction{\_×ᶜ\_} and \AgdaFunction{\_⊎ᶜ\_} represent the pointwise product and sum of functors; \AgdaFunction{1ᶜ} represents the identity functor, and \AgdaFunction{\_⊗ᶜ\_} represents functor composition. Since \AgdaFunction{\_⊗ᶜ\_} also acts on container morphisms (as horizontal composition of natural transformations) and is associative and unital up to isomorphism, containers form a monoidal category, that is, a bicategory with a single object whose 1-cells are containers and whose 2-cells are container morphisms.
+The meaning of these operators is straightforward: \AgdaFunction{⊤ᶜ} and \AgdaFunction{⊥ᶜ} represent the constant functors returning \AgdaRecord{⊤} and \AgdaDatatype{⊥}; \AgdaFunction{\_×ᶜ\_} and \AgdaFunction{\_⊎ᶜ\_} represent the pointwise product and sum of functors; \AgdaFunction{1ᶜ} represents the identity functor, and \AgdaFunction{\_⊚ᶜ\_} represents functor composition. Since \AgdaFunction{\_⊚ᶜ\_} also acts on container morphisms (as horizontal composition of natural transformations) and is associative and unital up to isomorphism, containers form a monoidal category, that is, a bicategory with a single object whose 1-cells are containers and whose 2-cells are container morphisms.
 
 Our interest in containers stems from the fact that their initial algebras always exist. We recall the definition of W-types.
 

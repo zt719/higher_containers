@@ -1,15 +1,15 @@
-\section{Semantcis of Nested Datatypes}
+\section{Semantics of Nested Datatypes}
 \label{sec:bush}
 
-In this section, we discuss the one of the core problems of this paper: the semantics of nested-datatypes, and motivation of having nested-datatypes using an example. One motivation for nested datatypes is the representation of function types of first-order inductive types as terminal coalgebras, that is, as coinductive types. A well-known instance is \AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaRecord{Stream}\;\AgdaBound{X}, where \AgdaRecord{Stream}\;\AgdaBound{X} is defined coinductively by \AgdaBound{X}\;\AgdaFunction{×}\;\AgdaRecord{Stream}\;\AgdaBound{X}. Now consider an inductive type representing the shape of a binary tree:
+In this section, we discuss one of the core problems of this paper, the semantics of nested datatypes, and motivate nested datatypes by an example. One motivation for nested datatypes is the representation of function types of first-order inductive types as terminal coalgebras, that is, as coinductive types~\cite{Altenkirch01}. A well-known instance is \AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaRecord{Stream}\;\AgdaBound{X}, where \AgdaRecord{Stream}\;\AgdaBound{X} is defined coinductively by \AgdaBound{X}\;\AgdaFunction{×}\;\AgdaRecord{Stream}\;\AgdaBound{X}. Now consider an inductive type representing the shape of a binary tree:
 
 \input{code/BTree}
 
-The terminal coalgebra representation of the function \AgdaDatatype{BTree}\;\AgdaSymbol{→}\;\AgdaBound{X} is given by the infinite bush:
+The terminal coalgebra representation of the function \AgdaDatatype{BTree}\;\AgdaSymbol{→}\;\AgdaBound{X} is given by the infinite bush~\cite{Altenkirch01}:
 
 \input{code/cobush}
 
-The destructor \AgdaField{tail} involves a double application of \AgdaRecord{Bush∞}. In fact, nesting of arbitrary finite depth is required: one can show that the function type out of $n$-ary branching trees \AgdaDatatype{NTree}\;\AgdaSymbol{→}\;\AgdaBound{X} corresponds to a terminal coalgebra \AgdaRecord{Bushⁿ∞} whose destructor \AgdaField{tail} applies \AgdaRecord{Bushⁿ∞} $n$ times. For simplicity, however, we first consider an inhabited, inductive variant.
+The destructor \AgdaField{tail} involves a double application of \AgdaRecord{Bush∞}. In fact, nesting of arbitrary finite depth is required: one can show that the function type out of $n$-ary branching trees \AgdaDatatype{NTree}\;\AgdaSymbol{→}\;\AgdaBound{X} corresponds to a terminal coalgebra \AgdaRecord{Bushⁿ∞} whose destructor \AgdaField{tail} applies \AgdaRecord{Bushⁿ∞} $n$ times. For simplicity, however, we first consider an inductive variant. We conjecture that, just as \AgdaRecord{Bush∞} represents functions on all binary trees, the inductive \AgdaDatatype{Bush} represents functions defined on a finite set of binary trees that is closed under subtrees.
 
 \begin{example}[Bushes]
   \label{ex:bush}
@@ -35,7 +35,7 @@ Reading off the solution of this equation, the shapes and positions are defined 
 
 \input{code/bushcont}
 
-The shape \AgdaRecord{S} is inductive because we are constructing an initial algebra; to obtain the terminal coalgebra, it suffices to make it coinductive instead. The position \AgdaRecord{P}, however, should always be inductive, since positions must be finite: a constructor or a field only ever holds finitely many elements.
+The shape \AgdaRecord{S} is inductive because we are constructing an initial algebra; to obtain the terminal coalgebra, it suffices to make it coinductive instead. The position \AgdaRecord{P}, however, is always inductive: a position is a path from the root of the shape to an element, and every element sits at finite depth, even when the shape itself is infinite.
 
 \begin{proposition}
 \label{prop:bush-initial}

@@ -83,6 +83,21 @@ rename `_⊚ᶜ_` → `_∘ᶜ_` and give morphism composition another name, e.g
 update the paper: `sections/basics.tex`, `code/categorical.tex`, `code/bushsigcont.tex`,
 `code/equationsp.tex`.
 
+## 5. Prove: the inductive Bush represents functions on finite subtree-closed sets of trees
+
+Conjecture (Thorsten): just as `Bush∞ X ≃ (BTree → X)`, the *inductive* `Bush X` represents
+functions defined on a finite subset of binary trees that is closed under subtrees:
+
+    Bush X ≃ Σ (U : finite subset of BTree, closed under subtrees) (U → X)
+
+Intuitively, `[]` is the empty set. `x :: b` puts `x` at the root `leaf`, and the nested
+`b : Bush (Bush X)` describes, for the left subtrees, a bush of values for the right
+subtrees.
+
+To do: make the statement precise, in particular how "finite" and "closed under subtrees"
+are represented. Then prove it in Agda and state it in Section 4 of the paper; currently
+it is mentioned there as a conjecture.
+
 ## Note: type-checking with older Agda
 
 `src/Prelude.agda` uses `Type` from `Agda.Primitive`, and Agda 2.6.5 doesn't provide it.

@@ -1,0 +1,300 @@
+#+TITLE: Morphisms of second-order containers of kind (* -> *) -> *
+#+DATE: 2026-11-30
+
+Summary of the definition derived via Yoneda. Agda: =src/Data/2ContF.agda=.
+
+Notation: =y A = (A -> -)=, =Id = y 1=, =Nat= natural transformations,
+=∫= an end, =⊗= product of two monomials, =⊗_C= its extension to a container in
+the second argument (written =_⊗C_= in Agda).
+
+* Syntax: sums of monomials
+
+#+begin_src agda
+record 2Mon : Type₁ where      -- M F = Π (p : P). F (R p F)
+  constructor mon
+  field
+    P : Type
+    R : P → 2Cont
+
+record 2Cont : Type₁ where     -- H F = Σ (s : S). M s F
+  constructor _◃_
+  field
+    S : Type
+    M : S → 2Mon
+
+-- product of monomials = context extension: concatenate the F-occurrences
+-- ([ R , R' ] is case analysis on ⊎: inl p ↦ R p, inr p' ↦ R' p')
+_⊗_ : 2Mon → 2Mon → 2Mon
+mon P R ⊗ mon P' R' = mon (P ⊎ P') [ R , R' ]
+
+_⊗C_ : 2Mon → 2Cont → 2Cont    -- ⊗_C: extends ⊗ to a container, Γ ⊗_C H ≅ Γ × H
+Γ ⊗C (S ◃ M) = S ◃ λ s → Γ ⊗ M s
+#+end_src
+
+A context is a monomial: a family of F-occurrences, each with an inner
+container (which may have shapes). A monomial times a container is again
+a container, since the product distributes over the sum: =⊗_C= takes
+the product with each monomial of the container.
+
+* Definition of morphisms
+
+Morphisms, by recursion on the target:
+
+#+begin_src agda
+_⇒²_ : 2Cont → 2Cont → Type
+(S ◃ M) ⇒² (T ◃ N) =
+  Σ[ fS ∈ (S → T) ]                                       -- shapes forwards
+  Σ[ fP ∈ ((s : S) → P (N (fS s)) → P (M s)) ]            -- F-positions backwards
+  ((s : S) (q : P (N (fS s))) →                           -- recursively, in context M s
+    M s ⊗C R (M s) (fP s q) ⇒² R (N (fS s)) q)
+#+end_src
+
+Reading:
+- =fS=: for each source shape, choose a target shape;
+- =fP=: map each F-occurrence of the target back to an F-occurrence of
+  the source monomial;
+- recursively: a morphism from the inner container at that occurrence
+  to the inner target container, where the source is extended by the
+  context =M s=.
+
+This is exactly the old =_→²ᶜ_= (fS, fPF, fRF), except that the source
+of the recursive call is =M s ⊗_C R (M s) (fP s q)= instead of
+=R (M s) (fP s q)=. Because contexts accumulate in the source, deeper
+down =fP= can point to any occurrence of an enclosing monomial.
+
+As a natural transformation:
+
+: α_F (s , γ) = ( fS s , λ q. F (λ h. ⟦ fR s q ⟧ (γ , h)) (γ (fP s q)) )
+
+i.e. morphisms are β-normal η-long terms of type (* -> *) -> * in
+context H, with case analysis on shapes.
+
+* Size
+
+=H ⇒² J : Type= is small although =2Cont= is large: the containers
+(including the contexts =M s= absorbed into the source) only index
+the type; no morphism stores one. Same situation as
+=_→ᶜ_ : Cont → Cont → Type=. The difference to first order is only
+that the hom-set is defined by recursion on the target instead of as a
+single Σ/Π expression.
+
+* Why (derivation sketch)
+
+1. Representable case. =Π p. F (A p) ≅ Nat (⟦ P ◃ A ⟧ , F)=, so
+   =Nat (H , J) ≅ J ⟦ P ◃ A ⟧= by Yoneda in =[Set,Set]=.
+2. Nested F. Top-level co-Yoneda =F Z ≅ ∫^B F B × (B → Z)= makes every
+   monomial a coend of representables, so =Nat (H , J)= is an end.
+3. Ends in Set (explicit wedge formula) give: ends commute with Π and
+   Σ; covariant K gives =K 0=, contravariant K gives =K 1=; empty at 0
+   gives ∅; fresh element =∫_A (A → L A A) ≅ ∫_A L A (A + 1)=.
+   (See "Limits and ends" below for why the pure-variance cases are
+   just evaluation.)
+4. Key Lemma. Let Γ = mon P R be a monomial, and write the inner
+   container at occurrence p as R p = S'_p ◃ M'_p, i.e.
+   S'_p = S (R p) are its shapes and M'_p = M (R p) : S'_p → 2Mon its
+   monomials. Then for any second-order functor K:
+   : Nat (Γ , F ∘ K) ≅ Σ (p : P). Π (s : S'_p). Nat (Γ ⊗ M'_p s , K)
+   Nested occurrences vanish (empty at 0); the fresh element adds the
+   inner monomial to the context.
+5. Induction on the target. =Nat (Σ s. M s , J) ≅ Π s. Nat (M s , J)=;
+   a monomial is connected, so =Nat (M s , Σ t. N t) ≅ Σ t. Nat (M s , N t)=;
+   the Key Lemma reduces each target occurrence q to
+   =Σ p. Π s'. Nat (M s ⊗ M'_p s' , L q) ≅ Σ p. Nat (M s ⊗_C R p , L q)=,
+   which is =(M s ⊗_C R p) ⇒² L q= by induction. The type-theoretic axiom
+   of choice turns =Π s. Σ t= and =Π q. Σ p= into =fS= and =fP=. Hence
+   =Nat (H , J) ≅ H ⇒² J=.
+
+* Limits and ends
+
+A limit is an end of a functor that only depends on its covariant
+argument: for =D : J → Set=,
+
+: lim_J D = ∫_(j : J) D j
+
+(D regarded as =J^op × J → Set=, ignoring the first argument).
+Conversely every end is a limit, over the twisted arrow category of J.
+
+The fact used in step 3 is not about Set in particular:
+
+#+begin_quote
+If J has an initial object 0, then =lim_J D = D 0=.
+#+end_quote
+
+since the cone component at 0 determines all others via the unique
+maps =0 → j=. All end variables in the derivation range over categories
+with an initial object:
+
+| variable ranges over      | initial object        | covariant end   | contravariant end         |
+|---------------------------+-----------------------+-----------------+---------------------------|
+| Set (an arity A)          | ∅                     | =K ∅=           | =K 1= (Set^op: initial 1) |
+| Set^P (a family B)        | the empty family      | =K (λ _ → ∅)=   | =K (λ _ → 1)=             |
+| [Set,Set] (the functor F) | the constant functor ∅ | =S 0=          | —                         |
+
+The last row is used as =Nat (1 , S) = S 0=, e.g. to show that =π_X=
+and nested occurrences contribute nothing. So pure-variance ends are
+just evaluation. The genuinely non-trivial ends are the mixed-variance
+ones, such as =∫_A (A → 1 + A) = Nat (Id , 1 + Id)=, which need the
+fresh-element lemma.
+
+* Relation to the old definition
+
+=_→²ᶜ_= in =Data/2Cont/Morphism.agda= is the fragment where each
+recursive call drops the outer context. It misses e.g.
+
+| source → target       | old | Nat                                   |
+|-----------------------+-----+---------------------------------------|
+| F 1 → F (F 1)         |   0 | 1: e ↦ F (const e) e                  |
+| F (F 1) → F (F 1)     |   1 | 2: id, e ↦ F (const (F ! e)) e        |
+
+The =id²ᶜ=, =_∘²ᶜ_= and laws in =Data/2Cont= are for the old notion only.
+
+* Extension to kind (* -> *) -> (* -> *)
+
+Agda: =src/Data/2ContFX.agda=.
+
+** Uncurrying gives a copresheaf
+
+: (* -> *) -> (* -> *)  ≅  [ [Set,Set] × Set , Set ]
+
+A container of this kind is a functor of the pair (F , X), i.e. a
+copresheaf on 𝒞 = [Set,Set] × Set. Its representables are
+
+: 𝒞 ((G , A) , (F , X)) = Nat (G , F) × (A → X)
+
+so X-positions are just a second kind of representable, and the whole
+derivation goes through on 𝒞. Coproducts in 𝒞 are pointwise,
+=(G , A) + (G' , A') = (G + G' , A + A')=, and the initial and terminal
+objects are =(0 , 0)= and =(1 , 1)= (constant functors in the first
+component).
+
+** Syntax
+
+Monomials get X-positions:
+
+#+begin_src agda
+record 2Mon where          -- M (F , X) = (PX → X) × Π (p : P). F (R p (F , X))
+  constructor mon
+  field
+    PX : Type
+    P  : Type
+    R  : P → 2Cont
+
+record 2Cont where         -- H (F , X) = Σ (s : S). M s (F , X)
+  constructor _◃_
+  field
+    S : Type
+    M : S → 2Mon
+
+-- product of monomials = context extension: concatenate both kinds of positions
+_⊗_ : 2Mon → 2Mon → 2Mon
+mon X P R ⊗ mon X' P' R' = mon (X ⊎ X') (P ⊎ P') [ R , R' ]
+
+-- ⊗_C: extends ⊗ to a container in the second argument, Γ ⊗_C H ≅ Γ × H
+_⊗C_ : 2Mon → 2Cont → 2Cont
+Γ ⊗C (S ◃ M) = S ◃ λ s → Γ ⊗ M s
+
+⟦_⟧M : 2Mon → (Type → Type) → Type → Type
+⟦_⟧C : 2Cont → (Type → Type) → Type → Type
+⟦ mon PX P R ⟧M F X = (PX → X) × ((p : P) → F (⟦ R p ⟧C F X))
+⟦ S ◃ M ⟧C F X      = Σ[ s ∈ S ] ⟦ M s ⟧M F X
+#+end_src
+
+The kind (* -> *) -> * case is PX = ⊥ everywhere. Examples:
+=Id = 1 ◃ λ _ → mon 1 ⊥ (λ ())= is X; =F X= is
+=1 ◃ λ _ → mon ⊥ 1 (λ _ → Id)=.
+
+** The facts used, on 𝒞
+
+Notation: a context Γ = mon PX P R is a monomial, and the inner
+container at occurrence p is =R p = S'_p ◃ M'_p=. A target monomial is
+written =K = mon QX Q L=. =π_X (F , X) = X= is the projection functor.
+
+- Top-level co-Yoneda. As in the X-free case, now carrying X along:
+  : Γ (F , X) ≅ ∫^B 𝒞 ((G_B , PX) , (F , X)) × R_B (F , X)
+  where the arity of occurrence p is split by inner shape: B assigns a
+  set =B p s'= to each p and each =s' : S'_p=. Then
+  =G_B = Σ_p y (Σ_s' B p s')= and =R_B = Π_p Π_s' Π (b : B p s'). M'_p s'=,
+  which is again a single monomial.
+- Shift: =Nat (𝒞 (c , -) × K , L) ≅ Nat (K , L (c + -))=, since
+  representables multiply by adding the objects. So
+  : Nat (Γ , L) ≅ ∫_B Nat (R_B , L ((G_B , PX) + -))
+- Monomials are connected: =Γ (1 , 1) = 1=. Every object of 𝒞 maps to
+  (1 , 1), so by naturality a transformation out of a monomial into a
+  coproduct lands in one summand, and =Nat (Γ , const A) ≅ A=.
+- X-lemma: =Nat (Γ , π_X) ≅ PX=. By the shift the integrand is
+  =Nat (R_B , PX + π_X)=, and this splits as
+  =PX + Nat (R_B , π_X)=, because =R_B= is a monomial and hence
+  connected. The first summand is constant in B, so its end is
+  PX. The second is empty at B = 0: then =R_0 = 1= and
+  =Nat (1 , π_X) = π_X (0 , 0) = ∅=. So its end is ∅. Hence target
+  X-positions can only come from X-positions in the context, never from
+  X-positions nested under F.
+- Key Lemma: as before, with the context extension =Γ ⊗ M'_p s= now
+  also adding the X-positions of =M'_p s=:
+  : Nat (Γ , F ∘ L) ≅ Σ (p : P). Π (s : S'_p). Nat (Γ ⊗ M'_p s , L)
+
+** Derivation of the definition
+
+For a source monomial Γ and a target container =T ◃ N= with monomials
+=N t = mon QX Q L=:
+
+: Nat (Γ , Σ t. N t)
+:   ≅ Σ t. Nat (Γ , N t)                                       -- connected
+:   ≅ Σ t. Nat (Γ , (QX → π_X) × Π q. F ∘ L q)
+:   ≅ Σ t. (QX → Nat (Γ , π_X)) × Π q. Nat (Γ , F ∘ L q)
+:   ≅ Σ t. (QX → PX) × Π q. Σ (p : P). Π (s : S'_p). Nat (Γ ⊗ M'_p s , L q)
+:   ≅ Σ t. (QX → PX) × Π q. Σ (p : P). Nat (Γ ⊗_C R p , L q)
+
+using =Γ ⊗_C (S ◃ M) = S ◃ λ s → Γ ⊗ M s= and Nat out of a sum. For a
+source container, =Nat (Σ s. M s , J) ≅ Π s. Nat (M s , J)=. By
+induction on the target, and the type-theoretic axiom of choice for
+=Π s. Σ t=, =Π s. Σ fX= and =Π s. Σ fP=:
+
+#+begin_src agda
+_⇒_ : 2Cont → 2Cont → Type
+(S ◃ M) ⇒ (T ◃ N) =
+  Σ[ fS ∈ (S → T) ]                                       -- shapes forwards
+  Σ[ fX ∈ ((s : S) → PX (N (fS s)) → PX (M s)) ]          -- X-positions backwards
+  Σ[ fP ∈ ((s : S) → P  (N (fS s)) → P  (M s)) ]          -- F-positions backwards
+  ((s : S) (q : P (N (fS s))) →                           -- recursively, in context M s
+    M s ⊗C R (M s) (fP s q) ⇒ R (N (fS s)) q)
+#+end_src
+
+Checks:
+- Without F-positions this is exactly the first-order container
+  morphism =Σ fS. Π s. QX (fS s) → PX s=.
+- With PX = ⊥ everywhere, =fX= is trivial and this is =_⇒²_= from
+  =Data/2ContF.agda=.
+- Compared with the old =_→²ᶜ_= (fS, fPX, fPF, fRF): the same first
+  three components; the recursive component has the source
+  =M s ⊗_C R (M s) (fP s q)= instead of =R (M s) (fP s q)=, i.e. it may
+  use the context =M s=.
+
+The module also defines the action of a morphism on a functor F with
+=fmap=:
+
+: ⟦ fS , fX , fP , fR ⟧⇒ (s , (ξ , φ)) = ( fS s , ξ ∘ fX s , λ q. fmap (β_q) (φ (fP s q)) )
+
+where =β_q h = ⟦ fR s q ⟧⇒ ((ξ , φ) , h)= pairs the context with the
+element h found under F (=app= / =pair⊗C=).
+
+** Example: X × F X → F X
+
+Source =H=: one shape, with PX = 1 (the x) and one F-occurrence (the
+e) whose inner container is Id. Target =F X=: one shape, PX = ⊥, one
+F-occurrence with inner container Id.
+
+- =fS= and =fX= are trivial, and =fP= must send the target's
+  occurrence to e.
+- =fR : M s ⊗_C Id ⇒ Id=. Both have a single shape and no F-positions,
+  so this is a choice of =fX : 1 → PX (M s ⊗ mon 1 ⊥ _) = 1 ⊎ 1=.
+- =inr=: the inner x, giving =(x , e) ↦ e=. =inl=: the outer x, giving
+  =(x , e) ↦ F (const x) e=.
+
+So there are 2 morphisms. The old =_→²ᶜ_= has only the first.
+
+* Open
+
+- Identity and composition (weakening, substitution).
+- Naturality of =⟦_⟧⇒= and the converse direction, formally.
+- The X-lemma and the Key Lemma on 𝒞 are on paper only.

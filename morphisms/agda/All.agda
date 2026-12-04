@@ -1,0 +1,27 @@
+{-# OPTIONS --cubical #-}
+
+-- Agda companion to morphisms.tex.  Everything here is proved; there are
+-- no postulates.
+--
+--   Ends        explicit ends and coends, profunctors           (§2.1)
+--   Facts       Lemma 4 (i), (iii), (iv), (v)                    (§2.2)
+--   Sums        Lemma 4 (vi) and Lemma 5 (connected functors)    (§2.2, 2.4)
+--   Yoneda      Yoneda, Coyoneda; map out of Σ                   (§2.3)
+--   Shift       the shift lemma                                  (§2.5)
+--   Fresh       the fresh element lemma                          (§2.5)
+--   Categories  I → Set (with δ i) and Set → Set (with G + F)
+--   Param       ends depending on a parameter, Fubini,
+--               natural isos lift under an end
+--   FirstOrder  first-order containers, representation theorem   (§1.1)
+
+module All where
+
+import Ends
+import Facts
+import Sums
+import Yoneda
+import Shift
+import Fresh
+import Categories
+import Param
+import FirstOrder

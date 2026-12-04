@@ -1,0 +1,4 @@
+name: morphisms
+depend: cubical
+include: .
+flags: --cubical

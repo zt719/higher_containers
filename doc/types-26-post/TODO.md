@@ -42,6 +42,34 @@ sentence in `sections/settings.tex`. Once the Agda code has been tidied, link th
 individual definitions and the "See formalization" proofs to the specific modules.
 Ideally the links should point to a tagged commit or permalink, so they don't go stale.
 
+## 3. Fix hereditary substitution for neutral terms
+
+In `src/Data/HCont.agda` (around line 165), the neutral case of `_[_:=_]` is:
+
+```agda
+ne (S ◃ P ◃ R) [ x := u ] = ne (S ◃ P′ ◃ R′)
+  where P′ y s = P (wkv x y) s
+        R′ y s p = R (wkv x y) s p < x := u >
+```
+
+This drops the positions of `x` itself. `u` is never inserted there; it is only pushed
+into the spines of the other variables. So occurrences of `x` silently disappear, and
+`◇` is never called recursively.
+
+The paper (`sections/higher.tex`, after Definition 23) now describes the intended
+definition. Each position `p` of `x` is replaced by the normal form
+`u ◇ (R x s p < x := u >)`, which has kind `*`. These normal forms are multiplied into
+the monomial using `×nf` / `Πnf` / `Σnf`. Termination is lexicographic:
+
+- `_[_:=_]` and `_<_:=_>` keep the kind of `x` fixed and recurse on structurally
+  smaller terms.
+- `◇` / `napp` substitute only at the argument kinds of `A`, which are structurally
+  smaller.
+
+Agda will probably need the kind made explicit to see this, as in Keller–Altenkirch.
+The algebraic operations on `Nf` are currently defined *after* substitution, so they
+need to move before it, or become part of the mutual block.
+
 ## Note: type-checking with older Agda
 
 `src/Prelude.agda` uses `Type` from `Agda.Primitive`, and Agda 2.6.5 doesn't provide it.

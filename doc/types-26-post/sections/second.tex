@@ -3,7 +3,7 @@
 
 In this section, we discuss how the example of Section~\ref{sec:bush} generalizes to second-order containers and second-order W-types.
 
-The signature of \AgdaDatatype{Bush} can be read as the second-order polynomial $h(f , x) = 1 + x \times f(f(x))$ in a type variable $x$ and a function variable $f$. In general, we may think of a notion of \emph{second-order polynomial} as an infinitary polynomial in $x$ and $f$, where each occurrence of $f$ is applied to an inner such polynomial. This leads to a definition of second-order containers.
+The signature of \AgdaDatatype{Bush} can be read as $h(f , x) = 1 + x \times f(f(x))$ in a type variable $x$ and a function variable $f$. In general, we may think of a notion of \emph{second-order polynomial} as an infinitary polynomial in $x$ and $f$, where each occurrence of $f$ is applied to an inner such polynomial. This leads to a definition of second-order containers.
 
 \begin{definition}[Second-order containers]
 \label{def:2cont}
@@ -129,7 +129,7 @@ For first-order containers, identity and composition of morphisms are given comp
 
 \begin{proposition}
   \label{prop:2contcat}
-  Second-order containers and their morphisms form a (wild) category, with the unit and associativity laws holding up to paths.
+  Second-order containers and their morphisms form a wild category.
 \end{proposition}
 
 \begin{proof}

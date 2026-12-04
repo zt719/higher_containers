@@ -25,19 +25,9 @@
 \let\OrigAgdaCommentFontStyle\AgdaCommentFontStyle
 \renewcommand{\AgdaCommentFontStyle}[1]{\OrigAgdaCommentFontStyle{\upshape #1}}
 
-\newunicodechar{ℂ}{\ensuremath{\mathbb{C}}}
-\newunicodechar{𝔻}{\ensuremath{\mathbb{D}}}
-\newunicodechar{ℋ}{\ensuremath{\mathcal{H}}}
-\newunicodechar{𝒯}{\ensuremath{\mathcal{T}}}
-\newunicodechar{≔}{\ensuremath{:=}}
-\newunicodechar{␣}{\,}
-\newunicodechar{∂}{\ensuremath{\partial}}
-\newunicodechar{〈}{\ensuremath{\langle}}
-\newunicodechar{〉}{\ensuremath{\rangle}}
-\newunicodechar{⌜}{\ensuremath{\ulcorner}}
-\newunicodechar{⌝}{\ensuremath{\urcorner}}
-\newunicodechar{⌞}{\ensuremath{\llcorner}}
-\newunicodechar{⌟}{\ensuremath{\lrcorner}}
+% Render the base kind * as a vertically centred asterisk.
+\def\AgdaStarName{*}
+\renewcommand{\AgdaFormat}[2]{\def\AgdaFormatArg{#1}\ifx\AgdaFormatArg\AgdaStarName\ensuremath{\ast}\else#2\fi}
 
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\ev}{\mathrm{ev}}
@@ -79,7 +69,7 @@
 
 %\funding{(Optional) general funding statement \dots}%optional, to capture a funding statement, which applies to all authors. Please enter author specific funding statements as fifth argument of the \author macro.
 
-\acknowledgements{We want to thank Szumi Xie.}
+\acknowledgements{We want to thank Szumi Xie for helping with formalization.}
 
 \nolinenumbers %uncomment to disable line numbering
 
@@ -109,7 +99,7 @@ datatypes such as \emph{Bush}, however, arise as fixed-points of functors on
 which represent such functors, and construct their initial algebras and
 terminal coalgebras (2W and 2M) using induction-induction and
 coinduction-induction. We then generalize to containers at all higher kinds,
-given as normal forms of a simply-typed $\lambda$-calculus representing
+given as normal forms of a simply-typed λ-calculus representing
 functions on types using infinite products and coproducts. We show that, in this setting, fixed-points
 beyond the second order do not exist: a third-order fixed-point operator would
 yield an internal fixed-point for every type operator, which contradicts Cantor's
@@ -124,7 +114,6 @@ higher containers. Our results are formalized in Cubical Agda.
 \input{sections/second}
 \input{sections/higher}
 \input{sections/nogo}
-% \input{sections/fixedpoints} % summarized at the end of Section 7; details in the arXiv note
 \input{sections/conclusions}
 
 

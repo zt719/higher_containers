@@ -29,7 +29,7 @@ In fact, the interpretation \AgdaFunction{⟦\_⟧→ᶜ} is full and faithful~\
 
 \begin{proposition}
 \label{prop:cont-category}
-Containers and their morphisms form a category.
+Containers and their morphisms form a (wild) category.
 \end{proposition}
 
 \begin{definition}[Operations on containers]
@@ -38,7 +38,7 @@ For the constructions in later sections, we present the definitions of the nulla
 \input{code/categorical}
 \end{definition}
 
-The meaning of these operators is straightforward: \AgdaFunction{⊤ᶜ} and \AgdaFunction{⊥ᶜ} represent the constant functors returning \AgdaRecord{⊤} and \AgdaDatatype{⊥}; \AgdaFunction{\_×ᶜ\_} and \AgdaFunction{\_⊎ᶜ\_} represent the pointwise product and sum of functors; \AgdaFunction{Idᶜ} represents the identity functor, and \AgdaFunction{\_◯ᶜ\_} represents functor composition. Since \AgdaFunction{\_◯ᶜ\_} also acts on container morphisms (as horizontal composition of natural transformations) and is associative and unital up to isomorphism, containers form a monoidal category, that is, a bicategory with a single object whose 1-cells are containers and whose 2-cells are container morphisms.
+The meaning of these operators is straightforward: \AgdaFunction{⊤ᶜ} and \AgdaFunction{⊥ᶜ} represent the constant functors returning \AgdaRecord{⊤} and \AgdaDatatype{⊥}; \AgdaFunction{\_×ᶜ\_} and \AgdaFunction{\_⊎ᶜ\_} represent the pointwise product and sum of functors; \AgdaFunction{Idᶜ} represents the identity functor, and \AgdaFunction{\_◯ᶜ\_} represents functor composition. Since \AgdaFunction{\_◯ᶜ\_} also acts on container morphisms (as horizontal composition of natural transformations) and is associative and unital up to isomorphism, containers form a monoidal wild category, that is, a wild bicategory with a single object whose 1-cells are containers and whose 2-cells are container morphisms.
 
 Our interest in containers stems from the fact that their initial algebras always exist. We recall the definition of W-types.
 

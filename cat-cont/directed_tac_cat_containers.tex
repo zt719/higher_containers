@@ -1,0 +1,767 @@
+
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\Cat}{\mathbf{Cat}}
+\newcommand{\Gpd}{\mathbf{Gpd}}
+\newcommand{\Nat}{\operatorname{Nat}}
+\newcommand{\PsNat}{\operatorname{PsNat}}
+\newcommand{\core}{\operatorname{core}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\piZero}{\pi_0}
+\newcommand{\Cont}{\operatorname{Cont}}
+\newcommand{\sem}[1]{[\![\,#1\,]\!]}
+\newcommand{\Lan}{\operatorname{Lan}}
+
+\newcommand{\lcoend}[2]{\int_{\ell}^{#1:#2}}
+\newcommand{\lend}[2]{\int_{#1:#2}^{\ell}}
+
+\title{Directed Type-Theoretic Choice and Composition of Categorified Containers}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Ordinary containers and type-theoretic choice}
+
+An ordinary container is a pair
+\[
+  S \mathbin{\lhd} P
+\]
+with
+\[
+  S:\Set,
+  \qquad
+  P:S\to\Set.
+\]
+Its extension is the Set-valued copresheaf
+\[
+  \sem{S\mathbin{\lhd}P}(X)
+  =
+  \sum_{s:S}\Set(Ps,X).
+\]
+Equivalently,
+\[
+  \sem{S\mathbin{\lhd}P}(X)
+  =
+  \sum_{s:S} X^{Ps}.
+\]
+
+Let
+\[
+  S\mathbin{\lhd}P
+  \qquad\text{and}\qquad
+  T\mathbin{\lhd}Q
+\]
+be two containers. Then
+\begin{align*}
+  \sem{S\mathbin{\lhd}P}\bigl(\sem{T\mathbin{\lhd}Q}(X)\bigr)
+  &=
+  \sum_{s:S}
+  \left(
+    \sum_{t:T} X^{Qt}
+  \right)^{Ps}
+  \\
+  &=
+  \sum_{s:S}
+  \prod_{p:Ps}
+  \sum_{t:T} X^{Qt}.
+\end{align*}
+The crucial step is the type-theoretic axiom of choice
+\[
+  \prod_{a:A}\sum_{b:B} C(a,b)
+  \cong
+  \sum_{f:A\to B}\prod_{a:A} C(a,f(a)).
+  \tag{TAC}
+\]
+Applying TAC with \(A=Ps\) and \(B=T\) gives
+\begin{align*}
+  \sem{S\mathbin{\lhd}P}\bigl(\sem{T\mathbin{\lhd}Q}(X)\bigr)
+  &\cong
+  \sum_{s:S}
+  \sum_{F:Ps\to T}
+  \prod_{p:Ps} X^{Q(Fp)}
+  \\
+  &\cong
+  \sum_{s:S}
+  \sum_{F:Ps\to T}
+  X^{\sum_{p:Ps}Q(Fp)}.
+\end{align*}
+Hence the composite is again a container:
+\[
+  U
+  =
+  \sum_{s:S} T^{Ps},
+\]
+and
+\[
+  R(s,F)
+  =
+  \sum_{p:Ps} Q(Fp).
+\]
+Thus ordinary container composition is exactly TAC followed by currying.
+
+\section{Lax ends, lax coends, and Cat-containers}
+
+We now replace sets by categories and ordinary sums/products by directed sums/products.
+
+Let
+\[
+  H:A^{op}\times A\to\Cat.
+\]
+
+The \emph{lax coend}
+\[
+  \lcoend{a}{A} H(a,a)
+\]
+may be described as follows. Its objects are pairs
+\[
+  (a,x),
+  \qquad
+  x\in H(a,a).
+\]
+A morphism
+\[
+  (a,x)\longrightarrow(a',x')
+\]
+consists of
+\[
+  u:a\to a'
+\]
+and a morphism
+\[
+  H(1,u)(x)
+  \longrightarrow
+  H(u,1)(x')
+\]
+in \(H(a,a')\). Composition is induced by functoriality of \(H\).
+
+Dually, an object of the \emph{lax end}
+\[
+  \lend{a}{A} H(a,a)
+\]
+consists of objects
+\[
+  x_a\in H(a,a)
+\]
+and, for every \(u:a\to a'\), a coherent morphism
+\[
+  H(1,u)(x_a)
+  \longrightarrow
+  H(u,1)(x_{a'}).
+\]
+Morphisms are compatible families of morphisms between such objects.
+
+A \emph{Cat-container} is written
+\[
+  S\mathbin{\lhd}P
+\]
+where
+\[
+  S:\Cat,
+  \qquad
+  P:S^{op}\times S\to\Cat.
+\]
+Its extension is the Cat-valued copresheaf
+\[
+  \sem{S\mathbin{\lhd}P}:\Cat\to\Cat
+\]
+defined by
+\[
+  \sem{S\mathbin{\lhd}P}(X)
+  =
+  \lcoend{s}{S}
+  [P(s,s),X].
+  \tag{1}
+\]
+Here \([A,X]=\Cat(A,X)\), and the profunctor whose lax coend is taken is
+\[
+  (s_-,s_+)
+  \longmapsto
+  [P(s_+,s_-),X].
+\]
+
+Thus an object of \(\sem{S\mathbin{\lhd}P}(X)\) is
+\[
+  (s,h),
+  \qquad
+  h:P(s,s)\to X.
+\]
+A morphism
+\[
+  (s,h)\longrightarrow(s',h')
+\]
+over \(u:s\to s'\) is a natural transformation
+\[
+  h\circ P(u,1)
+  \Longrightarrow
+  h'\circ P(1,u),
+  \tag{2}
+\]
+where both functors have domain \(P(s',s)\).
+
+This is the directed analogue of
+\[
+  \sum_s X^{Ps}.
+\]
+
+\section{Directed type-theoretic choice}
+
+Let
+\[
+  A,B:\Cat
+\]
+and
+\[
+  C:
+  A^{op}\times A\times B^{op}\times B
+  \longrightarrow
+  \Cat.
+\]
+The directed analogue of TAC is
+\[
+  \boxed{
+  \lend{a}{A}
+  \left(
+    \lcoend{b}{B}
+    C(a,a,b,b)
+  \right)
+  \simeq
+  \lcoend{F}{[A,B]}
+  \left(
+    \lend{a}{A}
+    C(a,a,Fa,Fa)
+  \right).
+  }
+  \tag{DTAC}
+\]
+
+The off-diagonal data on the right are important. For
+\[
+  F,G:A\to B
+\]
+define
+\[
+  D_{F,G}(a_-,a_+)
+  =
+  C(a_-,a_+,F a_-,G a_+),
+\]
+and put
+\[
+  E(F,G)
+  =
+  \lend{a}{A}D_{F,G}(a,a).
+\]
+Then
+\[
+  E:[A,B]^{op}\times[A,B]\to\Cat,
+\]
+and the right-hand side of DTAC is
+\[
+  \lcoend{F}{[A,B]}E(F,F).
+\]
+
+\subsection*{Proof by unpacking}
+
+An object of the left-hand side consists of, for every \(a\in A\),
+\[
+  b_a\in B
+\]
+and
+\[
+  c_a\in C(a,a,b_a,b_a).
+\]
+For every arrow
+\[
+  u:a\to a'
+\]
+the lax-end structure supplies a morphism in the inner lax coend. Unpacking this gives an arrow
+\[
+  \beta_u:b_a\to b_{a'}
+\]
+together with
+\[
+  C(1,u,1,\beta_u)(c_a)
+  \longrightarrow
+  C(u,1,\beta_u,1)(c_{a'}).
+  \tag{3}
+\]
+The coherence conditions imply
+\[
+  \beta_{1_a}=1_{b_a},
+  \qquad
+  \beta_{vu}=\beta_v\beta_u.
+\]
+Hence
+\[
+  a\longmapsto b_a,
+  \qquad
+  u\longmapsto\beta_u
+\]
+is precisely a functor
+\[
+  F:A\to B.
+\]
+After writing \(b_a=Fa\) and \(\beta_u=Fu\), the remaining data (3) are exactly an object of
+\[
+  E(F,F)
+  =
+  \lend{a}{A} C(a,a,Fa,Fa).
+\]
+Thus objects on the two sides correspond.
+
+Similarly, a morphism between two left-hand objects produces arrows
+\[
+  \eta_a:Fa\to Ga.
+\]
+Their coherence says exactly that
+\[
+  \eta:F\Rightarrow G
+\]
+is a natural transformation, and the remaining components form a morphism in
+\[
+  E(F,G).
+\]
+Hence DTAC is an equivalence of categories (and, in a sufficiently strict presentation, an isomorphism).
+
+The point is that the directed coherence of the family \(b_a\) is exactly the functoriality of \(F\).
+
+\section{Composition of Cat-containers}
+
+Let
+\[
+  S\mathbin{\lhd}P,
+  \qquad
+  T\mathbin{\lhd}Q
+\]
+be Cat-containers. Then
+\[
+  \sem{S\mathbin{\lhd}P}(\sem{T\mathbin{\lhd}Q}(X))
+  =
+  \lcoend{s}{S}
+  \left[
+    P(s,s),
+    \lcoend{t}{T}[Q(t,t),X]
+  \right].
+  \tag{4}
+\]
+
+The important point is to apply DTAC before discarding the off-diagonal variables. For
+\[
+  s_-,s_+\in S
+\]
+consider
+\[
+  A=P(s_+,s_-).
+\]
+Then pointwise DTAC gives
+\[
+  \left[
+    P(s_+,s_-),
+    \lcoend{t}{T}[Q(t,t),X]
+  \right]
+  \simeq
+  \lcoend{F}{[P(s_+,s_-),T]}
+  \lend{p}{P(s_+,s_-)}
+  [Q(Fp,Fp),X].
+  \tag{5}
+\]
+
+The lax coend--hom adjunction gives
+\[
+  \lend{p}{A}[R(p,p),X]
+  \simeq
+  \left[
+    \lcoend{p}{A}R(p,p),
+    X
+  \right].
+  \tag{6}
+\]
+Hence (5) becomes
+\[
+  \left[
+    P(s_+,s_-),
+    \sem{T\mathbin{\lhd}Q}(X)
+  \right]
+  \simeq
+  \lcoend{F}{[P(s_+,s_-),T]}
+  \left[
+    \lcoend{p}{P(s_+,s_-)}
+    Q(Fp,Fp),
+    X
+  \right].
+  \tag{7}
+\]
+
+Define
+\[
+  B:S^{op}\times S\to\Cat
+\]
+by
+\[
+  B(s_-,s_+)
+  =
+  [P(s_+,s_-),T].
+\]
+The composite shape category is the lax coend
+\[
+  \boxed{
+  U
+  =
+  \lcoend{s}{S}B(s,s)
+  =
+  \lcoend{s}{S}[P(s,s),T].
+  }
+  \tag{8}
+\]
+
+An object of \(U\) is therefore
+\[
+  (s,F),
+  \qquad
+  F:P(s,s)\to T.
+\]
+A morphism
+\[
+  (s,F)\longrightarrow(s',G)
+\]
+consists of
+\[
+  u:s\to s'
+\]
+and a natural transformation
+\[
+  F\circ P(u,1)
+  \Longrightarrow
+  G\circ P(1,u),
+  \tag{9}
+\]
+between functors
+\[
+  P(s',s)\to T.
+\]
+
+Fubini/flattening for lax Grothendieck constructions now combines the outer \(S\)-lax coend with the \(F\)-lax coend in (7). It canonically induces a profunctor
+\[
+  R:U^{op}\times U\to\Cat
+\]
+whose diagonal value at \((s,F)\) is
+\[
+  \boxed{
+  R((s,F),(s,F))
+  \simeq
+  \lcoend{p}{P(s,s)}
+  Q(Fp,Fp).
+  }
+  \tag{10}
+\]
+The off-diagonal values of \(R\) are not obtained by guessing from (10): they are supplied by the full profunctorial DTAC data together with the flattening construction.
+
+Consequently,
+\[
+  \sem{S\mathbin{\lhd}P}(\sem{T\mathbin{\lhd}Q}(X))
+  \simeq
+  \lcoend{u}{U}[R(u,u),X]
+  =
+  \sem{U\mathbin{\lhd}R}(X).
+  \tag{11}
+\]
+
+Thus Cat-containers are closed under composition. This is the directed analogue of the ordinary TAC proof of container composition.
+
+The earlier ``off-diagonal problem'' arose because we first extracted only the diagonal formula (10) and then tried to reconstruct \(R\). The correct procedure is to retain the profunctorial variables throughout DTAC and only take the final lax coend after flattening.
+
+\section{Recovering 1-types using \(\core\)}
+
+There is an inclusion
+\[
+  i:\Gpd\hookrightarrow\Cat
+\]
+with both a left and a right adjoint:
+\[
+  \mathcal G\dashv i\dashv\core.
+\]
+Here \(\mathcal G\) is groupoid completion, whereas
+\[
+  \core(C)
+\]
+has the same objects as \(C\) and only its invertible morphisms.
+
+For the 1-type interpretation, the right adjoint is particularly well behaved with function categories when the domain is already a groupoid:
+\[
+  \boxed{
+  \core[A,Y]
+  \cong
+  [A,\core(Y)]
+  \qquad
+  (A\in\Gpd).
+  }
+  \tag{12}
+\]
+
+This suggests the mixed notion
+\[
+  S:\Cat,
+  \qquad
+  P:S^{op}\times S\to\Gpd.
+  \tag{13}
+\]
+We still form the directed Cat-valued extension
+\[
+  L_P(Y)
+  =
+  \lcoend{s}{S}[P(s,s),Y]
+  \in\Cat,
+\]
+but define its 1-type semantics by
+\[
+  \boxed{
+  H_P(X)
+  =
+  \core\bigl(L_P(iX)\bigr),
+  \qquad
+  X\in\Gpd.
+  }
+  \tag{14}
+\]
+
+Because all \(P(s_-,s_+)\) are groupoids, (12), together with the fact that taking the core of a lax Grothendieck construction retains precisely the invertible total arrows, yields
+\[
+  \core L_P(Y)
+  \simeq
+  \core L_P(\core Y).
+  \tag{15}
+\]
+Therefore, if directed TAC gives
+\[
+  L_{P\circ Q}(Y)
+  \simeq
+  L_P(L_Q(Y)),
+\]
+then
+\begin{align*}
+  H_{P\circ Q}(X)
+  &\simeq
+  \core L_P(L_Q(iX))
+  \\
+  &\simeq
+  \core L_P(\core L_Q(iX))
+  \\
+  &=
+  H_P(H_Q(X)).
+\end{align*}
+Thus composition descends to the 1-type semantics.
+
+Moreover, the composite positions remain groupoidal: the position construction involves lax coends and lax ends indexed by groupoids \(P(s_-,s_+)\), with groupoid-valued integrands.
+
+Hence the mixed theory
+\[
+  \boxed{
+  S:\Cat,
+  \qquad
+  P:S^{op}\times S\to\Gpd
+  }
+\]
+appears to provide exactly the desired combination:
+directed shape information is retained in \(\Cat\), while the resulting semantic values are 1-types.
+
+\subsection*{What if we also 0-truncate?}
+
+Let
+\[
+  \piZero:\Gpd\to\Set
+\]
+be connected components, left adjoint to the discrete-groupoid functor
+\[
+  \Disc:\Set\to\Gpd.
+\]
+A possible Set-valued shadow is
+\[
+  K_P(X)
+  =
+  \piZero H_P(\Disc X).
+  \tag{16}
+\]
+
+In contrast with \(\core\), 0-truncation does \emph{not} in general commute with the function-space part of the construction. For groupoids \(A,Y\),
+\[
+  \piZero[A,Y]
+\]
+remembers, for example, conjugacy classes of functors \(A\to Y\), whereas
+\[
+  \Set(\piZero A,\piZero Y)
+\]
+sees only connected components. For instance,
+\[
+  \piZero[BG,BH]
+\]
+is the set of conjugacy classes of homomorphisms \(G\to H\), while
+\[
+  \Set(\piZero BG,\piZero BH)
+  \cong 1.
+\]
+Thus in general
+\[
+  \piZero H_P(Y)
+  \not\cong
+  \piZero H_P(\Disc\,\piZero Y),
+\]
+and 0-truncation need not preserve composition.
+
+There is, however, an important special case. If the position groupoids are discrete, then the relevant functor categories are ordinary powers, and \(\piZero\) commutes with them pointwise. In that case one recovers ordinary Set-containers and their usual compositional semantics.
+
+More generally, a useful condition is that \(P\) be \emph{0-local} in the sense that
+\[
+  \piZero H_P(Y)
+  \longrightarrow
+  \piZero H_P(\Disc\,\piZero Y)
+\]
+is a bijection for every groupoid \(Y\). For 0-local containers, set-truncation remains compositional.
+
+\section{Completeness}
+
+\subsection{The ordinary Set case}
+
+For ordinary containers,
+\[
+  \sem{S\mathbin{\lhd}P}(X)=\sum_{s:S}X^{Ps},
+  \qquad
+  \sem{T\mathbin{\lhd}Q}(X)=\sum_{t:T}X^{Qt}.
+\]
+Yoneda and TAC give
+\begin{align*}
+  \Nat(\sem{S\mathbin{\lhd}P},\sem{T\mathbin{\lhd}Q})
+  &\cong
+  \prod_{s:S}\sem{T\mathbin{\lhd}Q}(Ps)
+  \\
+  &=
+  \prod_{s:S}
+  \sum_{t:T}\Set(Qt,Ps)
+  \\
+  &\cong
+  \sum_{f:S\to T}
+  \prod_{s:S}\Set(Q(fs),Ps).
+\end{align*}
+Thus a natural transformation is exactly a container morphism:
+\[
+  f:S\to T
+\]
+together with
+\[
+  \phi_s:Q(fs)\to Ps.
+\]
+
+\subsection{The Cat-valued case}
+
+The same calculation has a directed analogue.
+
+Let
+\[
+  \sem{S\mathbin{\lhd}P},\sem{T\mathbin{\lhd}Q}:\Cat\to\Cat
+\]
+be the Cat-valued copresheaves represented by Cat-containers. Using the universal property of the lax coend and the 2-Yoneda lemma,
+\[
+  \PsNat(\sem{S\mathbin{\lhd}P},\sem{T\mathbin{\lhd}Q})
+  \simeq
+  \lend{s}{S}\sem{T\mathbin{\lhd}Q}(P(s,s)).
+  \tag{17}
+\]
+Expanding \(\sem{T\mathbin{\lhd}Q}\),
+\[
+  \PsNat(\sem{S\mathbin{\lhd}P},\sem{T\mathbin{\lhd}Q})
+  \simeq
+  \lend{s}{S}
+  \lcoend{t}{T}
+  [Q(t,t),P(s,s)].
+  \tag{18}
+\]
+
+Now apply DTAC to
+\[
+  C(s_-,s_+,t_-,t_+)
+  =
+  [Q(t_+,t_-),P(s_+,s_-)].
+  \tag{19}
+\]
+We obtain
+\[
+  \boxed{
+  \PsNat(\sem{S\mathbin{\lhd}P},\sem{T\mathbin{\lhd}Q})
+  \simeq
+  \lcoend{F}{[S,T]}
+  \lend{s}{S}
+  [Q(Fs,Fs),P(s,s)].
+  }
+  \tag{20}
+\]
+
+This identifies the correct directed notion of container morphism.
+
+An object on the right consists of
+\[
+  F:S\to T
+\]
+together with a \emph{lax-dinatural} position map
+\[
+  \phi_s:Q(Fs,Fs)\to P(s,s)
+  \tag{21}
+\]
+and coherent comparison 2-cells along every arrow
+\[
+  u:s\to s'.
+\]
+The coherence is precisely that encoded by the lax end in (20).
+
+Thus the Cat-valued semantics does have the expected completeness property, provided container morphisms are defined at the correct directed level:
+\[
+  \boxed{
+  \text{shape functor}
+  \;+\;
+  \text{lax-dinatural position map}.
+  }
+\]
+If one insists instead on a strict natural transformation of the full profunctors
+\[
+  Q(F-,F+)\Longrightarrow P(-,-),
+\]
+one is generally asking for more structure than the Cat-valued copresheaf semantics can recover.
+
+Accordingly, after defining the hom-category of Cat-containers by the right-hand side of (20), the extension construction
+\[
+  S\mathbin{\lhd}P\longmapsto\sem{S\mathbin{\lhd}P}
+\]
+is locally an equivalence onto its image (up to the usual choice between strict, pseudo, and bicategorical formulations).
+
+\section{Summary}
+
+The picture is therefore:
+
+\begin{enumerate}[label=\arabic*.]
+\item Ordinary container composition is TAC plus currying.
+
+\item Replacing sums and products by lax coends and lax ends gives a directed notion of Cat-container with semantics in Cat-valued copresheaves.
+
+\item TAC has a directed analogue, DTAC, whose proof is simply a rearrangement of Grothendieck-construction data: coherent local choices \(b_a\) assemble into a functor \(F:A\to B\).
+
+\item DTAC, together with the lax coend--hom adjunction and Fubini/flattening for lax coends, gives composition of Cat-containers.
+
+\item If shapes remain categories but positions are groupoids,
+\[
+  S:\Cat,
+  \qquad
+  P:S^{op}\times S\to\Gpd,
+\]
+then applying \(\core\) after the directed Cat-semantics yields a Gpd-valued, hence 1-type, interpretation. Because \(\core\) commutes with functor categories whose domain is a groupoid, composition is preserved.
+
+\item Applying \(\piZero\) afterwards is more delicate. In general it loses monodromy and does not preserve composition. It works in the discrete-position case and, more generally, for 0-local containers.
+
+\item Completeness extends to the Cat-valued semantics, but the correct directed morphisms are not simply strict natural transformations of the position profunctors. They are shape functors together with lax-dinatural position maps, exactly as produced by 2-Yoneda and DTAC.
+\end{enumerate}
+
+\end{document}

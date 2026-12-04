@@ -55,7 +55,11 @@ wkMon {Γ} {A} {B} x (P + R) = P′ + R′
 wkSp x ε = ε
 wkSp x (t , ts) = wkNf x t , wkSp x ts
 
-infixr 5 _·_ _⋉Ne_ _⋉Nf_ _⋉_
+variable
+  t u : Nf Γ A
+  ts us : Sp Γ B C
+
+infixr 5 _·_ _⋉Ne_ _⋉Nf_ _⋉sp_
 _·_ : Mon Γ B → Mon Γ B → Mon Γ B
 (P + R) · (Q + L) = (λ x → P x ⊎ Q x) + λ x → λ { (inj₁ p) → R x p ; (inj₂ q) → L x q }
 
@@ -67,9 +71,9 @@ mutual
   m ⋉Nf lam t = lam (wkMon vz m ⋉Nf t)
   m ⋉Nf ne n = ne (m ⋉Ne n)
 
-  _⋉_ : Mon Γ * → Sp Γ A B → Sp Γ A B
-  m ⋉ ε = ε
-  m ⋉ (t , ts) = (m ⋉Nf t) , (m ⋉ ts)
+  _⋉sp_ : Mon Γ * → Sp Γ A B → Sp Γ A B
+  m ⋉sp ε = ε
+  m ⋉sp (t , ts) = (m ⋉Nf t) , (m ⋉sp ts)
 \end{code}
 \begin{code}
 mutual
@@ -87,12 +91,11 @@ mutual
       fS : S → T
       fP : (s : S) (x : Var Γ A) → P (N (fS s)) x → P (M s) x
       fR : (s : S) (x : Var Γ A) (q : P (N (fS s)) x)
-         → SpHom (M s ⋉ R (M s) x (fP s x q)) (R (N (fS s)) x q)
+         → SpHom (M s ⋉sp R (M s) x (fP s x q)) (R (N (fS s)) x q)
 
   data SpHom : Sp Γ A B → Sp Γ A B → Type₁ where
     ε   : SpHom {Γ} {A} ε ε
-    _,_ : {t u : Nf Γ A} {ts us : Sp Γ B C}
-        → NfHom t u → SpHom ts us → SpHom (t , ts) (u , us)
+    _,_ : NfHom t u → SpHom ts us → SpHom (t , ts) (u , us)
 
 HContHom : HCont A → HCont A → Type₁
 HContHom = NfHom

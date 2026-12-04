@@ -58,3 +58,37 @@ module _ {C : Category ℓC ℓC'} where
           (λ f → funExt λ (s , k) → funExt⁻ (nat (β s) f) k)
   rightInv (mapOutΣ S K L) β = funExt λ s → End≡ λ X → refl
   leftInv (mapOutΣ S K L) α = End≡ λ X → refl
+
+  ----------------------------------------------------------------------
+  -- Coyoneda:  K A ≅ ∫^X K X × C(X,A)
+  --   (X , k , f) ↦ K f k,   k ↦ (A , k , id)
+
+  module _ (K : Functor C (SET ℓ)) (A : C .ob) where
+
+    -- the integrand  (X⁻ , X⁺) ↦ K X⁺ × C(X⁻ , A)
+    CoY : Prof C (ℓ-max ℓ ℓC')
+    Prof.P CoY x y = ⟨ K .F-ob y ⟩ × C [ x , A ]
+    Prof.isSetP CoY = isSet× (str (K .F-ob _)) (C .isSetHom)
+    Prof.lmap CoY f (k , g) = k , (f ⋆⟨ C ⟩ g)
+    Prof.rmap CoY f (k , g) = K .F-hom f k , g
+
+    coyoneda-fun : Coend CoY → ⟨ K .F-ob A ⟩
+    coyoneda-fun (ι x (k , g)) = K .F-hom g k
+    coyoneda-fun (glue f (k , g) i) = funExt⁻ (K .F-seq f g) k i
+    coyoneda-fun (squash a b p q i j) =
+      str (K .F-ob A) (coyoneda-fun a) (coyoneda-fun b)
+        (cong coyoneda-fun p) (cong coyoneda-fun q) i j
+
+    coyoneda : Iso ⟨ K .F-ob A ⟩ (Coend CoY)
+    fun coyoneda k = ι A (k , C .id)
+    inv coyoneda = coyoneda-fun
+    leftInv coyoneda k = funExt⁻ (K .F-id) k
+    rightInv coyoneda = go
+      where
+      go : (c : Coend CoY) → ι A (coyoneda-fun c , C .id) ≡ c
+      go (ι x (k , g)) = sym (glue g (k , C .id)) ∙ cong (λ h → ι {P' = CoY} x (k , h)) (C .⋆IdR g)
+      go (glue f k i) = isProp→PathP (λ i → squash (ι A (coyoneda-fun (glue f k i) , C .id)) (glue f k i))
+                          (go (ι _ _)) (go (ι _ _)) i
+      go (squash a b p q i j) =
+        isOfHLevel→isOfHLevelDep 2 (λ c → isProp→isSet (squash (ι A (coyoneda-fun c , C .id)) c))
+          (go a) (go b) (cong go p) (cong go q) (squash a b p q) i j

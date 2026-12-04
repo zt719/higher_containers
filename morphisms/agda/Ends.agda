@@ -14,6 +14,7 @@ open import Cubical.Foundations.HLevels
 open import Cubical.Foundations.Function
 open import Cubical.Foundations.Structure
 open import Cubical.Data.Sigma
+open import Cubical.Foundations.Isomorphism
 open import Cubical.Categories.Category
 open import Cubical.Categories.Functor
 open import Cubical.Categories.Instances.Sets
@@ -59,6 +60,19 @@ module _ {C : Category ℓC ℓC'} where
     (λ {x} {y} f → isProp→PathP
       (λ i → isSetP P' (rmap P' f (p x i)) (lmap P' f (p y i)))
       (nat a f) (nat b f) i)
+
+  -- the set of wedges is a set
+  isSetEnd : (P' : Prof C ℓ) → isSet (End P')
+  isSetEnd P' = isOfHLevelRetractFromIso 2 EndΣIso
+    (isSetΣ (isSetΠ λ x → isSetP P')
+            (λ a → isProp→isSet (isPropImplicitΠ2 λ x y → isPropΠ λ f → isSetP P' _ _)))
+    where
+    EndΣIso : Iso (End P') (Σ ((x : C .ob) → P P' x x)
+                    λ a → ∀ {x y} (f : C [ x , y ]) → rmap P' f (a x) ≡ lmap P' f (a y))
+    Iso.fun EndΣIso α = at α , nat α
+    Iso.inv EndΣIso (a , n) = wedge a n
+    Iso.rightInv EndΣIso _ = refl
+    Iso.leftInv EndΣIso _ = refl
 
   ----------------------------------------------------------------------
   -- Coends:  ∫^X P X X  as a set-truncated higher inductive type,

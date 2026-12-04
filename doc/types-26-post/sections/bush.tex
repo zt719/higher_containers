@@ -1,17 +1,26 @@
 \section{Nested Datatypes}
 \label{sec:bush}
 
-One motivation for nested datatypes is the representation of function types as terminal coalgebras, that is, as coinductive types. A well-known instance is \AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaRecord{Stream}\;\AgdaBound{X}, where \AgdaRecord{Stream}\;\AgdaBound{X} is defined coinductively by \AgdaBound{X}\;\AgdaFunction{×}\;\AgdaRecord{Stream}\;\AgdaBound{X}. Now consider binary trees carrying no data at either leaves or nodes:
+One motivation for nested datatypes is the representation of function types of first-order inducitve types as terminal coalgebras, that is, as coinductive types. A well-known instance is \AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaBound{X}\;\AgdaFunction{≃}\;\AgdaRecord{Stream}\;\AgdaBound{X}, where \AgdaRecord{Stream}\;\AgdaBound{X} is defined coinductively by \AgdaBound{X}\;\AgdaFunction{×}\;\AgdaRecord{Stream}\;\AgdaBound{X}. Now consider binary trees carrying no data at either leaves or nodes:
 
 \input{code/BTree}
 
-Similarly, the function type \AgdaDatatype{BTree}\;\AgdaSymbol{→}\;\AgdaBound{X} is represented by the terminal coalgebra given by the following type:
+\begin{example}[Infinite bushes]
+\label{ex:cobush}
+
+The (coinductive) infinite bush is the terminal coalgebra represetation of function \AgdaDatatype{BTree}\;\AgdaSymbol{→}\;\AgdaBound{X}:
 
 \input{code/cobush}
+\end{example}
 
-The destructor \AgdaField{tail} involves a double application of \AgdaRecord{Bush∞}. In fact, nesting of arbitrary finite depth is required: one can show that the function type out of $n$-ary branching trees \AgdaDatatype{NTree}\;\AgdaSymbol{→}\;\AgdaBound{X} corresponds to a terminal coalgebra \AgdaRecord{Bushⁿ∞} whose destructor \AgdaField{tail} applies \AgdaRecord{Bushⁿ∞} $n$ times. For simplicity, however, we first consider an inhabited, inductive variant:
+The destructor \AgdaField{tail} involves a double application of \AgdaRecord{Bush∞}. In fact, nesting of arbitrary finite depth is required: one can show that the function type out of $n$-ary branching trees \AgdaDatatype{NTree}\;\AgdaSymbol{→}\;\AgdaBound{X} corresponds to a terminal coalgebra \AgdaRecord{Bushⁿ∞} whose destructor \AgdaField{tail} applies \AgdaRecord{Bushⁿ∞} $n$ times. For simplicity, however, we first consider an inhabited, inductive variant.
+
+\begin{example}[Bushes]
+\label{ex:bush}
+We now consider an inhabited and finite variant of nested datayptes:
 
 \input{code/bush}
+\end{example}
 
 This type closely resembles \AgdaDatatype{List}, except for the nested application in \AgdaInductiveConstructor{\_∷\_}. Whereas the signature of \AgdaDatatype{List}\;\AgdaBound{A} can be presented as \AgdaBound{X}\;\AgdaSymbol{↦}\;\AgdaRecord{⊤}\;\AgdaDatatype{⊎}\;\AgdaBound{A}\;\AgdaFunction{×}\;\AgdaBound{X}, the signature of \AgdaDatatype{Bush}\;\AgdaBound{A} cannot be brought into the same form \AgdaBound{X}\;\AgdaSymbol{↦}\;\AgdaRecord{⊤}\;\AgdaDatatype{⊎}\;\AgdaBound{A}\;\AgdaFunction{×}\;\AgdaBound{?} since there is no type that can be placed in the hole \AgdaBound{?} to express the double application. Our solution is to lift the setting to second order: instead of algebras in the category of types, we consider algebras in the category of containers. At the level of types, a second-order signature for \AgdaDatatype{Bush} is given by:
 
@@ -25,8 +34,17 @@ We now construct a container representation of \AgdaDatatype{Bush}. Suppose that
 
 \input{code/equationsp}
 
-Reading off the solution of this equation, we define the shapes and positions mutually by induction-induction:
+Reading off the solution of this equation, we define the shapes and positions mutually by induction-induction.
 
 \input{code/bushcont}
 
-The shape \AgdaRecord{S} is inductive because we are constructing an initial algebra; to obtain the terminal coalgebra, it suffices to make it coinductive instead. The position \AgdaRecord{P}, however, should always be inductive, since positions must be finite: a constructor or a field only ever holds finitely many elements. We prove that \AgdaFunction{Bushᶜ} is indeed the initial algebra of \AgdaFunction{SigBushᶜ}; the proof can be found in our formalization. Finally, the raw \AgdaDatatype{Bush} type, together with its functoriality, can be derived by calling the type interpretation \AgdaFunction{⟦\_⟧} on \AgdaFunction{Bushᶜ}.
+The shape \AgdaRecord{S} is inductive because we are constructing an initial algebra; to obtain the terminal coalgebra, it suffices to make it coinductive instead. The position \AgdaRecord{P}, however, should always be inductive, since positions must be finite: a constructor or a field only ever holds finitely many elements.
+
+\begin{proposition}
+\label{prop:bush-initial}
+\AgdaFunction{Bushᶜ} is the initial algebra of \AgdaFunction{SigBushᶜ}.
+\end{proposition}
+
+\begin{proof}
+See our formalization.
+\end{proof}

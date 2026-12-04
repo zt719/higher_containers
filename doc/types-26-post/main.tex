@@ -5,8 +5,30 @@
 \usepackage[utf8]{inputenc}
 \usepackage{tikz-cd}
 
+% Definitions in upright text (LIPIcs typesets them in the italic plain style).
+\let\definition\relax
+\let\enddefinition\relax
+\expandafter\let\csname c@definition\endcsname\relax
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+% Keep Agda code upright, also inside italic theorem/proposition bodies.
+\renewcommand{\AgdaCodeStyle}{\upshape}
+\let\OrigAgdaFontStyle\AgdaFontStyle
+\renewcommand{\AgdaFontStyle}[1]{\OrigAgdaFontStyle{\upshape #1}}
+\let\OrigAgdaKeywordFontStyle\AgdaKeywordFontStyle
+\renewcommand{\AgdaKeywordFontStyle}[1]{\OrigAgdaKeywordFontStyle{\upshape #1}}
+\let\OrigAgdaBoundFontStyle\AgdaBoundFontStyle
+\renewcommand{\AgdaBoundFontStyle}[1]{\OrigAgdaBoundFontStyle{\upshape #1}}
+\let\OrigAgdaStringFontStyle\AgdaStringFontStyle
+\renewcommand{\AgdaStringFontStyle}[1]{\OrigAgdaStringFontStyle{\upshape #1}}
+\let\OrigAgdaCommentFontStyle\AgdaCommentFontStyle
+\renewcommand{\AgdaCommentFontStyle}[1]{\OrigAgdaCommentFontStyle{\upshape #1}}
+
 \newunicodechar{ℂ}{\ensuremath{\mathbb{C}}}
 \newunicodechar{𝔻}{\ensuremath{\mathbb{D}}}
+\newunicodechar{ℋ}{\ensuremath{\mathcal{H}}}
+\newunicodechar{𝒯}{\ensuremath{\mathcal{T}}}
 \newunicodechar{≔}{\ensuremath{:=}}
 \newunicodechar{␣}{\,}
 \newunicodechar{∂}{\ensuremath{\partial}}

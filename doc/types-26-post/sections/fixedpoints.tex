@@ -1,6 +1,8 @@
 \section{Fixed Points in Cartesian Closed Wild Categories}\label{sec:fixedpoints}
 
-Taking a step back from the specific notions of this paper, we can consider abstractly the question of the existence of fixed points, and obtain a no-go theorem for the naïve setup where the kind ∗ is interpreted as \AgdaPrimitive{Type} and function types are preserved by the semantics, so that for instance the interpretation of a container $C$ of kind $(∗ → ∗) → ∗$ becomes an operation \AgdaSymbol{(}\AgdaPrimitive{Type}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}. Our chosen setting here is the notion of a cartesian closed wild category, and the naïve semantics would be a cartesian closed functor into the wild category of large types, sending the kind ∗ to \AgdaPrimitive{Type}.
+Taking a step back from the specific notions of this paper, we can consider abstractly the question of the existence of fixed points, and obtain a no-go theorem for the naïve setup where the kind ∗ is interpreted as \AgdaPrimitive{Type} and function types are preserved by the semantics (so that for instance the interpretation of a container $C$ of kind $(∗ → ∗) → ∗$ becomes an operation \AgdaSymbol{(}\AgdaPrimitive{Type}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type}). Recasting the containers of higher kind into a cartesian closed wild category \cite{CapriottiK18,SattlerW26}, we see that the naïve semantics is a cartesian closed functor into the wild category of large types, sending the kind ∗ to \AgdaPrimitive{Type}.
+
+From this point of view, we also see that this is an application of Böhm's operator in λ-calculus, and the setting below is essentially that of Bloom and Ésik \cite{BloomE96}. This connects our no-go theorem to existing works on fixed points in cartesian closed categories, and gives it some level of generality.
 
 \begin{definition}
 A wild category $ℂ$, with $\Hom_ℂ(A,B)$ the type of morphisms from $A$ to $B$, is \emph{cartesian closed} if it is equipped with the following.
@@ -18,7 +20,7 @@ A wild category $ℂ$, with $\Hom_ℂ(A,B)$ the type of morphisms from $A$ to $B
 A morphism $f : A → B$ has a \emph{name} $⌜f⌝ ≔ Λ(f ∘ π₂) : 1 → [A,B]$, where $π₂ : 1×A → A$. Conversely, a morphism $r : 1 → [A,B]$ determines the morphism $⌞r⌟ ≔ (r ∘ {!}) · \id : A → B$. These two operations are mutually inverse.
 
 \begin{definition}
-A \emph{functor} $F : ℂ → 𝔻$ of wild categories consists of an object $F␣A$ of $𝔻$ for every object $A$ of $ℂ$, and a morphism $F␣f : F␣A → F␣B$ for every morphism $f : A → B$, with identifications $F␣\id = \id$ and $F␣(g ∘ f) = F␣g ∘ F␣f$. A functor between cartesian closed wild categories is \emph{cartesian closed} if the following morphisms are isomorphisms, for all objects $A$ and $B$ of $ℂ$.
+A \emph{functor} $F : ℂ → 𝔻$ of wild categories consists of an object $F␣A$ of $𝔻$ for every object $A$ of $ℂ$, and a morphism $F␣f : F␣A → F␣B$ for every morphism $f : A → B$, with $F␣\id = \id$ and $F␣(g ∘ f) = F␣g ∘ F␣f$. A functor between cartesian closed wild categories is \emph{cartesian closed} if the following morphisms are isomorphisms, for all objects $A$ and $B$ of $ℂ$.
 
 \begin{itemize}
 \item
@@ -30,11 +32,13 @@ A \emph{functor} $F : ℂ → 𝔻$ of wild categories consists of an object $F�
 \end{itemize}
 \end{definition}
 
+The below is often called a parameterised fixed point \cite{BloomE96}. We have opted to call it an $A$-fixed point, to highlight the parameter space.
+
 \begin{definition}
 Let $f : A×B → B$ be a morphism in a cartesian closed wild category $ℂ$. An \emph{$A$-fixed point} of $f$ is a morphism $x : A → B$ together with an identification $f ∘ 〈\id, x〉 = x$.
 \end{definition}
 
-For an endomorphism $g : B → B$, a $1$-fixed point of $g ∘ π₂ : 1×B → B$ amounts to a morphism $x : 1 → B$ with an identification $g ∘ x = x$. In the wild category of large types, for instance, a $1$-fixed point of $F ∘ π₂$ for a function $F : \AgdaPrimitive{Type} → \AgdaPrimitive{Type}$ amounts by univalence to a type $X$ together with an equivalence $F␣X ≃ X$.
+For an endomorphism $g : B → B$, a $1$-fixed point of $g ∘ π₂ : 1×B → B$ amounts to a morphism $x : 1 → B$ with $g ∘ x = x$. In the wild category of large types, for instance, a $1$-fixed point of $F ∘ π₂$ for a function $F : \AgdaPrimitive{Type} → \AgdaPrimitive{Type}$ amounts by univalence to a type $X$ together with an equivalence $F␣X ≃ X$.
 
 \begin{lemma}
 \label{lem:fixed-preserved} A cartesian closed functor $F : ℂ → 𝔻$ maps $A$-fixed points in $ℂ$ to $F␣A$-fixed points in $𝔻$.
@@ -43,6 +47,8 @@ For an endomorphism $g : B → B$, a $1$-fixed point of $g ∘ π₂ : 1×B → 
 \begin{proof}
 Let $x$ be an $A$-fixed point of $f : A×B → B$. We show that $F␣x$ is an $F␣A$-fixed point of $F␣f ∘ q$, where $q$ is any inverse of the canonical comparison map $F␣(A×B) → F␣A × F␣B$: \[F␣f ∘ q ∘ 〈\id, F␣x〉 = F␣f ∘ F␣〈\id, x〉 = F␣(f ∘ 〈\id, x〉) = F␣x.\]
 \end{proof}
+
+The standard notion of a fixed point operator \cite{Crole94} carries through in this setting.
 
 \begin{definition}
 An \emph{internal fixed point operator} on an object $A$ of a cartesian closed wild category $ℂ$ is a morphism $y : [A,A] → A$ together with an identification $\id · y = y$.
@@ -80,8 +86,10 @@ Let $y$ be an internal fixed point operator on $A$. We show that $F␣y ∘ m$ i
 = F␣\ev ∘ q ∘ 〈\id, F␣y〉 ∘ m = F␣y ∘ m.\] Here $q$ is as in the proof of Lemma \ref{lem:fixed-preserved}, so that $c = Λ(F␣\ev ∘ q)$, and the last step is that lemma applied to $y$ as an $[A,A]$-fixed point of $\ev$.
 \end{proof}
 
+Next, we define the Böhm operator, which characterises fixed point operators as its fixed points. For a broader overview of the surrounding λ-calculus theory, see Polonsky \cite{Polonsky20}.
+
 \begin{definition}
-For an object $A$ of a cartesian closed wild category, let $Φ_A : [[A,A],A] → [[A,A],A]$ be the morphism $Λ(π₂ · (π₁ · π₂))$ (which is $λ M f. f (M f)$, via the Curry--Howard--Lambek correspondence).
+For an object $A$ of a cartesian closed wild category, let $Φ_A : [[A,A],A] → [[A,A],A]$ be the morphism $Λ(π₂ · (π₁ · π₂))$ (which is $λ M f. f (M f)$, via the Curry--Howard--Lambek correspondence \cite{LambekS86}).
 \end{definition}
 
 \begin{lemma}
@@ -103,25 +111,75 @@ A cartesian closed wild category with $1$-fixed points of $g ∘ π₂$ for all 
 Take $g ≔ Φ_A$ and apply Lemma \ref{lem:names}.
 \end{proof}
 
+In order to state the no-go theorem, we need a category of types where the semantics can take place. Since the type of type operations \AgdaPrimitive{Type}\;\AgdaSymbol{→}\;\AgdaPrimitive{Type} where we interpret containers is large, we will use the wild category of large types. But we use very little about this category, except that it lacks an internal fixed point operator.
+
 \begin{definition}
-Let $\mathcal{T}$ be the wild category of large types: its objects are the types of the universe $\AgdaPrimitive{Type₁}$, among them $\AgdaPrimitive{Type}$, and its morphisms are functions. It is cartesian closed, with the unit type, product types and function types.
+Let 𝒯 be the wild category of large types: its objects are the types of the universe $\AgdaPrimitive{Type₁}$, among them $\AgdaPrimitive{Type}$, and its morphisms are functions. It is cartesian closed, with the unit type, product types and function types.
 \end{definition}
 
 \begin{lemma}
-\label{lem:no-operator} $\mathcal{T}$ has no internal fixed point operator on $\AgdaPrimitive{Type}$.
+\label{lem:no-operator} $𝒯$ has no internal fixed point operator on $\AgdaPrimitive{Type}$.
 \end{lemma}
 
 \begin{proof}
-Such an operator $y$ would give, for $D ≔ y␣(λ X. X → ⊥)$, an identification $(D → ⊥) = D$, from which $⊥$ is derivable.
+Such an operator $y$ would give, for $D ≔ y␣(λ X. X → ⊥)$, an identity $(D → ⊥) = D$, from which $⊥$ is derivable.
 \end{proof}
 
 \begin{theorem}
-Let $F : ℂ → \mathcal{T}$ be a cartesian closed functor and $∗$ an object of $ℂ$ with $F␣∗ ≃ \AgdaPrimitive{Type}$. Then $Φ_∗ ∘ π₂$ has no $1$-fixed point in $ℂ$.
+\label{thm:no-go} Let $F : ℂ → 𝒯$ be a cartesian closed functor and $∗$ an object of $ℂ$ with $F␣∗ ≃ \AgdaPrimitive{Type}$. Then $Φ_∗ ∘ π₂$ has no $1$-fixed point in $ℂ$.
 \end{theorem}
 
 \begin{proof}
 Let $e : F␣∗ ≃ \AgdaPrimitive{Type}$, and suppose $r$ is a $1$-fixed point of $Φ_∗ ∘ π₂$. By Lemma \ref{lem:names} and Proposition \ref{prop:operator-preserved} there is an internal fixed point operator $y$ on $F␣∗$. Then $λ g. e␣(y␣(e^{-1} ∘ g ∘ e))$ is one on $\AgdaPrimitive{Type}$, contradicting Lemma \ref{lem:no-operator}.
 \end{proof}
+
+We will now see how this applies to give the concrete counterexample of the previous section. The cartesian closed wild category in question is not one where the containers are the objects, but rather one where the containers are the morphisms.
+
+\begin{definition}
+Let ℋ be the wild category specified as follows:
+
+\begin{itemize}
+\item
+  The objects of ℋ are kind contexts.
+\item
+  The morphisms $F : Γ → Δ$ consist of a normal form $F_x$ in \AgdaDatatype{Nf}\;\AgdaBound{Γ}\;\AgdaBound{A} for each variable $x$ of kind $A$ in Δ.
+\item
+  The identity on a context Γ is the η-expansion of the variables of Γ.
+\item
+  Composition is hereditary substitution.
+\end{itemize}
+
+Unit and associativity laws hold up to isomorphism of normal forms, and hence, by univalence, up to identity.
+\end{definition}
+
+By abuse of notation, we will write $A$ also for \AgdaInductiveConstructor{•}\;\AgdaOperator{\AgdaInductiveConstructor{▹}}\;\AgdaBound{A}. A morphism $Γ → A$ is thus essentially a normal form in \AgdaDatatype{Nf}\;\AgdaBound{Γ}\;\AgdaBound{A}. And then we check that ℋ satisfies the premise of Theorem \ref{thm:no-go}.
+
+\begin{proposition}
+\label{prop:H-closed} ℋ is cartesian closed.
+\end{proposition}
+
+\begin{proof}
+The terminal object is the empty context. The product is concatenation of contexts. The exponential $[Γ,Δ]$ has a variable for each variable in Δ, with the kinds of the variables in Γ added as premises for its kind.
+\end{proof}
+
+\begin{proposition}
+\label{prop:interpretation-closed} The type interpretation is a cartesian closed functor $⟦-⟧ : ℋ → 𝒯$, such that $⟦∗⟧ ≃ \AgdaPrimitive{Type}$.
+\end{proposition}
+
+\begin{proof}
+Writing $⟦A⟧$ for \AgdaFunction{⟦}\;\AgdaBound{A}\;\AgdaFunction{⟧k}, we extend the type interpretation to contexts by $⟦•⟧ = ⊤$ and $⟦Γ ▹ A⟧ = ⟦Γ⟧ × ⟦A⟧$. In particular $⟦∗⟧ = ⊤ × \AgdaPrimitive{Type} ≃ \AgdaPrimitive{Type}$. The functor laws hold up to equivalence of types, and hence, by univalence, up to identity. The comparison morphisms are reassociation $⟦Γ × Δ⟧ → ⟦Γ⟧ × ⟦Δ⟧$ and currying $⟦[Γ,Δ]⟧ → (⟦Γ⟧ → ⟦Δ⟧)$, which are isomorphisms.
+\end{proof}
+
+We conclude this section by applying the theorem and thus demonstrating that the mere existence of a semantics in 𝒯 precludes existence of higher-order fixed points beyond second order.
+
+\begin{corollary}
+\label{cor:no-HW} No higher-order container is a fixed point of \AgdaFunction{SigWᶜ}.
+\end{corollary}
+
+\begin{proof}
+Since \AgdaFunction{SigWᶜ} is $⌜Φ_∗⌝$, such a fixed point would be a $1$-fixed point of $Φ_∗ ∘ π₂$ in ℋ, which does not exist by Theorem \ref{thm:no-go}.
+\end{proof}
+
 
 
 

@@ -1,0 +1,11 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+module Alpha where
+
+open import Prelude
+\end{code}
+\begin{code}
+α : {F : Type → Type} (F₁ : {A B : Type} → (A → B) → F A → F B)
+    {X : Type} → X × F X → F (X × X)
+α F₁ (x , u) = F₁ (λ y → x , y) u
+\end{code}

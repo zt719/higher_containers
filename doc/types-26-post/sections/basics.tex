@@ -3,34 +3,31 @@
 
 In this section, we review the categorical semantics of simple inductive types by means of an example, and then generalize it to containers, W-types and M-types.
 
-Inductive types are interpreted as initial algebras of endofunctors on types. For example, the type of natural numbers \AgdaDatatype{ℕ} (together with a function \AgdaFunction{[z,s]}\;\AgdaSymbol{:}\;\AgdaDatatype{Maybe}\;\AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaDatatype{ℕ}, which is uniquely represented by its constructors \AgdaInductiveConstructor{zero} and \AgdaInductiveConstructor{suc}) is the initial algebra of \AgdaDatatype{Maybe}. To prove this, it suffices to show that, for any other algebra \AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaDatatype{Maybe}\;\AgdaBound{A}\;\AgdaSymbol{→}\;\AgdaBound{A}, there exists a unique folding function \AgdaFunction{foldℕ}\;\AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaBound{A} that makes the following diagram commute:
-
-\input{code/diagrammaybe}
-
-The functor \AgdaFunction{Maybe} can be regarded as the polynomial $f(x) = 1 + x$ on types. More generally, we may consider polynomials with possibly infinitely many monomials and possibly infinite exponents. This leads to the notion of a container.
+Inductive types are interpreted as initial algebras of endofunctors on types. For example, the type of natural numbers \AgdaDatatype{ℕ} (together with a function \AgdaFunction{[z,s]}\;\AgdaSymbol{:}\;\AgdaDatatype{Maybe}\;\AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaDatatype{ℕ}, which is uniquely represented by its constructors \AgdaInductiveConstructor{zero} and \AgdaInductiveConstructor{suc}) is the initial algebra of \AgdaDatatype{Maybe}. To prove this, it suffices to show that, for any other algebra \AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaDatatype{Maybe}\;\AgdaBound{A}\;\AgdaSymbol{→}\;\AgdaBound{A}, there exists a unique folding function \AgdaFunction{foldℕ}\;\AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaBound{A} that is an algebra homomorphism, that is, \AgdaFunction{foldℕ}\;\AgdaBound{α}\;\AgdaFunction{∘}\;\AgdaFunction{[z,s]}\;\AgdaSymbol{≡}\;\AgdaBound{α}\;\AgdaFunction{∘}\;\AgdaFunction{Maybe₁}\;\AgdaSymbol{(}\AgdaFunction{foldℕ}\;\AgdaBound{α}\AgdaSymbol{)}. The functor \AgdaFunction{Maybe} can be regarded as the polynomial $f(x) = 1 + x$ on types. More generally, we may consider polynomials with possibly infinitely many monomials and possibly infinite exponents. This leads to the notion of a container.
 
 \begin{definition}[Containers]
 \label{def:cont}
-A container consists of a type of shapes together with a family of positions.
+A container is given by a type \AgdaField{S} of \emph{shapes} indexing the monomials, and a family \AgdaField{P} of \emph{positions} giving the exponent of \AgdaBound{X} in each monomial. The corresponding polynomial functor is recovered by the interpretation \AgdaFunction{⟦\_⟧}.
 
 \input{code/cont}
+
 \end{definition}
 
-The type \AgdaField{S} of \emph{shapes} indexes the monomials, and the family \AgdaField{P} of \emph{positions} gives the exponent of \AgdaBound{X} in each monomial. The corresponding polynomial functor is recovered by the interpretation \AgdaFunction{⟦\_⟧}. For example, \AgdaDatatype{Maybe} is represented by \AgdaFunction{Maybeᶜ}\;\AgdaSymbol{=}\;\AgdaDatatype{Bool}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaFunction{isTrue}, where \AgdaFunction{isTrue} sends \AgdaInductiveConstructor{true} to \AgdaDatatype{⊤} and \AgdaInductiveConstructor{false} to \AgdaDatatype{⊥}. This captures precisely the fact that \AgdaDatatype{Maybe} has two constructors: \AgdaInductiveConstructor{nothing}, which carries no element of \AgdaBound{X}, and \AgdaInductiveConstructor{just}, which carries exactly one. Inductive functors, such as \AgdaDatatype{List}, are also containers: \AgdaFunction{Listᶜ}\;\AgdaSymbol{=}\;\AgdaDatatype{ℕ}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaDatatype{Fin}. Intuitively, \AgdaDatatype{List} may be viewed as a datatype with \AgdaDatatype{ℕ}-many constructors, where the \AgdaBound{n}-th constructor represents lists of length \AgdaBound{n} and carries \AgdaDatatype{Fin}\;\AgdaBound{n}-many elements of \AgdaBound{X}.
+For example, \AgdaDatatype{Maybe} is represented by \AgdaFunction{Maybeᶜ}\;\AgdaSymbol{=}\;\AgdaDatatype{Bool}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaFunction{isTrue}, where \AgdaFunction{isTrue} sends \AgdaInductiveConstructor{true} to \AgdaDatatype{⊤} and \AgdaInductiveConstructor{false} to \AgdaDatatype{⊥}. This captures precisely the fact that \AgdaDatatype{Maybe} has two constructors: \AgdaInductiveConstructor{nothing}, which carries no element of \AgdaBound{X}, and \AgdaInductiveConstructor{just}, which carries exactly one. Inductive functors, such as \AgdaDatatype{List}, are also containers: \AgdaFunction{Listᶜ}\;\AgdaSymbol{=}\;\AgdaDatatype{ℕ}\;\AgdaOperator{\AgdaInductiveConstructor{◃}}\;\AgdaDatatype{Fin}. Intuitively, \AgdaDatatype{List} may be viewed as a datatype with \AgdaDatatype{ℕ}-many constructors, where the \AgdaBound{n}-th constructor represents lists of length \AgdaBound{n} and carries \AgdaDatatype{Fin}\;\AgdaBound{n}-many elements of \AgdaBound{X}.
 
 \begin{definition}[Container morphisms]
 \label{def:conthom}
-A morphism of containers is given by a map on the shapes and a reverse map on the positions.
+A morphism of containers is given by a function \AgdaField{fS} describing how shapes are mapped, and a function \AgdaField{fP} describing, for each position in the target, the position in the source from which its data is taken. A morphism corresponds to a natural transformation between the associated functors, that is, a polymorphic function between the two datatypes, which is recovered by the interpretation \AgdaFunction{⟦\_⟧→ᶜ}.
 
 \input{code/conthom}
+
 \end{definition}
 
-A morphism correspond a natural transformations between the associated functors, or polymorphic function between two datatypes. The function \AgdaField{fS} describes how shapes are mapped, and \AgdaField{fP} describes, for each position in the target, the position in the source from which its data is taken. The polymorphic function itself is recovered by the interpretation \AgdaFunction{⟦\_⟧→ᶜ}. For example, let \AgdaFunction{head}\;\AgdaSymbol{:}\; \AgdaSymbol{(}\AgdaBound{X}\;\AgdaSymbol{:}\;\AgdaPrimitive{Type}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{List}\;\AgdaBound{X}\;\AgdaSymbol{→}\;\AgdaDatatype{Maybe}\;\AgdaBound{X} be the total function that returns the first element of a list. This function is given by: \AgdaFunction{fS}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}, which sends \AgdaInductiveConstructor{zero} to \AgdaInductiveConstructor{false} and \AgdaInductiveConstructor{suc}\;\AgdaBound{n} to \AgdaInductiveConstructor{true}, together with: \AgdaFunction{fP}\;\AgdaSymbol{:}\;\AgdaSymbol{(}\AgdaBound{n}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaFunction{isTrue}\;\AgdaSymbol{(}\AgdaFunction{fS}\;\AgdaBound{n}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{Fin}\;\AgdaBound{n}, which is vacuous when \AgdaBound{n} is \AgdaInductiveConstructor{zero}, since then there are no positions in the target, and otherwise always returns \AgdaInductiveConstructor{fzero}.
+For example, let \AgdaFunction{head}\;\AgdaSymbol{:}\; \AgdaSymbol{(}\AgdaBound{X}\;\AgdaSymbol{:}\;\AgdaPrimitive{Type}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{List}\;\AgdaBound{X}\;\AgdaSymbol{→}\;\AgdaDatatype{Maybe}\;\AgdaBound{X} be the total function that returns the first element of a list. It is represented by the container morphism from \AgdaFunction{Listᶜ} to \AgdaFunction{Maybeᶜ} given by \AgdaField{fS}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\;\AgdaSymbol{→}\;\AgdaDatatype{Bool}, which sends \AgdaInductiveConstructor{zero} to \AgdaInductiveConstructor{false} and \AgdaInductiveConstructor{suc}\;\AgdaBound{n} to \AgdaInductiveConstructor{true}, together with \AgdaField{fP}\;\AgdaSymbol{:}\;\AgdaSymbol{(}\AgdaBound{n}\;\AgdaSymbol{:}\;\AgdaDatatype{ℕ}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaFunction{isTrue}\;\AgdaSymbol{(}\AgdaField{fS}\;\AgdaBound{n}\AgdaSymbol{)}\;\AgdaSymbol{→}\;\AgdaDatatype{Fin}\;\AgdaBound{n}, which is vacuous when \AgdaBound{n} is \AgdaInductiveConstructor{zero}, since then there are no positions in the target, and otherwise always returns \AgdaInductiveConstructor{fzero}.
 
 \begin{proposition}
 \label{prop:cont-category}
-Containers and their morphisms form a category, with identities
-\AgdaFunction{idᶜ} and composition \AgdaFunction{\_∘ᶜ\_}.
+Containers and their morphisms form a category.
 \end{proposition}
 
 \begin{definition}[Operations on containers]
@@ -41,20 +38,19 @@ For the constructions in later sections, we present the definitions of the nulla
 
 The meaning of these operators is straightforward: \AgdaFunction{⊤ᶜ} and \AgdaFunction{⊥ᶜ} represent the constant functors returning \AgdaRecord{⊤} and \AgdaDatatype{⊥}; \AgdaFunction{\_×ᶜ\_} and \AgdaFunction{\_⊎ᶜ\_} represent the pointwise product and sum of functors; \AgdaFunction{1ᶜ} represents the identity functor, and \AgdaFunction{\_⊗ᶜ\_} represents functor composition. Since \AgdaFunction{\_⊗ᶜ\_} also acts on container morphisms (as horizontal composition of natural transformations) and is associative and unital up to isomorphism, containers form a monoidal category, that is, a bicategory with a single object whose 1-cells are containers and whose 2-cells are container morphisms.
 
-Our interest in containers stems from the fact that their initial algebras always exist: they are given by the W-types.
+Our interest in containers stems from the fact that their initial algebras always exist. We recall the definition of W-types.
 
 \begin{definition}[W-types]
 \label{def:w}
-The W-type of a container \AgdaBound{SP} is the inductive type of well-founded trees whose nodes are labelled by shapes of \AgdaBound{SP}.
+A W-type of a container \AgdaBound{SP} is the inductive type of well-founded trees whose nodes are labelled by shapes of \AgdaBound{SP}.
 
 \input{code/w}
 \end{definition}
 
 \begin{proposition}
 \label{prop:w-initial}
-For every algebra \AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaFunction{⟦}\;\AgdaBound{SP}\;\AgdaFunction{⟧}\;\AgdaBound{A}\;\AgdaSymbol{→}\;\AgdaBound{A}, there is a unique \AgdaFunction{foldW}\;\AgdaBound{α} making the following diagram commute:
+For every container \AgdaBound{SP}, \AgdaDatatype{W}\;\AgdaBound{SP} is the initial algebra of \AgdaFunction{⟦}\;\AgdaBound{SP}\;\AgdaFunction{⟧}.
 
-\input{code/diagramw}
 \end{proposition}
 
 Dually, every container also has a terminal coalgebra, given by the M-type. Whereas \AgdaDatatype{W} is an inductive type built from its constructor \AgdaInductiveConstructor{sup}, \AgdaRecord{M} is a coinductive record observed through its destructor \AgdaField{inf}.
@@ -62,7 +58,7 @@ Dually, every container also has a terminal coalgebra, given by the M-type. Wher
 \begin{definition}[M-types]
 \label{def:m}
 
-The M-type is given by coinductive type of possibly infinite trees whose nodes are labelled by shapes of \AgdaBound{SP}:
+The M-type is given by coinductive type of possibly infinite trees whose nodes are labelled by shapes of \AgdaBound{SP}.
 
 \input{code/m}
 \end{definition}
@@ -70,7 +66,6 @@ The M-type is given by coinductive type of possibly infinite trees whose nodes a
 \begin{proposition}
 \label{prop:m-terminal}
   
-For every coalgebra \AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaBound{A}\;\AgdaSymbol{→}\;\AgdaFunction{⟦}\;\AgdaBound{SP}\;\AgdaFunction{⟧}\;\AgdaBound{A}, there is a unique \AgdaFunction{unfoldM}\;\AgdaBound{α} making the following diagram commute:
+For every container \AgdaBound{SP}, \AgdaRecord{M}\;\AgdaBound{SP} is the terminal coalgebra of \AgdaFunction{⟦}\;\AgdaBound{SP}\;\AgdaFunction{⟧}.
 
-\input{code/diagramm}
 \end{proposition}

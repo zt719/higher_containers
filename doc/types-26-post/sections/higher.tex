@@ -6,42 +6,40 @@ Our investigation does not stop at second order: many datatypes of interest have
 \begin{definition}[Kinds, contexts and variables]
   \label{def:kinds}
 
-  The standard definitions of kinds, kind contexts and variables.
+  We first present a standard definitions of kinds, kind contexts and variables.
 \input{code/TyConVar}
 \end{definition}
 
-Here \AgdaDatatype{Kind} describes kinds as binary trees, and \AgdaDatatype{ConK} is the type of kind contexts. Given a context \AgdaBound{Γ}\;\AgdaSymbol{:}\;\AgdaDatatype{ConK}, a variable of kind \AgdaBound{A}\;\AgdaSymbol{:}\;\AgdaDatatype{Kind} in \AgdaBound{Γ} is represented by a \emph{de Bruijn index} \AgdaDatatype{Var}\;\AgdaBound{Γ}\;\AgdaBound{A}. Inspired by the standard presentation of β-normal, η-long forms of the simply-typed λ-calculus~\cite{KellerA10}, which allows hereditary substitution to be defined in a structurally recursive way, we mutually define a syntax of normal forms, neutral terms and spines.
+Here \AgdaDatatype{Kind} describes kinds as binary trees, and \AgdaDatatype{ConK} is the type of kind contexts. Given a context \AgdaBound{Γ}\;\AgdaSymbol{:}\;\AgdaDatatype{ConK}, a variable of kind \AgdaBound{A}\;\AgdaSymbol{:}\;\AgdaDatatype{Kind} in \AgdaBound{Γ} is represented by a \emph{de Bruijn index} \AgdaDatatype{Var}\;\AgdaBound{Γ}\;\AgdaBound{A}.
 
 \begin{definition}[Higher-order containers]
-\label{def:hcont}
-\emph{Normal forms}, \emph{neutral terms} and \emph{spines} are defined mutually as follows, and higher-order containers are the normal forms in the empty context:
-
+  \label{def:hcont}
+   Inspired by the standard presentation of β-normal, η-long forms of the simply-typed λ-calculus~\cite{KellerA10}, which allows hereditary substitution to be defined in a structurally recursive way, we mutually define a syntax of normal forms, neutral terms, monomials and spines.
 \input{code/nfnaive}
 \end{definition}
 
-We begin with \AgdaRecord{Ne}, the most container-like definition: it consists of a type of shapes \AgdaField{S}; for each shape, a family of positions \AgdaField{P} for each variable in the context; and for each shape, a family of applications \AgdaField{R} describing the arguments that need to be applied at a position of a function variable. A spine \AgdaDatatype{Sp} is essentially a list of normal forms \AgdaDatatype{Nf}, which serves as the sequence of arguments applied to a variable of function kind. More precisely, a spine \AgdaBound{ts}\;\AgdaSymbol{:}\;\AgdaDatatype{Sp}\;\AgdaBound{Γ}\;\AgdaBound{A}\;\AgdaBound{B} turns a variable of kind \AgdaBound{A} into a term of kind \AgdaBound{B} by applying it successively to the arguments in \AgdaBound{ts}. Since neutral terms only appear in normal forms at kind \AgdaInductiveConstructor{*}, in practice one always has \AgdaBound{B}\;\AgdaSymbol{=}\;\AgdaInductiveConstructor{*}. A normal form \AgdaDatatype{Nf} is either a neutral term \AgdaInductiveConstructor{ne} or a $λ$-abstraction \AgdaInductiveConstructor{lam}. Finally, higher-order containers are the special case of normal forms in the empty context.
+A neutral term \AgdaRecord{Ne} is the most container-like definition: it consists of a type of shapes \AgdaField{S} and, for each shape, a monomial \AgdaField{M}. A monomial \AgdaRecord{Mon} consists of a family of positions \AgdaField{P} for each variable in the context, and a family of applications \AgdaField{R} describing the arguments that need to be applied at a position of a function variable. A spine \AgdaDatatype{Sp} is essentially a list of normal forms \AgdaDatatype{Nf}, which serves as the sequence of arguments applied to a variable of function kind. More precisely, a spine \AgdaBound{ts}\;\AgdaSymbol{:}\;\AgdaDatatype{Sp}\;\AgdaBound{Γ}\;\AgdaBound{A}\;\AgdaBound{B} turns a variable of kind \AgdaBound{A} into a term of kind \AgdaBound{B} by applying it successively to the arguments in \AgdaBound{ts}. The extra kind index is needed for the spine to be built up argument by argument, and is shared with the neutral terms and monomials; since neutral terms only appear in normal forms at kind \AgdaInductiveConstructor{*}, in practice one always has \AgdaBound{B}\;\AgdaSymbol{=}\;\AgdaInductiveConstructor{*} at the top level. A normal form \AgdaDatatype{Nf} is either a neutral term \AgdaInductiveConstructor{ne} or a $λ$-abstraction \AgdaInductiveConstructor{lam}. Finally, higher-order containers are the special case of normal forms in the empty context.
 
 \begin{definition}[Type interpretation]
   \label{def:nfunc}
-  We give a type interpretation, which decodes the syntax into the corresponding polynomial function.
+  We give a type interpretation, which decodes the syntax into the corresponding polynomial function. \AgdaFunction{⟦\_⟧k} is the trivial interpretation of kinds, and \AgdaFunction{H⟦\_⟧} gives the types at a higher kinds.
 \input{code/nfunc}
 \end{definition}
 
-\begin{definition}[Higher-order container morphisms]
-  Morphisms of higher-order containers are defined mutually over the morphisms of normal forms, neutral terms and spines.
-\label{def:hhom}
-\input{code/hhom}
-\end{definition}
-
-As for second-order containers, \AgdaBound{H}\;\AgdaFunction{∣}\;\AgdaBound{s} denotes the monomial of a neutral term \AgdaBound{H} at shape \AgdaBound{s}, which is again a neutral term with a single shape. The operation \AgdaBound{m}\;\AgdaFunction{⋉}\;\AgdaBound{ts} glues a neutral term \AgdaBound{m} onto every argument of a spine \AgdaBound{ts}: under a λ-abstraction \AgdaBound{m} is weakened, and at a neutral term it is multiplied in, pairing the shapes and summing the positions of every variable. The central definition is \AgdaRecord{NeHom}, which consists of three components: \AgdaField{fS} maps shapes forwards; \AgdaField{fP} maps, for each shape and each variable, the positions backwards; and \AgdaField{fR} gives, for each position of a variable in the target, a morphism of spines. As in Example~\ref{ex:2homex}, the source of this morphism is not just the spine of the source position, but the spine glued with the whole source monomial \AgdaBound{H}\;\AgdaFunction{∣}\;\AgdaBound{s}, since the arguments of a variable in the target may refer to the variables of the enclosing monomial. The morphisms of \AgdaDatatype{Nf} and \AgdaDatatype{Sp} are given pointwise, and the morphisms of higher-order containers are the special case of the empty context.
-
-As we have seen, the syntax of higher-order containers is very close to that of the normal forms of the simply-typed λ-calculus: in fact, higher-order containers are precisely the normal forms of the simply-typed λ-calculus extended with infinitary products and coproducts. It is therefore natural to define hereditary substitution on them.
-
 \begin{definition}[Hereditary substitution]
-  We generalize the second-order application function \AgdaFunction{app} to arbitary kinds by hereditary substitution.
+  We generalize the second-order application \AgdaFunction{app} to arbitary higher-kind. The function \AgdaFunction{napp} morally applies a higher-order container as a function on another higher-order container as the input value. This machinary is hereditary substitution, defined mutually with other auxiliary functions.
 \label{def:substitution}
 \input{code/substitution}
 \end{definition}
 
 Here \AgdaBound{t}\;\AgdaFunction{[}\;\AgdaBound{x}\;\AgdaFunction{:=}\;\AgdaBound{u}\;\AgdaFunction{]} substitutes the normal form \AgdaBound{u} for the variable \AgdaBound{x} in the normal form \AgdaBound{t}, and \AgdaBound{ts}\;\AgdaFunction{<}\;\AgdaBound{x}\;\AgdaFunction{:=}\;\AgdaBound{u}\;\AgdaFunction{>} distributes the substitution over the spine \AgdaBound{ts}. The application \AgdaFunction{napp} pattern matches on its first argument, which must be of the form \AgdaInductiveConstructor{lam}\;\AgdaBound{t}, and substitutes \AgdaBound{u} for the variable \AgdaInductiveConstructor{vz} in \AgdaBound{t}.
 The helper function \AgdaBound{t}\;\AgdaFunction{◇}\;\AgdaBound{ts} applies \AgdaBound{t} to all the arguments of the spine \AgdaBound{ts} in turn, using \AgdaFunction{napp}.
+
+
+\begin{definition}[Higher-order container morphisms]
+\label{def:hhom}
+Morphisms of higher-order containers are defined mutually over the morphisms of normal forms, neutral terms and spines. The central definition is \AgdaRecord{NeHom}, which consists of three components: \AgdaField{fS} maps shapes forwards; \AgdaField{fP} maps, for each shape and each variable, the positions backwards; and \AgdaField{fR} gives, for each position of a variable in the target, a morphism of spines. As for second-order containers (Definition~\ref{def:2hom}), the source of this morphism is not just the spine of the source position, but the spine glued with the whole source monomial \AgdaField{M}\;\AgdaBound{s}, since the arguments of a variable in the target may refer to the variables of the enclosing monomial. Here \AgdaBound{m}\;\AgdaFunction{⋉}\;\AgdaBound{ts} glues a monomial \AgdaBound{m} onto every argument of a spine \AgdaBound{ts}: under a λ-abstraction \AgdaBound{m} is weakened, and at a neutral term it is multiplied into the monomial at every shape, summing the positions of every variable. The morphisms of \AgdaDatatype{Nf} and \AgdaDatatype{Sp} are given pointwise, and the morphisms of higher-order containers are the special case of the empty context.
+
+\input{code/hhom}
+
+\end{definition}

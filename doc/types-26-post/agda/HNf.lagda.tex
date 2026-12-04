@@ -1,0 +1,54 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+
+module HNf where
+
+open import Prelude
+
+infixr 20 _⇒_
+data Kind : Type where
+  * : Kind
+  _⇒_ : Kind → Kind → Kind
+
+variable A B C : Kind
+
+infixl 5 _▹_
+data ConK : Type where
+  •   : ConK
+  _▹_ : ConK → Kind → ConK
+
+variable Γ Δ Θ : ConK
+
+data Var : ConK → Kind → Type where
+  vz : Var (Γ ▹ A) A
+  vs : Var Γ A → Var (Γ ▹ B) A
+
+infixr 4 _,_
+\end{code}
+\begin{code}
+mutual
+  data Nf : ConK → Kind → Type₁ where
+    lam : Nf (Γ ▹ A) B → Nf Γ (A ⇒ B)
+    ne  : Ne Γ * → Nf Γ *
+
+  record Ne (Γ : ConK) (B : Kind) : Type₁ where
+    inductive
+    constructor _◃_
+    field
+      S : Type
+      M : S → Mon Γ B
+
+  record Mon (Γ : ConK) (B : Kind) : Type₁ where
+    inductive
+    constructor _+_
+    field
+      P : Var Γ A → Type
+      R : (x : Var Γ A) → P x → Sp Γ A B
+
+  data Sp : ConK → Kind → Kind → Type₁ where
+    ε   : Sp Γ A A
+    _,_ : Nf Γ A → Sp Γ B C → Sp Γ (A ⇒ B) C
+
+HCont : Kind → Type₁
+HCont = Nf •
+\end{code}

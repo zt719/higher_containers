@@ -13,6 +13,10 @@ alpha:
 	cd agda && agda --latex --latex-dir=../latex -i . -i ../../../src Alpha.lagda.tex
 	cp latex/Alpha.tex code/alpha.tex
 
-hhom:
+hnf:
+	cd agda && agda --latex --latex-dir=../latex -i . -i ../../../src HNf.lagda.tex
+	cp latex/HNf.tex code/nfnaive.tex
+
+hhom: hnf
 	cd agda && agda --latex --latex-dir=../latex -i . -i ../../../src HHom.lagda.tex
 	cp latex/HHom.tex code/hhom.tex

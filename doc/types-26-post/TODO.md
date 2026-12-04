@@ -70,6 +70,19 @@ Agda will probably need the kind made explicit to see this, as in Keller–Alten
 The algebraic operations on `Nf` are currently defined *after* substitution, so they
 need to move before it, or become part of the mutual block.
 
+## 4. Notation for container composition
+
+Thorsten's margin comment asks for `∘ᶜ` for composition of containers (functor
+composition, Definition 4 in the paper). In the Agda, however:
+
+- `_⊚ᶜ_` (`src/Data/Cont/Categorical.agda`) is composition of *containers*.
+- `_∘ᶜ_` (`src/Data/Cont/Morphism.agda`) is composition of container *morphisms*.
+
+For now the paper uses `⊚ᶜ` to match the code. During the code tidy-up, decide whether to
+rename `_⊚ᶜ_` → `_∘ᶜ_` and give morphism composition another name, e.g. `_·ᶜ_`. Then
+update the paper: `sections/basics.tex`, `code/categorical.tex`, `code/bushsigcont.tex`,
+`code/equationsp.tex`.
+
 ## Note: type-checking with older Agda
 
 `src/Prelude.agda` uses `Type` from `Agda.Primitive`, and Agda 2.6.5 doesn't provide it.

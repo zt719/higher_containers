@@ -1,7 +1,7 @@
 #+TITLE: Morphisms of second-order containers of kind (* -> *) -> *
 #+DATE: 2026-11-30
 
-Summary of the definition derived via Yoneda. Agda: =src/Data/2ContF.agda=.
+Summary of the definition derived via Yoneda. Agda: =src/Data/2Cont/= (the case PX = ⊥).
 
 Notation: =y A = (A -> -)=, =Id = y 1=, =Nat= natural transformations,
 =∫= an end, =⊗= product of two monomials, =⊗_C= its extension to a container in
@@ -146,11 +146,11 @@ recursive call drops the outer context. It misses e.g.
 | F 1 → F (F 1)         |   0 | 1: e ↦ F (const e) e                  |
 | F (F 1) → F (F 1)     |   1 | 2: id, e ↦ F (const (F ! e)) e        |
 
-The =id²ᶜ=, =_∘²ᶜ_= and laws in =Data/2Cont= are for the old notion only.
+The =id²ᶜ=, =_∘²ᶜ_= and laws in =Data/2Cont/Category.agda= are for this notion (with gluing).
 
 * Extension to kind (* -> *) -> (* -> *)
 
-Agda: =src/Data/2ContFX.agda=.
+Agda: =src/Data/2Cont/=.
 
 ** Uncurrying gives a copresheaf
 
@@ -263,8 +263,8 @@ _⇒_ : 2Cont → 2Cont → Type
 Checks:
 - Without F-positions this is exactly the first-order container
   morphism =Σ fS. Π s. QX (fS s) → PX s=.
-- With PX = ⊥ everywhere, =fX= is trivial and this is =_⇒²_= from
-  =Data/2ContF.agda=.
+- With PX = ⊥ everywhere, =fX= is trivial and this is =_→²ᶜ_= from
+  =Data/2Cont/Morphism.agda= restricted to PX = ⊥.
 - Compared with the old =_→²ᶜ_= (fS, fPX, fPF, fRF): the same first
   three components; the recursive component has the source
   =M s ⊗_C R (M s) (fP s q)= instead of =R (M s) (fP s q)=, i.e. it may

@@ -771,16 +771,11 @@ $(s,(\xi,\varphi)) \mapsto (f\pr{S}\,s,\; \xi \circ f\pr{X}\,s,\; \dots)$.
 
 The definitions are formalised in Agda:
 \begin{itemize}
-\item kind $(\ast\to\ast)\to\ast$ in \texttt{src/Data/2ContF.agda};
-\item kind $(\ast\to\ast)\to(\ast\to\ast)$ in \texttt{src/Data/2ContFX.agda}.
+\item kind $(\ast\to\ast)\to(\ast\to\ast)$ in \texttt{src/Data/2Cont/} (\texttt{Base}, \texttt{Morphism}); kind $(\ast\to\ast)\to\ast$ is the special case $\mathsf{PX} = \bot$;
+\item identity, composition and the category laws, proved directly (up to paths), in \texttt{src/Data/2Cont/Category.agda}.
 \end{itemize}
 Open points:
 \begin{itemize}
-\item explicit definitions of identity and composition on the representation
-  $\Mor$. They exist abstractly, by transport along the representation
-  theorem. Defined directly, the identity needs weakening, since $f\pr{R}$
-  has the extended source $\Gamma \oC R$, and composition needs substitution
-  of contexts;
 \item a formal proof of the representation theorems, in particular the shift,
   fresh-element and key lemmas;
 \item the general case of higher kinds.

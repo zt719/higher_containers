@@ -4,7 +4,8 @@ module Data.2M.Properties where
 
 open import Prelude
 open import Data.Cont
-open import Data.2Cont
+open import Data.2Cont.Base
+open 2Mon
 open import Data.2M.Base
 
 ------------------------------------------------------------------------
@@ -13,20 +14,20 @@ open import Data.2M.Base
 module _ {H : 2Cont} where
 
   2infS⁻∘2infS-d : {H′ : 2Cont} (ms : 2MS-d H′ H) → 2infS⁻-d (2infS-d ms) ≡ ms
-  2infS⁻∘2infS-d {S ◃ PX + PF + RF} ms i .2MS-d.s = ms .2MS-d.s
-  2infS⁻∘2infS-d {S ◃ PX + PF + RF} ms i .2MS-d.f =
+  2infS⁻∘2infS-d {S ◃ M} ms i .2MS-d.s = ms .2MS-d.s
+  2infS⁻∘2infS-d {S ◃ M} ms i .2MS-d.f =
     λ pF → let (t , g) = ms .2MS-d.f pF in
-      t , λ q → 2infS⁻∘2infS-d {RF (ms .2MS-d.s) pF} (g q) i
+      t , λ q → 2infS⁻∘2infS-d {RF (M (ms .2MS-d.s)) pF} (g q) i
 
   2infP⁻∘2infP-d : {H′ : 2Cont} (ms : 2MS-d H′ H)
     → PathP (λ i → 2MP-d H′ H (2infS⁻∘2infS-d ms i) → 2MP-d H′ H ms)
             (λ p → 2infP-d ms (2infP⁻-d (2infS-d ms) p))
             (λ p → p)
-  2infP⁻∘2infP-d {S ◃ PX + PF + RF} ms i (posX pX) =
+  2infP⁻∘2infP-d {S ◃ M} ms i (posX pX) =
     posX pX
-  2infP⁻∘2infP-d {S ◃ PX + PF + RF} ms i (posF (pF , q , rp)) =
+  2infP⁻∘2infP-d {S ◃ M} ms i (posF (pF , q , rp)) =
     let (t , g) = ms .2MS-d.f pF in
-      posF (pF , q , 2infP⁻∘2infP-d {RF (ms .2MS-d.s) pF} (g q) i rp)
+      posF (pF , q , 2infP⁻∘2infP-d {RF (M (ms .2MS-d.s)) pF} (g q) i rp)
 
   2inf⁻∘ᶜ2inf-d : {H′ : 2Cont} → 2inf⁻-d ∘ᶜ 2inf-d ≡ idᶜ {2M-d H′ H}
   2inf⁻∘ᶜ2inf-d {H′} i =
@@ -42,19 +43,19 @@ module _ {H : 2Cont} {TQ : Cont} (α : TQ →ᶜ app H TQ) where
 
   2inf∘ᶜauxS-d : {H′ : 2Cont} (x : appS H′ TQ)
     → 2infS-d (auxS α x) ≡ appS₁ H′ (unfold2M α) x
-  2inf∘ᶜauxS-d {S ◃ PX + PF + RF} (s , f) i =
+  2inf∘ᶜauxS-d {S ◃ M} (s , f) i =
     s , λ pF → let (t , g) = f pF in
-      unfold2MS α t , λ q → 2inf∘ᶜauxS-d {RF s pF} (g (unfold2MP α t q)) i
+      unfold2MS α t , λ q → 2inf∘ᶜauxS-d {RF (M s) pF} (g (unfold2MP α t q)) i
 
   2inf∘ᶜauxP-d : {H′ : 2Cont} (x : appS H′ TQ)
     → PathP (λ i → appP H′ (2M H) (2inf∘ᶜauxS-d x i) → appP H′ TQ x)
             (λ p → auxP α x (2infP-d (auxS α x) p))
             (appP₁ H′ (unfold2M α) x)
-  2inf∘ᶜauxP-d {S ◃ PX + PF + RF} (s , f) i (inl pX) =
+  2inf∘ᶜauxP-d {S ◃ M} (s , f) i (inl pX) =
     inl pX
-  2inf∘ᶜauxP-d {S ◃ PX + PF + RF} (s , f) i (inr (pF , q , rp)) =
+  2inf∘ᶜauxP-d {S ◃ M} (s , f) i (inr (pF , q , rp)) =
     let (t , g) = f pF in
-      inr (pF , unfold2MP α t q , 2inf∘ᶜauxP-d {RF s pF} (g (unfold2MP α t q)) i rp)
+      inr (pF , unfold2MP α t q , 2inf∘ᶜauxP-d {RF (M s) pF} (g (unfold2MP α t q)) i rp)
 
   2inf∘ᶜaux-d : {H′ : 2Cont} → 2inf-d ∘ᶜ aux α ≡ app₁ H′ (unfold2M α)
   2inf∘ᶜaux-d {H′} i =
@@ -103,17 +104,17 @@ module _ {H : 2Cont} {TQ : Cont} (α : TQ →ᶜ app H TQ)
       (λ i → _→ᶜ_.fP (h-unfold i) t)
       (λ i p → αP t (2inf⁻∘ᶜapp₁P-d (αS t) i p))
 
-  2inf⁻∘ᶜapp₁S-d {S ◃ PX + PF + RF} (s , f) i .2MS-d.s = s
-  2inf⁻∘ᶜapp₁S-d {S ◃ PX + PF + RF} (s , f) i .2MS-d.f =
+  2inf⁻∘ᶜapp₁S-d {S ◃ M} (s , f) i .2MS-d.s = s
+  2inf⁻∘ᶜapp₁S-d {S ◃ M} (s , f) i .2MS-d.f =
     λ pF → let (t , g) = f pF in
-      unfold2M-uniqS t i , λ q → 2inf⁻∘ᶜapp₁S-d {RF s pF} (g (unfold2M-uniqP t i q)) i
+      unfold2M-uniqS t i , λ q → 2inf⁻∘ᶜapp₁S-d {RF (M s) pF} (g (unfold2M-uniqP t i q)) i
 
-  2inf⁻∘ᶜapp₁P-d {S ◃ PX + PF + RF} (s , f) i (posX pX) =
+  2inf⁻∘ᶜapp₁P-d {S ◃ M} (s , f) i (posX pX) =
     inl pX
-  2inf⁻∘ᶜapp₁P-d {S ◃ PX + PF + RF} (s , f) i (posF (pF , q , rp)) =
+  2inf⁻∘ᶜapp₁P-d {S ◃ M} (s , f) i (posF (pF , q , rp)) =
     let (t , g) = f pF in
       inr (pF , unfold2M-uniqP t i q ,
-        2inf⁻∘ᶜapp₁P-d {RF s pF} (g (unfold2M-uniqP t i q)) i rp)
+        2inf⁻∘ᶜapp₁P-d {RF (M s) pF} (g (unfold2M-uniqP t i q)) i rp)
 
   unfold2M-uniq : h ≡ unfold2M α
   unfold2M-uniq i = (λ t → unfold2M-uniqS t i) ◃ (λ t → unfold2M-uniqP t i)

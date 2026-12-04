@@ -4,7 +4,8 @@ module Data.2M.Base where
 
 open import Prelude
 open import Data.Cont
-open import Data.2Cont
+open import Data.2Cont.Base
+open 2Mon
 
 ------------------------------------------------------------------------
 -- Definition
@@ -18,15 +19,15 @@ record 2MS-d H' H where
   open 2Cont H'
   field
     s : S
-    f : (pF : PF s) → Σ[ t ∈ 2MS-d H H ] (2MP-d H H t → 2MS-d (RF s pF) H)
+    f : (pF : PF (M s)) → Σ[ t ∈ 2MS-d H H ] (2MP-d H H t → 2MS-d (RF (M s) pF) H)
 
 data 2MP-d H' H ws where
   posX : (open 2Cont H') (open 2MS-d ws)
-         → PX s
+         → PX (M s)
          → 2MP-d H' H ws
   posF : (open 2Cont H') (open 2MS-d ws)
-         → (Σ[ pF ∈ PF s ] let (t , g) = f pF in
-             Σ[ q ∈ 2MP-d H H t ] 2MP-d (RF s pF) H (g q))
+         → (Σ[ pF ∈ PF (M s) ] let (t , g) = f pF in
+             Σ[ q ∈ 2MP-d H H t ] 2MP-d (RF (M s) pF) H (g q))
          → 2MP-d H' H ws
 
 2MS : 2Cont → Type
@@ -47,22 +48,22 @@ data 2MP-d H' H ws where
 module _ {H : 2Cont} where
 
   2infS-d : {H′ : 2Cont} → 2MS-d H′ H → appS H′ (2M H)
-  2infS-d {S ◃ PX + PF + RF} ms =
+  2infS-d {S ◃ M} ms =
     let s = ms .2MS-d.s
         f = ms .2MS-d.f in
     s , λ pF → let (t , g) = f pF in
-      t , λ q → 2infS-d {RF s pF} (g q)
+      t , λ q → 2infS-d {RF (M s) pF} (g q)
 
   2infP-d : {H′ : 2Cont} (s : 2MS-d H′ H)
             → appP H′ (2M H) (2infS-d s)
             → 2MP-d H′ H s
-  2infP-d {S ◃ PX + PF + RF} ms (inl pX) =
+  2infP-d {S ◃ M} ms (inl pX) =
     posX pX
-  2infP-d {S ◃ PX + PF + RF} ms (inr (pF , q , rp)) =
+  2infP-d {S ◃ M} ms (inr (pF , q , rp)) =
     let s = ms .2MS-d.s
         f = ms .2MS-d.f
         (t , g) = f pF in
-    posF (pF , q , 2infP-d {RF s pF} (g q) rp)
+    posF (pF , q , 2infP-d {RF (M s) pF} (g q) rp)
 
   2inf-d : {H′ : 2Cont} → 2M-d H′ H →ᶜ app H′ (2M H)
   2inf-d = 2infS-d ◃ 2infP-d
@@ -74,19 +75,19 @@ module _ {H : 2Cont} where
 -- Infimum inverse
 
   2infS⁻-d : {H′ : 2Cont} → appS H′ (2M H) → 2MS-d H′ H
-  2infS⁻-d {S ◃ PX + PF + RF} (s , f) .2MS-d.s = s
-  2infS⁻-d {S ◃ PX + PF + RF} (s , f) .2MS-d.f =
+  2infS⁻-d {S ◃ M} (s , f) .2MS-d.s = s
+  2infS⁻-d {S ◃ M} (s , f) .2MS-d.f =
     λ pF → let (t , g) = f pF in
-      t , λ q → 2infS⁻-d {RF s pF} (g q)
+      t , λ q → 2infS⁻-d {RF (M s) pF} (g q)
 
   2infP⁻-d : {H′ : 2Cont} (s : appS H′ (2M H))
              → 2MP-d H′ H (2infS⁻-d s)
              → appP H′ (2M H) s
-  2infP⁻-d {S ◃ PX + PF + RF} (s , f) (posX pX) =
+  2infP⁻-d {S ◃ M} (s , f) (posX pX) =
     inl pX
-  2infP⁻-d {S ◃ PX + PF + RF} (s , f) (posF (pF , q , rp)) =
+  2infP⁻-d {S ◃ M} (s , f) (posF (pF , q , rp)) =
     let (t , g) = f pF in
-      inr (pF , q , 2infP⁻-d {RF s pF} (g q) rp)
+      inr (pF , q , 2infP⁻-d {RF (M s) pF} (g q) rp)
 
   2inf⁻-d : {H′ : 2Cont} → app H′ (2M H) →ᶜ 2M-d H′ H
   2inf⁻-d = 2infS⁻-d ◃ 2infP⁻-d
@@ -111,16 +112,16 @@ module _ {H : 2Cont} {TQ : Cont} (α : TQ →ᶜ app H TQ) where
 
   unfold2MP : (t : T) → 2MP H (unfold2MS t) → Q t
 
-  auxS {S ◃ PX + PF + RF} (s , f) .2MS-d.s = s
-  auxS {S ◃ PX + PF + RF} (s , f) .2MS-d.f =
+  auxS {S ◃ M} (s , f) .2MS-d.s = s
+  auxS {S ◃ M} (s , f) .2MS-d.f =
     λ pF → let (t , g) = f pF in
-      unfold2MS t , λ q → auxS {RF s pF} (g (unfold2MP t q))
+      unfold2MS t , λ q → auxS {RF (M s) pF} (g (unfold2MP t q))
 
-  auxP {S ◃ PX + PF + RF} (s , f) (posX pX) = inl pX
-  auxP {S ◃ PX + PF + RF} (s , f) (posF (pF , q , rp)) =
+  auxP {S ◃ M} (s , f) (posX pX) = inl pX
+  auxP {S ◃ M} (s , f) (posF (pF , q , rp)) =
     let (t , g) = f pF in
       inr (pF , unfold2MP t q ,
-        auxP {RF s pF} (g (unfold2MP t q)) rp)
+        auxP {RF (M s) pF} (g (unfold2MP t q)) rp)
 
   unfold2MS s = auxS (αS s)
 

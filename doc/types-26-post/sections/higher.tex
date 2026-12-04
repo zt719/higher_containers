@@ -55,6 +55,18 @@ The context \ab{Γ}\;\af{-}\;\ab{x} is \ab{Γ} with the variable \ab{x} removed,
 
 The interesting case of substitution is a neutral term. Variables other than \ab{x} keep their positions, with the substitution applied to their spines. Each position \ab{p} of \ab{x} itself is replaced by the normal form \ab{u}\;\af{◇}\;\AgdaSymbol{(}\ab{R}\;\ab{x}\;\ab{p}\;\af{<}\;\ab{x}\;\af{:=}\;\ab{u}\;\af{>}\AgdaSymbol{)}, which is of kind \ac{*}, and these normal forms are multiplied into the monomial using the infinitary products and sums of normal forms. That this mutual recursion terminates follows, as for the simply-typed λ-calculus~\cite{KellerA10}, by a lexicographic argument: the calls of \af{\_[\_:=\_]} and \af{\_<\_:=\_>} keep the kind \ab{A} of the substituted variable fixed and recurse on structurally smaller terms, whereas \af{◇} and \af{napp} only substitute for variables whose kinds are the argument kinds of \ab{A}, and hence structurally smaller than \ab{A}.
 
+\begin{proposition}
+  \label{prop:napp-correct}
+  The type interpretation commutes with application: for all \AgdaBound{t}\;\AgdaSymbol{:}\;\AgdaFunction{HCont}\;\AgdaSymbol{(}\AgdaBound{A}\;\AgdaInductiveConstructor{⇒}\;\AgdaBound{B}\AgdaSymbol{)} and \AgdaBound{u}\;\AgdaSymbol{:}\;\AgdaFunction{HCont}\;\AgdaBound{A},
+  \[
+  \AgdaFunction{H⟦}\;\AgdaFunction{napp}\;\AgdaBound{t}\;\AgdaBound{u}\;\AgdaFunction{⟧}\;\AgdaSymbol{≡}\;\AgdaFunction{H⟦}\;\AgdaBound{t}\;\AgdaFunction{⟧}\;\AgdaSymbol{(}\AgdaFunction{H⟦}\;\AgdaBound{u}\;\AgdaFunction{⟧}\AgdaSymbol{)}.
+  \]
+\end{proposition}
+
+\begin{proof}
+  By mutual induction following the definition of hereditary substitution, generalized to open normal forms: interpreting \AgdaBound{t}\;\AgdaFunction{[}\;\AgdaBound{x}\;\AgdaFunction{:=}\;\AgdaBound{u}\;\AgdaFunction{]} in an environment is the same as interpreting \AgdaBound{t} in the environment extended by the interpretation of \AgdaBound{u} at \AgdaBound{x}. In the neutral case, the two sides are related by the type-theoretic axiom of choice and by distributing products over the positions of \AgdaBound{x}; at kind \AgdaInductiveConstructor{*} the resulting isomorphisms become paths by univalence. See \agdamodule{Data.HCont.Correctness}{Data/HCont/Correctness.agda}.
+\end{proof}
+
 
 \begin{definition}[Higher-order container morphisms]
 \label{def:hhom}

@@ -1,0 +1,50 @@
+\begin{code}[hide]
+{-# OPTIONS --cubical #-}
+
+module NoGo where
+
+open import Prelude
+open import Data.HCont.Base
+import Data.HCont.NoGo as N
+
+H⟦_⟧ : HCont A → ⟦ A ⟧k
+H⟦ t ⟧ = ⟦ t ⟧
+\end{code}
+%split:hw
+\begin{code}
+postulate
+  HW : HCont (A ⇒ A) → HCont A
+  HW-fix : (H : HCont (A ⇒ A)) → napp H (HW H) ≡ HW H
+\end{code}
+%split:sigwc
+\begin{code}
+SigWᶜ : HCont (((* ⇒ *) ⇒ *) ⇒ (* ⇒ *) ⇒ *)
+SigWᶜ = lam (lam (napp (nvar vz) (napp (nvar (vs vz)) (nvar vz))))
+\end{code}
+%split:wc
+\begin{code}
+Wᶜ : HCont ((* ⇒ *) ⇒ *)
+Wᶜ = HW SigWᶜ
+\end{code}
+%split:wext
+\begin{code}
+W : HCont (* ⇒ *) → HCont *
+W = napp Wᶜ
+\end{code}
+%split:wbad
+\begin{code}
+W-bad : (Type → Type) → Type
+W-bad = H⟦ Wᶜ ⟧
+\end{code}
+%split:end
+\begin{code}[hide]
+-- The same definitions as in Data.HCont.NoGo, which derives ⊥ from them
+_ : SigWᶜ ≡ N.SigWᶜ
+_ = refl
+
+_ : W-bad ≡ N.W-bad HW HW-fix
+_ = refl
+
+inconsistent : ⊥
+inconsistent = N.nogo HW HW-fix
+\end{code}

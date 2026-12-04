@@ -165,49 +165,49 @@ module _ (I : Type) (J : I → Type) (F : (i : I) → J i → Cont) where
 
 -- Composition
 
-Iᶜ : Cont
-Iᶜ = ⊤ ◃ λ{ tt → ⊤ }
+Idᶜ : Cont
+Idᶜ = ⊤ ◃ λ{ tt → ⊤ }
 
-infixr 3 _⊚ᶜ_
+infixr 3 _◯ᶜ_
 
-_⊚ᶜ_ : Cont → Cont → Cont
-(S ◃ P) ⊚ᶜ (T ◃ Q) = (Σ[ s ∈ S ] (P s → T)) ◃ λ (s , f) → Σ[ p ∈ P s ] Q (f p)
+_◯ᶜ_ : Cont → Cont → Cont
+(S ◃ P) ◯ᶜ (T ◃ Q) = (Σ[ s ∈ S ] (P s → T)) ◃ λ (s , f) → Σ[ p ∈ P s ] Q (f p)
 
-_⊚ᶜ₁_ : SP →ᶜ TQ → SP' →ᶜ TQ' → SP ⊚ᶜ SP' →ᶜ TQ ⊚ᶜ TQ'
-(g ◃ h) ⊚ᶜ₁ (g' ◃ h') = (λ (s , f) → g s , g' ∘ f ∘ h s)
+_◯ᶜ₁_ : SP →ᶜ TQ → SP' →ᶜ TQ' → SP ◯ᶜ SP' →ᶜ TQ ◯ᶜ TQ'
+(g ◃ h) ◯ᶜ₁ (g' ◃ h') = (λ (s , f) → g s , g' ∘ f ∘ h s)
   ◃ λ{ (s , f) (q , q') → h s q , h' (f (h s q)) q' }
 
-λᶜ : Iᶜ ⊚ᶜ SP →ᶜ SP
+λᶜ : Idᶜ ◯ᶜ SP →ᶜ SP
 λᶜ = (λ{ (tt , f) → f tt }) ◃ λ{ (tt , f) p → tt , p }
 
-λ⁻ᶜ : SP →ᶜ Iᶜ ⊚ᶜ SP
+λ⁻ᶜ : SP →ᶜ Idᶜ ◯ᶜ SP
 λ⁻ᶜ = (λ s → tt , λ _ → s) ◃ λ{ s (tt , p) → p }
 
-ρᶜ : SP ⊚ᶜ Iᶜ →ᶜ SP
+ρᶜ : SP ◯ᶜ Idᶜ →ᶜ SP
 ρᶜ = (λ{ (s , _) → s }) ◃ λ{ (s , _) p → p , tt }
 
-ρ⁻ᶜ : SP →ᶜ SP ⊚ᶜ Iᶜ
+ρ⁻ᶜ : SP →ᶜ SP ◯ᶜ Idᶜ
 ρ⁻ᶜ = (λ s → s , λ _ → tt) ◃ λ{ s (p , tt) → p }
 
-αᶜ : (SP ⊚ᶜ TQ) ⊚ᶜ UV →ᶜ SP ⊚ᶜ (TQ ⊚ᶜ UV)
+αᶜ : (SP ◯ᶜ TQ) ◯ᶜ UV →ᶜ SP ◯ᶜ (TQ ◯ᶜ UV)
 αᶜ = (λ{ ((s , f) , g) → s , λ p → (f p , λ q → g (p , q)) })
    ◃ λ{ ((s , f) , g) (p , (q , v)) → ((p , q) , v) }
 
-α⁻ᶜ : SP ⊚ᶜ (TQ ⊚ᶜ UV) →ᶜ (SP ⊚ᶜ TQ) ⊚ᶜ UV
+α⁻ᶜ : SP ◯ᶜ (TQ ◯ᶜ UV) →ᶜ (SP ◯ᶜ TQ) ◯ᶜ UV
 α⁻ᶜ = (λ{ (s , f) → (s , λ p → let (t , g) = f p in t) , λ (p , q) → let (t , g) = f p in g q })
      ◃ λ{ (s , f) ((p , q) , v) → (p , (q , v)) }
 
 -- Finitary compositions
 
-Fin⊚ᶜ : {n : ℕ} → (Fin n → Cont) → Cont
-Fin⊚ᶜ f = Fin⊚ᶜS f ◃ Fin⊚ᶜP f
+Fin◯ᶜ : {n : ℕ} → (Fin n → Cont) → Cont
+Fin◯ᶜ f = Fin◯ᶜS f ◃ Fin◯ᶜP f
   where
-  Fin⊚ᶜS : {n : ℕ} → (Fin n → Cont) → Type
-  Fin⊚ᶜS {zero} f = ⊤
-  Fin⊚ᶜS {suc n} f with f zero
-  ... | S ◃ P = Σ[ s ∈ S ] (P s → Fin⊚ᶜS {n} (f ∘ suc))
+  Fin◯ᶜS : {n : ℕ} → (Fin n → Cont) → Type
+  Fin◯ᶜS {zero} f = ⊤
+  Fin◯ᶜS {suc n} f with f zero
+  ... | S ◃ P = Σ[ s ∈ S ] (P s → Fin◯ᶜS {n} (f ∘ suc))
   
-  Fin⊚ᶜP : {n : ℕ} (f : Fin n → Cont) → Fin⊚ᶜS {n} f → Type
-  Fin⊚ᶜP {zero} f tt = ⊤
-  Fin⊚ᶜP {suc n} f (s , g) with f zero
-  ... | S ◃ P = Σ[ p ∈ P s ] Fin⊚ᶜP {n} (f ∘ suc) (g p)
+  Fin◯ᶜP : {n : ℕ} (f : Fin n → Cont) → Fin◯ᶜS {n} f → Type
+  Fin◯ᶜP {zero} f tt = ⊤
+  Fin◯ᶜP {suc n} f (s , g) with f zero
+  ... | S ◃ P = Σ[ p ∈ P s ] Fin◯ᶜP {n} (f ∘ suc) (g p)

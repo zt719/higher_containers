@@ -76,14 +76,14 @@ For every second-order container \AgdaBound{H}, \AgdaFunction{2W}\;\AgdaBound{H}
 \end{theorem}
 
 \begin{proof}
-See formalization.
+See \agdamodule{Data.2W.Properties}{Data/2W/Properties.agda}.
 \end{proof}
 
 Dually, we define the type \AgdaFunction{2M} by coinduction-induction. The construction is almost identical, except that corecursive definitions must be guarded.
 
 \begin{definition}[Second-order M-types]
   \label{def:2m}
-  A second-order M-type is defined by coinduction-induction, where the shape \AgdaRecord{2MS-d} is given by turning \AgdaRecord{2WS-d} into coinduction, and the positions \AgdaRecord{2MP-d} are identical to \AgdaRecord{2WP-d}. See the formalization for the explicit construction.
+  A second-order M-type is defined by coinduction-induction, where the shape \AgdaRecord{2MS-d} is given by turning \AgdaRecord{2WS-d} into coinduction, and the positions \AgdaRecord{2MP-d} are identical to \AgdaRecord{2WP-d}. See \agdamodule{Data.2M.Base}{Data/2M/Base.agda} for the explicit construction.
 
 \end{definition}
 
@@ -93,14 +93,14 @@ For every second-order container \AgdaBound{H}, \AgdaFunction{2M}\;\AgdaBound{H}
 \end{theorem}
 
 \begin{proof}
-See formalization.
+See \agdamodule{Data.2M.Properties}{Data/2M/Properties.agda}. The uniqueness of the unfold is accepted with a \texttt{TERMINATING} pragma: it is proved by mutual recursion that is coinductive on shapes and inductive on positions, which Agda's termination checker does not recognise.
 \end{proof}
 
 We also want to obtain a notion of the morphisms of second-order containers. Their interpretation should correspond to polymorphic functions in both \AgdaBound{X} and \AgdaBound{F}. However, it turns out that they are more involved. We may need to change our naive definition of second-order containers and some more auxiliary construction.
 
 \begin{definition}[Second-order monomials]
 \label{def:2prod}
-We redefine second-order containers as a sum of second-order monomials. It is trivial to see that this definition is equivalent to Definition~\ref{def:2cont}. Gluing a monomial \AgdaBound{M} onto a second-order container \AgdaBound{H} gives \AgdaBound{M}\;\AgdaFunction{⋉}\;\AgdaBound{H}, which keeps the shapes of \AgdaBound{H} and adds the positions of \AgdaBound{M} to those of the monomial at each shape.
+We redefine second-order containers as a sum of second-order monomials. It is trivial to see that this definition is equivalent to Definition~\ref{def:2cont}. Our formalization uses this definition throughout, including for \AgdaFunction{app}, \AgdaFunction{2W} and \AgdaFunction{2M}; we have presented the earlier sections with Definition~\ref{def:2cont}, which is easier to read. Gluing a monomial \AgdaBound{M} onto a second-order container \AgdaBound{H} gives \AgdaBound{M}\;\AgdaFunction{⋉}\;\AgdaBound{H}, which keeps the shapes of \AgdaBound{H} and adds the positions of \AgdaBound{M} to those of the monomial at each shape.
 
 \input{code/2prod}
 
@@ -125,11 +125,13 @@ Both the domain and the codomain of \AgdaFunction{α} have a single shape, so on
 
 We conjecture that the interpretation \AgdaFunction{⟦\_⟧→²ᶜ} is also complete, that is, that every polymorphic function between \AgdaFunction{2⟦}\;\AgdaBound{H}\;\AgdaFunction{⟧} and \AgdaFunction{2⟦}\;\AgdaBound{J}\;\AgdaFunction{⟧}, natural in \AgdaBound{F} and \AgdaBound{X} and restricted to h-sets, is induced by a unique morphism \AgdaBound{H}\;\AgdaFunction{→²ᶜ}\;\AgdaBound{J}.
 
-For first-order containers, identity and composition of morphisms are given componentwise (Proposition~\ref{prop:cont-category}). For second-order containers this is no longer the case, because of the gluing in \AgdaField{fRF}. The identity needs, at each occurrence of $F$, a morphism \AgdaBound{M}\;\AgdaBound{s}\;\AgdaFunction{⋉}\;\AgdaBound{H'}\;\AgdaFunction{→²ᶜ}\;\AgdaBound{H'}, which is given by weakening, that is, by forgetting the surrounding monomial. For composition, the recursive component of the second morphism lives in the context of the intermediate monomial, and has to be reindexed along the first morphism before it can be composed with the recursive component of the first; this amounts to a form of hereditary substitution.
+For first-order containers, identity and composition of morphisms are given componentwise (Proposition~\ref{prop:cont-category}). For second-order containers this is no longer the case, because of the gluing in \AgdaField{fRF}. The identity needs, at each occurrence of $F$, a morphism \AgdaBound{M}\;\AgdaBound{s}\;\AgdaFunction{⋉}\;\AgdaBound{H'}\;\AgdaFunction{→²ᶜ}\;\AgdaBound{H'}, which is given by weakening, that is, by forgetting the surrounding monomial. For the composition of \AgdaBound{β}\;\AgdaSymbol{:}\;\AgdaBound{J}\;\AgdaFunction{→²ᶜ}\;\AgdaBound{K} after \AgdaBound{α}\;\AgdaSymbol{:}\;\AgdaBound{H}\;\AgdaFunction{→²ᶜ}\;\AgdaBound{J}, the recursive component of \AgdaBound{β} expects the monomial of \AgdaBound{J} glued with an inner container of \AgdaBound{J}. We supply it by composing with a morphism out of the corresponding glued container of \AgdaBound{H}, which pairs the action of \AgdaBound{α} on the monomial at shape \AgdaBound{s} with the recursive component of \AgdaBound{α}. Both constructions are structurally recursive, and the laws are proved using auxiliary \emph{renamings}, morphisms that ignore the surrounding monomial.
 
-\begin{conjecture}
-  \label{conj:2contcat}
-  Second-order containers and their morphisms form a (wild) category.
-\end{conjecture}
+\begin{proposition}
+  \label{prop:2contcat}
+  Second-order containers and their morphisms form a (wild) category, with the unit and associativity laws holding up to paths.
+\end{proposition}
 
-We have formalized identity, composition and the category laws for the simpler notion of morphism without gluing; the case of Definition~\ref{def:2hom} is work in progress.
+\begin{proof}
+  See \agdamodule{Data.2Cont.Category}{Data/2Cont/Category.agda}.
+\end{proof}

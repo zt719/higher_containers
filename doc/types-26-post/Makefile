@@ -20,3 +20,7 @@ hnf:
 hhom: hnf
 	cd agda && agda --latex --latex-dir=../latex -i . -i ../../../src HHom.lagda.tex
 	cp latex/HHom.tex code/hhom.tex
+
+nogo:
+	cd agda && agda --latex --latex-dir=../latex -i . -i ../../../src NoGo.lagda.tex
+	python3 agda/split.py latex/NoGo.tex

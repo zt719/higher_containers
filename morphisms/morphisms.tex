@@ -35,9 +35,13 @@
 \newcommand{\CE}[1]{\int^{#1}}
 \newcommand{\SIG}[2]{\Sigma\,(#1).\,#2}
 \newcommand{\PI}[2]{(#1)\to #2}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcommand{\Ar}[1]{\mathcal{C}_{#1}}
+\newcommand{\Nf}{\mathsf{Nf}}
+\newcommand{\Sp}{\mathsf{Sp}}
 \newcommand{\why}[1]{\\ &\hspace{3em}\text{\small(#1)}}
 
-\title{Morphisms of second-order containers\\[2pt]
+\title{Morphisms of higher containers\\[2pt]
 \large a note on deriving their representation by end calculus}
 \author{}
 \date{\today}
@@ -93,8 +97,9 @@ Section~\ref{sec:examples} shows that this misses natural transformations: the
 nested morphism must be allowed to use the \emph{context}, i.e.\ everything
 that is in scope at the outer level. Section~\ref{sec:second-order} derives the
 correct notion for kind $(\ast\to\ast)\to\ast$ by the same kind of
-calculation as above, and Section~\ref{sec:fx} extends it to kind
-$(\ast\to\ast)\to(\ast\to\ast)$.
+calculation as above, Section~\ref{sec:fx} extends it to kind
+$(\ast\to\ast)\to(\ast\to\ast)$, and Section~\ref{sec:general} treats
+arbitrary kinds.
 
 \subsection{Conventions}
 
@@ -767,6 +772,318 @@ $(s,(\xi,\varphi)) \mapsto (f\pr{S}\,s,\; \xi \circ f\pr{X}\,s,\; \dots)$.
   The obvious generalisation only finds the first.
 \end{example}
 
+\section{Morphisms of higher containers}
+\label{sec:general}
+
+We now treat arbitrary kinds. The proofs follow Section~\ref{sec:second-order}
+step by step. One step becomes simpler: we no longer need to refine the
+coend variable by shapes, because a splitting lemma for ends under a coend
+replaces connectedness of $\Delta_A$.
+
+\subsection{Kinds and environments}
+
+Kinds are $A ::= \ast \mid A \Rightarrow B$. Every kind has the form
+$A = A_1 \Rightarrow \dots \Rightarrow A_n \Rightarrow \ast$, and after
+uncurrying
+\[
+  \sem{\ast} = \uSet,
+  \qquad
+  \sem{A} = (\sem{A_1} \times \dots \times \sem{A_n} \to \uSet).
+\]
+We write $\Ar{A} = \sem{A_1} \times \dots \times \sem{A_n}$ for the
+\emph{arity category} of $A$, so $\sem{A} = (\Ar{A} \to \uSet)$. Each
+$\sem{A}$ has an initial and a terminal object, the constant functors $0$
+and $1$, and coproducts, all pointwise. By Yoneda,
+\[
+  \sem{A}(\Ar{A}(c,-),\, \varphi) \;\cong\; \varphi\,c
+  \qquad\text{for } c : \Ar{A},\ \varphi : \sem{A}.
+\]
+
+A kind context $\Phi$ is a list of variables with kinds, and we write
+$x : A \in \Phi$. Its category of environments is
+$\sem{\Phi} = \prod_{x : A \in \Phi} \sem{A}$. We write $\rho : \sem{\Phi}$
+and $\rho\,x : \sem{A}$. Again $\sem{\Phi}$ has initial and terminal objects
+and coproducts, pointwise; we write $0$ and $1$ for the environments that
+are constantly $0$ and $1$.
+
+\subsection{Syntax}
+
+Normal forms of kind $B = \vec{B} \Rightarrow \ast$ are $\lambda$-abstractions
+over normal forms of kind $\ast$. Uncurrying, we identify them with
+containers in the extended context:
+\[
+  \Nf\,\Phi\,(\vec{B} \Rightarrow \ast) = \Cont\,(\Phi, \vec{y} : \vec{B}).
+\]
+Containers and monomials in context $\Phi$ are mutually inductive records:
+\begin{align*}
+  H : \Cont\,\Phi \quad&\text{with}\quad
+    H\pr{S} : \Set,\quad
+    H\pr{M} : H\pr{S} \to \Mon\,\Phi,\\
+  \Gamma : \Mon\,\Phi \quad&\text{with}\quad
+    \Gamma\pr{P} : \PI{x : A \in \Phi}{\Set},\quad
+    \Gamma\pr{R} : \PI{x : A \in \Phi}{\Gamma\pr{P}\,x \to \Sp\,\Phi\,A},
+\end{align*}
+where a spine $R : \Sp\,\Phi\,(A_1 \Rightarrow \dots \Rightarrow A_n
+\Rightarrow \ast)$ is a tuple $(R_1, \dots, R_n)$ with $R_i : \Nf\,\Phi\,A_i$.
+So $\Gamma\pr{P}\,x$ is the set of occurrences of the variable $x$, and
+$\Gamma\pr{R}\,x\,p$ are the arguments at occurrence $p$. This is the syntax
+of normal forms of the simply typed $\lambda$-calculus with infinitary
+$\Sigma$ and $\Pi$ at kind $\ast$.
+
+The extensions are, with $R\,\rho = (R_1\,\rho, \dots, R_n\,\rho) : \Ar{A}$
+and $t\,\rho\,\vec{y} = t\,(\rho, \vec{y})$,
+\[
+  \Gamma\,\rho = \PI{x}{\PI{p : \Gamma\pr{P}\,x}{\rho\,x\,(\Gamma\pr{R}\,x\,p\,\rho)}},
+  \qquad
+  H\,\rho = \SIG{s : H\pr{S}}{H\pr{M}\,s\,\rho}.
+\]
+Every monomial is connected: $\Gamma\,1 = 1$.
+
+The operations $\otimes$ and $\oC$ are as before, concatenating the
+occurrences of every variable. A monomial $\Gamma$ in context $\Phi$ is
+\emph{weakened} to a context $\Phi, \vec{y}$ by giving the new variables no
+occurrences. \emph{Gluing} a monomial onto a normal form
+$t : \Nf\,\Phi\,(\vec{B} \Rightarrow \ast)$ weakens it and multiplies it in:
+\[
+  \Gamma \ltimes t = \Gamma \oC t : \Cont\,(\Phi, \vec{y}),
+  \qquad
+  (\Gamma \ltimes t)\,(\rho, \vec{y}) \cong \Gamma\,\rho \times t\,\rho\,\vec{y}.
+\]
+For kind $\ast$ this is just $\Gamma \oC t$.
+
+\begin{example}
+  Kind $(\ast\to\ast)\to\ast$ is the context $F : \ast \Rightarrow \ast$, and
+  kind $(\ast\to\ast)\to(\ast\to\ast)$ is the context
+  $F : \ast \Rightarrow \ast,\ X : \ast$. A variable of kind $\ast$ has
+  arity $\Ar{\ast} = 1$ and empty spines, so its occurrences are plain
+  positions, as $\Gamma\pr{PX}$ in Section~\ref{sec:fx}.
+\end{example}
+
+\subsection{Lemmas}
+
+The Coyoneda step now ranges over the category of \emph{occurrence
+arities} of a monomial $\Gamma$:
+\[
+  \mathcal{A}_\Gamma = \prod_{x : A \in \Phi}\ \prod_{p : \Gamma\pr{P}\,x} \Ar{A},
+\]
+whose objects $a$ assign an object $a_{x,p} : \Ar{A}$ to every occurrence.
+It has an initial object $0$ and coproducts, pointwise. For $a :
+\mathcal{A}_\Gamma$ define the environment $G_a$ and the functor $\Delta_a$:
+\begin{align*}
+  G_a\,x &= \SIG{p : \Gamma\pr{P}\,x}{\Ar{A}(a_{x,p},\, -)}
+    &&\text{in } \sem{A}, \text{ for } x : A \in \Phi,\\
+  \Delta_a\,\rho &= \mathcal{A}_\Gamma(a,\, \Gamma\pr{R}\,\rho)
+    = \PI{x}{\PI{p}{\Ar{A}(a_{x,p},\, \Gamma\pr{R}\,x\,p\,\rho)}}.
+\end{align*}
+By Yoneda in each $\sem{A}$,
+\[
+  \sem{\Phi}(G_a, \rho) \;\cong\; \PI{x}{\PI{p}{\rho\,x\,a_{x,p}}}.
+\]
+At the initial object, $\Delta_0\,\rho = 1$ and $G_0\,x$ is the constant
+functor $\Gamma\pr{P}\,x$.
+
+\begin{lemma}[Coyoneda for monomials]\label{lem:coymon}
+  $\Gamma\,\rho \;\cong\; \CE{a : \mathcal{A}_\Gamma} \sem{\Phi}(G_a, \rho) \times \Delta_a\,\rho$.
+\end{lemma}
+
+\begin{proof}
+  $\Gamma\,\rho = \Psi\,(\Gamma\pr{R}\,\rho)$ for the functor
+  $\Psi\,c = \PI{x}{\PI{p}{\rho\,x\,c_{x,p}}}$ on $\mathcal{A}_\Gamma$. Apply
+  Coyoneda in $\mathcal{A}_\Gamma$, and $\Psi\,a \cong \sem{\Phi}(G_a,\rho)$.
+\end{proof}
+
+In Section~\ref{sec:second-order} we refined the coend variable by shapes,
+so that $\Delta_a$ was a monomial and hence connected. That is not
+necessary: the following lemma uses the initial object of the coend variable
+instead.
+
+\begin{lemma}[Splitting under a coend]\label{lem:split}
+  Let $\mathcal{A}$ have an initial object $0$ and $\mathcal{D}$ a terminal
+  object $1$. Let $\Delta : \mathcal{A}^{op} \times \mathcal{D} \to \uSet$
+  with $\Delta_0\,\rho = 1$, and let
+  $L_i : \mathcal{A}^{op} \times \mathcal{D} \to \uSet$ for $i : I$. Then
+  \[
+    \E{a}\E{\rho} \Delta_a\,\rho \to \SIG{i : I}{L_i\,a\,\rho}
+    \;\cong\;
+    \SIG{i : I}{\E{a}\E{\rho} \Delta_a\,\rho \to L_i\,a\,\rho}.
+  \]
+\end{lemma}
+
+\begin{proof}
+  Let $\alpha$ be a wedge. By naturality along $\rho \to 1$, the element
+  $\alpha_{0,\rho}\,\ast$ lies in the same summand $i$ as
+  $\alpha_{0,1}\,\ast$, for every $\rho$. The wedge condition at
+  $! : 0 \to a$ says $L\,!\,\rho\,(\alpha_{a,\rho}\,d) = \alpha_{0,\rho}\,\ast$
+  for all $d : \Delta_a\,\rho$. The action of $L$ preserves summands, so
+  $\alpha_{a,\rho}\,d$ lies in summand $i$ too. Since $\mathsf{in}_i$ is
+  injective, $\alpha$ factors uniquely through a wedge for $L_i$.
+\end{proof}
+
+We also need the shift lemma (Lemma~\ref{lem:shift}) for $\mathcal{C} =
+\sem{\Phi}$ and $c = G_a$, and the fresh element lemma in its general
+form: for $\delta : \mathcal{A}$ with coproducts $\delta + a$,
+\[
+  \E{a} \mathcal{A}(\delta, a) \to L\,a\,a \;\cong\; \E{a} L\,a\,(a + \delta).
+\]
+Lemma~\ref{lem:fresh} is the case of families, and the proof is the same.
+We use it for the object $\delta = \delta_{x,p,i,\vec{y}}$ of
+$\mathcal{A}_\Gamma$ that is the representable $\Ar{A_i}(\vec{y},-)$ at the
+$i$-th argument of occurrence $(x,p)$ and $0$ elsewhere. By Yoneda,
+\[
+  \mathcal{A}_\Gamma(\delta_{x,p,i,\vec{y}},\, a) \cong a_{x,p,i}\,\vec{y},
+  \qquad
+  \Delta_{a + \delta_{x,p,i,\vec{y}}}\,\rho \cong
+  \Delta_a\,\rho \times (\Gamma\pr{R}\,x\,p)_i\,\rho\,\vec{y}.
+\]
+
+\subsection{The key lemma}
+
+\begin{lemma}[Key lemma, general form]\label{lem:keygen}
+  Let $\Gamma : \Mon\,\Phi$, $x : A \in \Phi$ with
+  $A = A_1 \Rightarrow \dots \Rightarrow A_n \Rightarrow \ast$, and let
+  $K_i : \sem{\Phi} \to \sem{A_i}$ be functors. Write
+  $R_{p} = \Gamma\pr{R}\,x\,p$. Then
+  \[
+    \E{\rho} \Gamma\,\rho \to \rho\,x\,(K_1\,\rho, \dots, K_n\,\rho)
+    \;\cong\;
+    \SIG{p : \Gamma\pr{P}\,x}{\PI{i}{\E{\rho,\vec{y}} \Gamma\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,\rho\,\vec{y}}}.
+  \]
+\end{lemma}
+
+The target occurrence of $x$ must come from an occurrence $p$ of the same
+variable $x$ in the source. Then, for each argument $i$, we need a
+transformation from the source argument $R_{p,i}$ to the target argument
+$K_i$ in the context $\Gamma$, which can use all of $\Gamma$.
+
+\begin{proof}
+  Write $K\,\rho = (K_1\,\rho, \dots, K_n\,\rho)$ and let $a$ range over
+  $\mathcal{A}_\Gamma$.
+  \begin{align*}
+    &\E{\rho} \Gamma\,\rho \to \rho\,x\,(K\,\rho)\\
+    &\cong \E{a}\E{\rho} \sem{\Phi}(G_a,\rho) \times \Delta_a\,\rho \to \rho\,x\,(K\,\rho)
+      \why{Lemmas~\ref{lem:coymon}, \ref{lem:basic}(i), (ii)}\\
+    &\cong \E{a}\E{\rho} \Delta_a\,\rho \to
+      G_a\,x\,(K\,(G_a + \rho)) + \rho\,x\,(K\,(G_a + \rho))
+      \why{shift; coproducts are pointwise}\\
+    &\cong \E{a}\E{\rho} \Delta_a\,\rho \to G_a\,x\,(K\,(G_a + \rho))
+      \why{Lemma~\ref{lem:split}; the second summand vanishes}\\
+    &\cong \SIG{p}{\E{a}\E{\rho} \Delta_a\,\rho \to \Ar{A}(a_{x,p},\, K\,(G_a + \rho))}
+      \why{Lemma~\ref{lem:split}}\\
+    &\cong \SIG{p}{\PI{i}{\E{\vec{y}}\E{a}\E{\rho} a_{x,p,i}\,\vec{y} \times \Delta_a\,\rho \to K_i\,(G_a + \rho)\,\vec{y}}}
+      \why{$\Ar{A}$ is a product; Lemma~\ref{lem:basic}(ii), (iii)}\\
+    &\cong \SIG{p}{\PI{i}{\E{\vec{y}}\E{a}\E{\rho} \Delta_a\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,(G_a + \rho)\,\vec{y}}}
+      \why{fresh element at $\delta_{x,p,i,\vec{y}}$}\\
+    &\cong \SIG{p}{\PI{i}{\E{\vec{y}}\E{a}\E{\rho} \sem{\Phi}(G_a,\rho) \times \Delta_a\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,\rho\,\vec{y}}}
+      \why{shift}\\
+    &\cong \SIG{p}{\PI{i}{\E{\rho,\vec{y}} \Gamma\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,\rho\,\vec{y}}}
+      \why{Lemma~\ref{lem:basic}(i), (ii), Lemma~\ref{lem:coymon}}
+  \end{align*}
+
+  \emph{The second summand vanishes.} At $a = 0$ we have $\Delta_0 = 1$, so
+  the component is $\E{\rho} \rho\,x\,(K\,(G_0 + \rho))$. This is covariant
+  in $\rho$, hence by Lemma~\ref{lem:basic}(iv) its value at the initial
+  environment $\rho = 0$, where $0\,x$ is the constant functor $\emptyset$.
+  By Lemma~\ref{lem:basic}(v) the end over $a$ is empty.
+
+  \emph{Variance.} In both applications of Lemma~\ref{lem:split}, $L$ is
+  contravariant in $a$: $G_a$ is contravariant in $a$, and it occurs
+  covariantly in $G_a\,x\,(K\,(G_a + \rho))$. As before, $\Delta_a$ occupies
+  the covariant slot of the end over $a$, which is where the fresh element
+  lemma adds $\delta$.
+
+  \emph{Naturality in $\vec{y}$.} The fresh element step is applied under
+  $\E{\vec{y}}$, with $\delta$ depending on $\vec{y}$. The isomorphism is
+  natural in $\vec{y}$, so it lifts under the end.
+\end{proof}
+
+For $x : \ast$ we have $n = 0$, and the lemma says
+$\E{\rho} \Gamma\,\rho \to \rho\,x \cong \Gamma\pr{P}\,x$; this is the
+$X$-lemma. For $x : \ast \Rightarrow \ast$ we have $n = 1$ and no
+$\vec{y}$, and mapping out of the $\Sigma$ in $R_{p,1}$ gives back
+Lemma~\ref{lem:key}.
+
+\subsection{The representation theorem}
+
+\begin{definition}
+  A morphism $f : H \Mor J$ of containers $H, J : \Cont\,\Phi$ is a record
+  with fields
+  \begin{align*}
+    f\pr{S} &: H\pr{S} \to J\pr{S},\\
+    f\pr{P} &: \PI{s : H\pr{S}}{\PI{x}{(J\pr{M}\,(f\pr{S}\,s))\pr{P}\,x \to (H\pr{M}\,s)\pr{P}\,x}},\\
+    f\pr{R} &: \PI{s}{\PI{x}{\PI{q}{\PI{i}{
+      H\pr{M}\,s \ltimes \bigl((H\pr{M}\,s)\pr{R}\,x\,(f\pr{P}\,s\,x\,q)\bigr)_i
+      \;\Mor\;
+      \bigl((J\pr{M}\,(f\pr{S}\,s))\pr{R}\,x\,q\bigr)_i}}}},
+  \end{align*}
+  where a morphism of normal forms of kind $\vec{B} \Rightarrow \ast$ is a
+  morphism of containers in context $\Phi, \vec{y}$. The definition is by
+  recursion on the target $J$.
+\end{definition}
+
+Shapes go forwards. Occurrences go backwards, and an occurrence of $x$ in the
+target comes from an occurrence of the same variable $x$ in the source. The
+arguments are related by morphisms whose source is glued with the whole
+source monomial. For variables of kind $\ast$ the spine is empty, so
+$f\pr{R}$ has no component; $f\pr{P}$ at such a variable is the field
+$f\pr{X}$ of Section~\ref{sec:fx}.
+
+\begin{theorem}\label{thm:general}
+  For $H, J : \Cont\,\Phi$,
+  $\E{\rho} H\,\rho \to J\,\rho \;\cong\; H \Mor J$. Hence for normal forms
+  $t, u : \Nf\,\Phi\,B$,
+  \[
+    \E{\rho} \sem{B}(t\,\rho,\, u\,\rho) \;\cong\; t \Mor u,
+  \]
+  and in particular for closed higher containers of any kind.
+\end{theorem}
+
+\begin{proof}
+  By induction on $J$. Write $\Gamma_s = H\pr{M}\,s$ and
+  $\Theta_t = J\pr{M}\,t$. Then
+  \begin{align*}
+    &\E{\rho} H\,\rho \to J\,\rho\\
+    &\cong \PI{s}{\SIG{t}{\E{\rho} \Gamma_s\,\rho \to \Theta_t\,\rho}}
+      \why{map out of $\Sigma$; $\Gamma_s$ connected}\\
+    &\cong \PI{s}{\SIG{t}{\PI{x}{\PI{q : \Theta_t\pr{P}\,x}{
+      \E{\rho} \Gamma_s\,\rho \to \rho\,x\,(\Theta_t\pr{R}\,x\,q\,\rho)}}}}
+      \why{Lemma~\ref{lem:basic}(iii)}\\
+    &\cong \PI{s}{\SIG{t}{\PI{x}{\PI{q}{\SIG{p : \Gamma_s\pr{P}\,x}{\PI{i}{
+      \E{\rho,\vec{y}} (\Gamma_s \ltimes R_{p,i})\,(\rho,\vec{y}) \to (\Theta_t\pr{R}\,x\,q)_i\,(\rho,\vec{y})}}}}}}
+      \why{Lemma~\ref{lem:keygen}}\\
+    &\cong \PI{s}{\SIG{t}{\PI{x}{\PI{q}{\SIG{p}{\PI{i}{
+      \Gamma_s \ltimes R_{p,i} \;\Mor\; (\Theta_t\pr{R}\,x\,q)_i}}}}}}
+      \why{induction}
+  \end{align*}
+  with $R_{p,i} = (\Gamma_s\pr{R}\,x\,p)_i$. The induction hypothesis applies
+  because $(\Theta_t\pr{R}\,x\,q)_i$ is a subterm of $J$. TAC gives
+  $f\pr{S}$, $f\pr{P}$ and $f\pr{R}$. For normal forms of kind
+  $B = \vec{B} \Rightarrow \ast$,
+  $\E{\rho} \sem{B}(t\,\rho, u\,\rho) = \E{\rho}\E{\vec{y}} t\,\rho\,\vec{y}
+  \to u\,\rho\,\vec{y}$, which is an end over $\sem{\Phi, \vec{y}}$.
+\end{proof}
+
+The transformation of a morphism $f$ is
+\[
+  f\,\rho\,(s, \gamma) = \Bigl(f\pr{S}\,s,\;
+    \lambda x\,q.\,\rho\,x\,\bigl(\lambda i\,\vec{y}\,r.\,
+      f\pr{R}\,s\,x\,q\,i\,(\rho,\vec{y})\,(\gamma, r)\bigr)\,
+      \bigl(\gamma\,x\,(f\pr{P}\,s\,x\,q)\bigr)\Bigr),
+\]
+where $\rho\,x$ acts on the morphism of arguments, given componentwise in
+$\Ar{A}$.
+
+\begin{example}[$\Phi\,(\lambda Y.\,Y \times Y) \to \Phi\,(\lambda Y.\,Y)$]
+  Take the context $\Phi : (\ast \Rightarrow \ast) \Rightarrow \ast$. Both
+  sides have one shape and one occurrence of $\Phi$, so $f\pr{S}$ and
+  $f\pr{P}$ are trivial. The field $f\pr{R}$ is a morphism
+  $\Gamma \ltimes (Y \times Y) \Mor Y$ in context $\Phi, Y$. The target is
+  a single position of $Y$, which must come from one of the two positions of
+  $Y$ in the source. So there are $2$ morphisms, $\Phi\,\pi_1$ and
+  $\Phi\,\pi_2$. This agrees with Yoneda in $\uFun$:
+  $\E{\Phi} \Phi\,T \to \Phi\,U \cong \E{Y} T\,Y \to U\,Y$ for
+  representable $\Phi \mapsto \Phi\,T$.
+\end{example}
+
 \section{Agda and open questions}
 
 The definitions are formalised in Agda:
@@ -777,8 +1094,8 @@ The definitions are formalised in Agda:
 Open points:
 \begin{itemize}
 \item a formal proof of the representation theorems, in particular the shift,
-  fresh-element and key lemmas;
-\item the general case of higher kinds.
+  fresh-element and key lemmas, and the general case of
+  Section~\ref{sec:general}.
 \end{itemize}
 
 \end{document}

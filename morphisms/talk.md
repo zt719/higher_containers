@@ -1,6 +1,6 @@
-# Whiteboard talk: morphisms of higher containers (40 min)
+# Whiteboard talk: morphisms of higher containers (30 min)
 
-## 1. Containers (≈ 8 min)
+## 1. Containers (≈ 6 min)
 
 - A container is `S ◃ P`, with `⟦S ◃ P⟧ X = Σ (s : S). P s → X`.
 - Examples: List, Maybe.
@@ -24,7 +24,7 @@
 
 - **Question:** what happens at higher kinds, e.g. `(* → *) → *`?
 
-## 2. Example: H F = F (F 1) (≈ 8 min)
+## 2. Example: H F = F (F 1) (≈ 6 min)
 
 - `id` is one morphism.
 - A second morphism:
@@ -37,12 +37,14 @@
 - It is not the identity; take F = List:
 
   ```
-  [[a,b],[c]]  ↦  [[*,*],[*,*]]
+  List 1 = Nat, so H List = List Nat:
+
+  [3,4]  ↦  [2,2]
   ```
 
 - So `∫_F F (F 1) → F (F 1)` has at least 2 elements. Are there more?
 
-## 3. Yoneda yoga: ∫_F F (F 1) → F (F 1) (≈ 17 min)
+## 3. Yoneda yoga: ∫_F F (F 1) → F (F 1) (≈ 14 min)
 
 Write `H F = F (F 1)`.
 
@@ -60,11 +62,8 @@ Write `H F = F (F 1)`.
 
    ```
    F A × (A → F 1)
-     ≅ (∫_X (A → X) → F X) × (A → ∫_X (1 → X) → F X)   (Yoneda, twice)
-     ≅ (∫_X (A → X) → F X) × (∫_X A → X → F X)         (∫ commutes with A → _ ; 1 → X ≅ X)
-     ≅ (∫_X (A → X) → F X) × (∫_X A × X → F X)         (currying)
-     ≅ ∫_X ((A → X) → F X) × (A × X → F X)             (∫ commutes with ×)
-     ≅ ∫_X (A → X) + A × X → F X                       (map out of +)
+     ≅ (∫_X (A → X) → F X) × (∫_X A × X → F X)   (Yoneda, twice)
+     ≅ ∫_X (A → X) + A × X → F X                 (∫ commutes with ×; map out of +)
      = G_A →_{Set→Set} F
    ```
 
@@ -75,14 +74,16 @@ Write `H F = F (F 1)`.
 
    ```
    ∫_A ∫_F F A × (A → F 1) → H F
-     ≅ ∫_A ∫_F (G_A →_{Set→Set} F) → H F
+     ≅ ∫_A ∫_F (∫_X G_A X → F X) → H F
      ≅ ∫_A H G_A                               (Yoneda, C = Set → Set)
    ```
 
 4. **Compute:**
 
    ```
-   H G_A = G_A (G_A 1) = (A → 1 + A) + A × (1 + A)
+   G_A 1 = (A → 1) + A × 1 ≅ 1 + A
+
+   H G_A = G_A (G_A 1) ≅ G_A (1 + A) = (A → 1 + A) + A × (1 + A)
 
    ∫_A H G_A
      ≅ ∫_A (A → 1 + A)  +  ∫_A A × (1 + A)    (in Set, ∫ commutes with +)
@@ -92,7 +93,7 @@ Write `H F = F (F 1)`.
 
    The two elements are exactly `id` and `α` from §2.
 
-## 4. Outlook (≈ 5 min, optional)
+## 4. Outlook (≈ 4 min, optional)
 
 - Higher containers as long βη normal forms built from Π and Σ.
 - The same steps (Coyoneda, the `G_A` trick, Yoneda) give a small

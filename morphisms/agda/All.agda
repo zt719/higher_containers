@@ -15,7 +15,9 @@
 --   FirstOrder  first-order containers, representation theorem   (§1.1)
 --   Cont2       second-order containers as functors on Set → Set (§4.1)
 --   Theorem2    representation theorem for kind (*→*)→*, from the
---               key lemma (a module parameter, not a postulate) (§4.3)
+--               key lemma (§4.3)
+--   KeyLemma    the key lemma (§4.2), and the theorem without
+--               hypotheses: representation₂
 
 module All where
 
@@ -30,3 +32,4 @@ import Param
 import FirstOrder
 import Cont2
 import Theorem2
+import KeyLemma

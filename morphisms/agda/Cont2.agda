@@ -87,7 +87,7 @@ record Mon where
 
 record Cont₂ where
   inductive
-  pattern
+  eta-equality
   constructor _◃_
   field
     S : hSet ℓ-zero
@@ -102,8 +102,8 @@ open Cont₂
 ⟦_⟧m : Mon → Functor FUN (SET ℓ-zero)
 ⟦_⟧c : Cont₂ → Functor FUN (SET ℓ-zero)
 
-⟦ mon P R ⟧m = ΠF P λ p → appF ⟦ R p ⟧c
-⟦ S ◃ M ⟧c = ΣF S λ s → ⟦ M s ⟧m
+⟦ mon P R ⟧m = ΠF P λ p → appF (ΣF (S (R p)) λ s → ⟦ M (R p) s ⟧m)
+⟦ H ⟧c = ΣF (S H) λ s → ⟦ M H s ⟧m
 
 -- every monomial is connected: Γ 1 = 1
 connectedMon : (Γ : Mon) → isContr ⟨ ⟦ Γ ⟧m .F-ob (fst FUN-terminal) ⟩

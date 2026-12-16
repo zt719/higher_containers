@@ -13,6 +13,9 @@
 --   Param       ends depending on a parameter, Fubini,
 --               natural isos lift under an end
 --   FirstOrder  first-order containers, representation theorem   (§1.1)
+--   Cont2       second-order containers as functors on Set → Set (§4.1)
+--   Theorem2    representation theorem for kind (*→*)→*, from the
+--               key lemma (a module parameter, not a postulate) (§4.3)
 
 module All where
 
@@ -25,3 +28,5 @@ import Fresh
 import Categories
 import Param
 import FirstOrder
+import Cont2
+import Theorem2

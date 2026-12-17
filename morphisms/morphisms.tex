@@ -689,7 +689,7 @@ $(\ast\to\ast)\to\ast$ is the special case where all $\Gamma\pr{PX}$ are empty.
 
 \subsection{Lemmas}
 
-\begin{lemma}[$X$-lemma]
+\begin{lemma}[$X$-lemma]\label{lem:xlemma}
   $\E{F,X} \Gamma\,(F,X) \to X \;\cong\; \Gamma\pr{PX}$.
 \end{lemma}
 
@@ -711,7 +711,7 @@ $(\ast\to\ast)\to\ast$ is the special case where all $\Gamma\pr{PX}$ are empty.
 So a target position of $X$ can only come from a position of $X$ in the
 context, never from one nested under $F$.
 
-\begin{lemma}[Key lemma]
+\begin{lemma}[Key lemma]\label{lem:keyfx}
   With $R_p = \Gamma\pr{R}\,p$ and any $K : \Cat \to \uSet$,
   \begin{align*}
     &\E{F,X} \Gamma\,(F,X) \to F\,(K\,(F,X))\\
@@ -1185,9 +1185,9 @@ kind $(\ast\to\ast)\to\ast$ is the special case $\mathsf{PX} = \bot$.
 Identity, composition and the category laws are proved directly (up to
 paths) in \texttt{src/Data/2Cont/Category.agda}.
 
-\paragraph{The representation theorem.}
-The directory \texttt{morphisms/agda} contains a self-contained proof of
-Theorem~\ref{thm:second} in cubical Agda, using explicit ends and coends as
+\paragraph{The representation theorems.}
+The directory \texttt{morphisms/agda} contains self-contained proofs of
+Theorems~\ref{thm:second} and~\ref{thm:fx} in cubical Agda, using explicit ends and coends as
 in Section~\ref{sec:ends}. It has no postulates, holes or termination
 pragmas. The modules follow the paper:
 \begin{center}
@@ -1201,7 +1201,11 @@ pragmas. The modules follow the paper:
   \texttt{FirstOrder} & the first-order representation theorem\\
   \texttt{Cont2} & second-order containers, $\otimes$ and morphisms\\
   \texttt{Theorem2} & Theorem~\ref{thm:second}, assuming Lemma~\ref{lem:key}\\
-  \texttt{KeyLemma} & Lemma~\ref{lem:key}, and the theorem \texttt{representation}$_2$
+  \texttt{KeyLemma} & Lemma~\ref{lem:key}, and the theorem \texttt{representation}$_2$\\
+  \texttt{Cont2FX} & containers of kind $(\ast\to\ast)\to(\ast\to\ast)$ and their morphisms\\
+  \texttt{KeyLemmaFX} & Lemmas~\ref{lem:xlemma} and~\ref{lem:keyfx}\\
+  \texttt{TheoremFX} & Theorem~\ref{thm:fx}\\
+  \texttt{Kinds}, \texttt{HCont} & kinds, contexts, higher containers and their extensions
 \end{tabular}
 \end{center}
 Two points differ from the text. First, the two ends over families $A$ and
@@ -1213,11 +1217,17 @@ by the splitting argument of Lemma~\ref{lem:split}: a wedge into a sum
 chooses its summand uniformly, which is read off at $(0,1)$. The
 $F$-summand then vanishes because there are no wedges at $(0,0)$.
 
+The proof of Theorem~\ref{thm:fx} follows the same pattern over
+$(I \to \Set) \times \uFun \times \Set$. In the $X$-lemma the splitting is
+used twice: first to discard the summand $X$, which has no wedges at
+$(0,0)$, and then to split $\Gamma\pr{PX}$ off a constant connected
+integrand. One point is technical: morphisms of $\uFun \times \Set$ are a
+record rather than a pair, so that the type of a morphism determines its
+source and target; otherwise the proofs that the $X$-components are sets
+are left undetermined and unification fails.
+
 \paragraph{Open points.}
 \begin{itemize}
-\item a formal proof of Theorem~\ref{thm:fx} for kind
-  $(\ast\to\ast)\to(\ast\to\ast)$, which should follow the same pattern with
-  an extra parameter;
 \item a formal proof of the general case, Theorem~\ref{thm:general};
 \item Lemma~\ref{lem:Gdef} when the arguments of a monomial mention its
   variables, first for $c = \lambda v.\,v\,(v\,1)$, which is needed for

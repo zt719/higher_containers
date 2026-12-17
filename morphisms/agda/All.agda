@@ -18,6 +18,8 @@
 --               key lemma (§4.3)
 --   KeyLemma    the key lemma (§4.2), and the theorem without
 --               hypotheses: representation₂
+--   Kinds       kinds, contexts, their categories; 0, 1, coproducts (§6.1)
+--   HCont       higher containers in a context and their extensions (§6.2)
 
 module All where
 
@@ -33,3 +35,5 @@ import FirstOrder
 import Cont2
 import Theorem2
 import KeyLemma
+import Kinds
+import HCont

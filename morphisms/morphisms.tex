@@ -607,7 +607,7 @@ $H\pr{M}\,s \oC R$ instead of $R$, so the nested morphism can use the
 context $H\pr{M}\,s$. Deeper down, $f\pr{P}$ can therefore point to any
 occurrence of an enclosing monomial.
 
-\begin{theorem}
+\begin{theorem}\label{thm:second}
   $\E{F} H\,F \to J\,F \;\cong\; H \Mor J$.
 \end{theorem}
 
@@ -735,7 +735,7 @@ context, never from one nested under $F$.
   \]
 \end{definition}
 
-\begin{theorem}
+\begin{theorem}\label{thm:fx}
   $\E{F,X} H\,(F,X) \to J\,(F,X) \;\cong\; H \Mor J$.
 \end{theorem}
 
@@ -1086,16 +1086,49 @@ $\Ar{A}$.
 
 \section{Agda and open questions}
 
-The definitions are formalised in Agda:
+\paragraph{Definitions.}
+The containers and morphisms of kind $(\ast\to\ast)\to(\ast\to\ast)$ are
+formalised in \texttt{src/Data/2Cont/} (\texttt{Base}, \texttt{Morphism});
+kind $(\ast\to\ast)\to\ast$ is the special case $\mathsf{PX} = \bot$.
+Identity, composition and the category laws are proved directly (up to
+paths) in \texttt{src/Data/2Cont/Category.agda}.
+
+\paragraph{The representation theorem.}
+The directory \texttt{morphisms/agda} contains a self-contained proof of
+Theorem~\ref{thm:second} in cubical Agda, using explicit ends and coends as
+in Section~\ref{sec:ends}. It has no postulates, holes or termination
+pragmas. The modules follow the paper:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+  \texttt{Ends} & ends, coends and profunctors (Section~\ref{sec:ends})\\
+  \texttt{Facts}, \texttt{Sums} & Lemmas~\ref{lem:basic} and~\ref{lem:connected}\\
+  \texttt{Yoneda} & Yoneda, Coyoneda, maps out of $\Sigma$\\
+  \texttt{Shift}, \texttt{Fresh} & Lemmas~\ref{lem:shift} and~\ref{lem:fresh}\\
+  \texttt{Categories}, \texttt{Param} & the categories $I \to \Set$ and $\uFun$; Fubini; ends with parameters\\
+  \texttt{FirstOrder} & the first-order representation theorem\\
+  \texttt{Cont2} & second-order containers, $\otimes$ and morphisms\\
+  \texttt{Theorem2} & Theorem~\ref{thm:second}, assuming Lemma~\ref{lem:key}\\
+  \texttt{KeyLemma} & Lemma~\ref{lem:key}, and the theorem \texttt{representation}$_2$
+\end{tabular}
+\end{center}
+Two points differ from the text. First, the two ends over families $A$ and
+functors $F$ are taken as a single end over the product category
+$(I \to \Set) \times \uFun$, and Coyoneda and the shift are combined into
+one isomorphism, used forwards with $E = 1$ and backwards to undo the
+shift. Second, the refinement of the coend variable by shapes is replaced
+by the splitting argument of Lemma~\ref{lem:split}: a wedge into a sum
+chooses its summand uniformly, which is read off at $(0,1)$. The
+$F$-summand then vanishes because there are no wedges at $(0,0)$.
+
+\paragraph{Open points.}
 \begin{itemize}
-\item kind $(\ast\to\ast)\to(\ast\to\ast)$ in \texttt{src/Data/2Cont/} (\texttt{Base}, \texttt{Morphism}); kind $(\ast\to\ast)\to\ast$ is the special case $\mathsf{PX} = \bot$;
-\item identity, composition and the category laws, proved directly (up to paths), in \texttt{src/Data/2Cont/Category.agda}.
-\end{itemize}
-Open points:
-\begin{itemize}
-\item a formal proof of the representation theorems, in particular the shift,
-  fresh-element and key lemmas, and the general case of
-  Section~\ref{sec:general}.
+\item a formal proof of Theorem~\ref{thm:fx} for kind
+  $(\ast\to\ast)\to(\ast\to\ast)$, which should follow the same pattern with
+  an extra parameter;
+\item a formal proof of the general case, Theorem~\ref{thm:general};
+\item relating the morphisms in \texttt{morphisms/agda} to those in
+  \texttt{src/Data/2Cont}, and the representation to the category structure.
 \end{itemize}
 
 \end{document}

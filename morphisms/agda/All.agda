@@ -37,3 +37,6 @@ import Theorem2
 import KeyLemma
 import Kinds
 import HCont
+import Cont2FX
+import KeyLemmaFX
+import TheoremFX

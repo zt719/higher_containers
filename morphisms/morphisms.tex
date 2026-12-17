@@ -37,6 +37,7 @@
 \newcommand{\PI}[2]{(#1)\to #2}
 \newcommand{\sem}[1]{[\![#1]\!]}
 \newcommand{\Ar}[1]{\mathcal{C}_{#1}}
+\newcommand{\Sy}[1]{\mathcal{S}_{#1}}
 \newcommand{\Nf}{\mathsf{Nf}}
 \newcommand{\Sp}{\mathsf{Sp}}
 \newcommand{\why}[1]{\\ &\hspace{3em}\text{\small(#1)}}
@@ -780,6 +781,16 @@ step by step. One step becomes simpler: we no longer need to refine the
 coend variable by shapes, because a splitting lemma for ends under a coend
 replaces connectedness of $\Delta_A$.
 
+There is a size issue for kinds of order $3$ and higher, i.e.\ contexts of
+order $2$ and higher. The semantics of a kind is a category of hereditary
+functors, and its hom-sets are large: a natural
+transformation between functors $\uSet \to \uSet$ quantifies over all sets.
+So we cannot take ends over all environments and use Yoneda there. Instead
+we state completeness for the \emph{definable core}
+(Section~\ref{sec:core}): environments are containers acting on
+containers, and their morphisms are the syntactic morphisms, defined by
+recursion.
+
 \subsection{Kinds and environments}
 
 Kinds are $A ::= \ast \mid A \Rightarrow B$. Every kind has the form
@@ -790,14 +801,17 @@ uncurrying
   \qquad
   \sem{A} = (\sem{A_1} \times \dots \times \sem{A_n} \to \uSet).
 \]
-We write $\Ar{A} = \sem{A_1} \times \dots \times \sem{A_n}$ for the
-\emph{arity category} of $A$, so $\sem{A} = (\Ar{A} \to \uSet)$. Each
-$\sem{A}$ has an initial and a terminal object, the constant functors $0$
-and $1$, and coproducts, all pointwise. By Yoneda,
-\[
-  \sem{A}(\Ar{A}(c,-),\, \varphi) \;\cong\; \varphi\,c
-  \qquad\text{for } c : \Ar{A},\ \varphi : \sem{A}.
-\]
+These are \emph{hereditary functors}: an element of $\sem{A}$ is an
+operation on (tuples of) arguments together with a functorial action, and
+the hom-types of $\sem{A}$ are large from order $1$ on. We write
+$\Ar{A} = \sem{A_1} \times \dots \times \sem{A_n}$ for the \emph{arity
+category} of $A$, so $\sem{A} = (\Ar{A} \to \uSet)$. Each $\sem{A}$ has an
+initial and a terminal object, the constant functors $0$ and $1$, and
+coproducts, all pointwise. The \emph{order} of a kind is $0$ for $\ast$
+and $1 + \max_i \mathrm{ord}(A_i)$ for $A_1 \Rightarrow \dots \Rightarrow
+A_n \Rightarrow \ast$; the order of a context is the maximal order of its
+variables. A container of kind $\vec{B} \Rightarrow \ast$ lives in the
+context $\vec{y} : \vec{B}$, whose order is one less than that of the kind.
 
 A kind context $\Phi$ is a list of variables with kinds, and we write
 $x : A \in \Phi$. Its category of environments is
@@ -859,6 +873,51 @@ For kind $\ast$ this is just $\Gamma \oC t$.
   positions, as $\Gamma\pr{PX}$ in Section~\ref{sec:fx}.
 \end{example}
 
+\subsection{The definable core}\label{sec:core}
+
+We define, by induction on the order, a category $\Sy{A}$ for every kind
+$A$, and $\Sy{\Phi} = \prod_{x : A \in \Phi} \Sy{A}$ for contexts.
+\begin{itemize}
+\item The objects of $\Sy{A}$ are the closed normal forms
+  $t : \Nf\,\cdot\,A$. In particular the objects of $\Sy{\ast}$ are sets
+  (containers without variables).
+\item The morphisms are the syntactic morphisms of
+  Definition~\ref{def:genmor}: for $A = \vec{B} \Rightarrow \ast$,
+  $\Sy{A}(t, u) = t \Mor u$, a morphism of containers in the context
+  $\vec{y} : \vec{B}$. For $\Sy{\ast}$ these are functions.
+\end{itemize}
+Two closure properties make containers act on containers:
+\begin{enumerate}
+\item \emph{Substitution.} For $H : \Cont\,\Phi$ and $\rho : \Sy{\Phi}$, the
+  hereditary substitution $H[\rho]$ is a closed container, i.e.\ a set,
+  and we write $H\,\rho = H[\rho]$. So the arguments $\Gamma\pr{R}\,x\,p\,\rho$
+  of an occurrence are again objects of the arity category in $\Sy{}$.
+\item \emph{Soundness.} A morphism $f : H \Mor J$ denotes a family of
+  functions $f\,\rho : H\,\rho \to J\,\rho$, given by the formula after
+  Theorem~\ref{thm:general}. It is natural in $\rho : \Sy{\Phi}$, where a
+  morphism of environments acts on an occurrence $\rho\,x\,(R\,\rho)$ by
+  the morphism $\rho\,x\,(R\,\alpha)$ of arguments, which is in $\Sy{}$
+  by induction, followed by the component $\alpha_x$ at the definable
+  argument $R\,\sigma$.
+\end{enumerate}
+Composition in $\Sy{A}$ comes from completeness one order down: by
+Theorem~\ref{thm:general} for the context $\vec{y} : \vec{B}$, of smaller
+order, $t \Mor u$ is isomorphic to the set of natural transformations
+$\E{\vec{y} : \Sy{\vec{B}}} t\,\vec{y} \to u\,\vec{y}$, which compose. A
+direct syntactic composition (hereditary substitution of morphisms) would
+give the same category, but we do not need it.
+
+So at every order the definable morphisms are exactly the natural
+transformations between definable functors, natural with respect to
+definable morphisms. All ends below range over $\Sy{\Phi}$; they are over
+small categories.
+
+For contexts of order at most $1$ every variable has arguments of kind
+$\ast$, and $\Sy{\ast} \cong \uSet$. Then the ends over $\Sy{\Phi}$ and
+over all of $\sem{\Phi}$ agree with $H \Mor J$: the proof of
+Section~\ref{sec:second-order} works for both, because $G_A$ is a
+container.
+
 \subsection{Lemmas}
 
 The Coyoneda step now ranges over the category of \emph{occurrence
@@ -871,25 +930,49 @@ It has an initial object $0$ and coproducts, pointwise. For $a :
 \mathcal{A}_\Gamma$ define the environment $G_a$ and the functor $\Delta_a$:
 \begin{align*}
   G_a\,x &= \SIG{p : \Gamma\pr{P}\,x}{\Ar{A}(a_{x,p},\, -)}
-    &&\text{in } \sem{A}, \text{ for } x : A \in \Phi,\\
+    &&\text{for } x : A \in \Phi,\\
   \Delta_a\,\rho &= \mathcal{A}_\Gamma(a,\, \Gamma\pr{R}\,\rho)
     = \PI{x}{\PI{p}{\Ar{A}(a_{x,p},\, \Gamma\pr{R}\,x\,p\,\rho)}}.
 \end{align*}
-By Yoneda in each $\sem{A}$,
+Here $\Ar{A}$ is the arity category in $\Sy{}$, so $a$ ranges over tuples
+of closed normal forms. For $G_a$ to be an environment it must be
+definable:
+
+\begin{lemma}[Definable representables]\label{lem:Gdef}
+  For a closed container $c$ of kind $B$ the functor $\Sy{B}(c, -)$ is
+  given by a container. Hence $G_a : \Sy{\Phi}$.
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+  By induction on the order. Write $c = \SIG{s}{M_s}$, so
+  $\Sy{B}(c, z) \cong \PI{s}{\E{\vec{d}} M_s\,\vec{d} \to z\,\vec{d}}$. If
+  the arguments in $M_s$ are closed, $M_s$ is representable by an
+  environment $G_{M_s}$, definable by induction, and Yoneda gives
+  $z\,G_{M_s}$. If $c$ has order at most $1$, its monomials only have
+  occurrences of variables of kind $\ast$, which have no arguments; e.g.\
+  $\Sy{}(S \lhd P, z) = \PI{s}{z\,(P\,s)}$. So the lemma holds for all
+  contexts of order at most $2$, i.e.\ for kinds of order at most $3$. If
+  the arguments of $M_s$ mention $\vec{d}$, as for
+  $c = \lambda v.\,v\,(v\,1)$ of order $2$, which first occurs as an
+  argument in a context of order $3$ (kinds of order $4$), the induction
+  step still has to be checked.
+\end{proof}
+
+By Yoneda in each $\Sy{A}$,
 \[
-  \sem{\Phi}(G_a, \rho) \;\cong\; \PI{x}{\PI{p}{\rho\,x\,a_{x,p}}}.
+  \Sy{\Phi}(G_a, \rho) \;\cong\; \PI{x}{\PI{p}{\rho\,x\,a_{x,p}}}.
 \]
 At the initial object, $\Delta_0\,\rho = 1$ and $G_0\,x$ is the constant
 functor $\Gamma\pr{P}\,x$.
 
 \begin{lemma}[Coyoneda for monomials]\label{lem:coymon}
-  $\Gamma\,\rho \;\cong\; \CE{a : \mathcal{A}_\Gamma} \sem{\Phi}(G_a, \rho) \times \Delta_a\,\rho$.
+  $\Gamma\,\rho \;\cong\; \CE{a : \mathcal{A}_\Gamma} \Sy{\Phi}(G_a, \rho) \times \Delta_a\,\rho$.
 \end{lemma}
 
 \begin{proof}
   $\Gamma\,\rho = \Psi\,(\Gamma\pr{R}\,\rho)$ for the functor
   $\Psi\,c = \PI{x}{\PI{p}{\rho\,x\,c_{x,p}}}$ on $\mathcal{A}_\Gamma$. Apply
-  Coyoneda in $\mathcal{A}_\Gamma$, and $\Psi\,a \cong \sem{\Phi}(G_a,\rho)$.
+  Coyoneda in $\mathcal{A}_\Gamma$, and $\Psi\,a \cong \Sy{\Phi}(G_a,\rho)$.
 \end{proof}
 
 In Section~\ref{sec:second-order} we refined the coend variable by shapes,
@@ -920,7 +1003,7 @@ instead.
 \end{proof}
 
 We also need the shift lemma (Lemma~\ref{lem:shift}) for $\mathcal{C} =
-\sem{\Phi}$ and $c = G_a$, and the fresh element lemma in its general
+\Sy{\Phi}$ and $c = G_a$, and the fresh element lemma in its general
 form: for $\delta : \mathcal{A}$ with coproducts $\delta + a$,
 \[
   \E{a} \mathcal{A}(\delta, a) \to L\,a\,a \;\cong\; \E{a} L\,a\,(a + \delta).
@@ -928,7 +1011,8 @@ form: for $\delta : \mathcal{A}$ with coproducts $\delta + a$,
 Lemma~\ref{lem:fresh} is the case of families, and the proof is the same.
 We use it for the object $\delta = \delta_{x,p,i,\vec{y}}$ of
 $\mathcal{A}_\Gamma$ that is the representable $\Ar{A_i}(\vec{y},-)$ at the
-$i$-th argument of occurrence $(x,p)$ and $0$ elsewhere. By Yoneda,
+$i$-th argument of occurrence $(x,p)$ and $0$ elsewhere; it is definable by
+Lemma~\ref{lem:Gdef}. By Yoneda,
 \[
   \mathcal{A}_\Gamma(\delta_{x,p,i,\vec{y}},\, a) \cong a_{x,p,i}\,\vec{y},
   \qquad
@@ -941,7 +1025,7 @@ $i$-th argument of occurrence $(x,p)$ and $0$ elsewhere. By Yoneda,
 \begin{lemma}[Key lemma, general form]\label{lem:keygen}
   Let $\Gamma : \Mon\,\Phi$, $x : A \in \Phi$ with
   $A = A_1 \Rightarrow \dots \Rightarrow A_n \Rightarrow \ast$, and let
-  $K_i : \sem{\Phi} \to \sem{A_i}$ be functors. Write
+  $K_i : \Sy{\Phi} \to \Sy{A_i}$ be functors. Write
   $R_{p} = \Gamma\pr{R}\,x\,p$. Then
   \[
     \E{\rho} \Gamma\,\rho \to \rho\,x\,(K_1\,\rho, \dots, K_n\,\rho)
@@ -960,7 +1044,7 @@ $K_i$ in the context $\Gamma$, which can use all of $\Gamma$.
   $\mathcal{A}_\Gamma$.
   \begin{align*}
     &\E{\rho} \Gamma\,\rho \to \rho\,x\,(K\,\rho)\\
-    &\cong \E{a}\E{\rho} \sem{\Phi}(G_a,\rho) \times \Delta_a\,\rho \to \rho\,x\,(K\,\rho)
+    &\cong \E{a}\E{\rho} \Sy{\Phi}(G_a,\rho) \times \Delta_a\,\rho \to \rho\,x\,(K\,\rho)
       \why{Lemmas~\ref{lem:coymon}, \ref{lem:basic}(i), (ii)}\\
     &\cong \E{a}\E{\rho} \Delta_a\,\rho \to
       G_a\,x\,(K\,(G_a + \rho)) + \rho\,x\,(K\,(G_a + \rho))
@@ -973,7 +1057,7 @@ $K_i$ in the context $\Gamma$, which can use all of $\Gamma$.
       \why{$\Ar{A}$ is a product; Lemma~\ref{lem:basic}(ii), (iii)}\\
     &\cong \SIG{p}{\PI{i}{\E{\vec{y}}\E{a}\E{\rho} \Delta_a\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,(G_a + \rho)\,\vec{y}}}
       \why{fresh element at $\delta_{x,p,i,\vec{y}}$}\\
-    &\cong \SIG{p}{\PI{i}{\E{\vec{y}}\E{a}\E{\rho} \sem{\Phi}(G_a,\rho) \times \Delta_a\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,\rho\,\vec{y}}}
+    &\cong \SIG{p}{\PI{i}{\E{\vec{y}}\E{a}\E{\rho} \Sy{\Phi}(G_a,\rho) \times \Delta_a\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,\rho\,\vec{y}}}
       \why{shift}\\
     &\cong \SIG{p}{\PI{i}{\E{\rho,\vec{y}} \Gamma\,\rho \times R_{p,i}\,\rho\,\vec{y} \to K_i\,\rho\,\vec{y}}}
       \why{Lemma~\ref{lem:basic}(i), (ii), Lemma~\ref{lem:coymon}}
@@ -1004,7 +1088,7 @@ Lemma~\ref{lem:key}.
 
 \subsection{The representation theorem}
 
-\begin{definition}
+\begin{definition}\label{def:genmor}
   A morphism $f : H \Mor J$ of containers $H, J : \Cont\,\Phi$ is a record
   with fields
   \begin{align*}
@@ -1027,15 +1111,20 @@ source monomial. For variables of kind $\ast$ the spine is empty, so
 $f\pr{R}$ has no component; $f\pr{P}$ at such a variable is the field
 $f\pr{X}$ of Section~\ref{sec:fx}.
 
-\begin{theorem}\label{thm:general}
+\begin{theorem}[Completeness]\label{thm:general}
   For $H, J : \Cont\,\Phi$,
-  $\E{\rho} H\,\rho \to J\,\rho \;\cong\; H \Mor J$. Hence for normal forms
-  $t, u : \Nf\,\Phi\,B$,
+  $\E{\rho : \Sy{\Phi}} H\,\rho \to J\,\rho \;\cong\; H \Mor J$. Hence for
+  normal forms $t, u : \Nf\,\Phi\,B$,
   \[
-    \E{\rho} \sem{B}(t\,\rho,\, u\,\rho) \;\cong\; t \Mor u,
+    \E{\rho : \Sy{\Phi}} \Sy{B}(t\,\rho,\, u\,\rho) \;\cong\; t \Mor u,
   \]
-  and in particular for closed higher containers of any kind.
+  and in particular for closed higher containers of any kind: the
+  interpretation is fully faithful on the definable core.
 \end{theorem}
+
+The proof below is complete for contexts of order at most $2$ (kinds of
+order at most $3$), where Lemma~\ref{lem:Gdef} holds; in general it relies
+on the open case of that lemma.
 
 \begin{proof}
   By induction on $J$. Write $\Gamma_s = H\pr{M}\,s$ and
@@ -1058,8 +1147,8 @@ $f\pr{X}$ of Section~\ref{sec:fx}.
   because $(\Theta_t\pr{R}\,x\,q)_i$ is a subterm of $J$. TAC gives
   $f\pr{S}$, $f\pr{P}$ and $f\pr{R}$. For normal forms of kind
   $B = \vec{B} \Rightarrow \ast$,
-  $\E{\rho} \sem{B}(t\,\rho, u\,\rho) = \E{\rho}\E{\vec{y}} t\,\rho\,\vec{y}
-  \to u\,\rho\,\vec{y}$, which is an end over $\sem{\Phi, \vec{y}}$.
+  $\E{\rho} \Sy{B}(t\,\rho, u\,\rho) = \E{\rho}\E{\vec{y}} t\,\rho\,\vec{y}
+  \to u\,\rho\,\vec{y}$, which is an end over $\Sy{\Phi, \vec{y}}$.
 \end{proof}
 
 The transformation of a morphism $f$ is
@@ -1079,9 +1168,12 @@ $\Ar{A}$.
   $\Gamma \ltimes (Y \times Y) \Mor Y$ in context $\Phi, Y$. The target is
   a single position of $Y$, which must come from one of the two positions of
   $Y$ in the source. So there are $2$ morphisms, $\Phi\,\pi_1$ and
-  $\Phi\,\pi_2$. This agrees with Yoneda in $\uFun$:
-  $\E{\Phi} \Phi\,T \to \Phi\,U \cong \E{Y} T\,Y \to U\,Y$ for
-  representable $\Phi \mapsto \Phi\,T$.
+  $\Phi\,\pi_2$. This agrees with Yoneda in $\Sy{}$: for a container
+  $T = S \lhd P$, the functor $\Phi \mapsto \Phi\,T$ is represented by the
+  container $\lambda F.\,\PI{s}{F\,(P\,s)}$, so
+  $\E{\Phi} \Phi\,T \to \Phi\,U \cong \E{Y} T\,Y \to U\,Y$. Over all
+  hereditary functors this Yoneda step is not available, since
+  $\Phi \mapsto \Phi\,T$ is not representable by a set-valued functor.
 \end{example}
 
 \section{Agda and open questions}
@@ -1127,6 +1219,14 @@ $F$-summand then vanishes because there are no wedges at $(0,0)$.
   $(\ast\to\ast)\to(\ast\to\ast)$, which should follow the same pattern with
   an extra parameter;
 \item a formal proof of the general case, Theorem~\ref{thm:general};
+\item Lemma~\ref{lem:Gdef} when the arguments of a monomial mention its
+  variables, first for $c = \lambda v.\,v\,(v\,1)$, which is needed for
+  contexts of order $3$ (kinds of order $4$);
+\item \emph{all morphisms}: does Theorem~\ref{thm:general} still hold when
+  the end ranges over all hereditary functors $\sem{\Phi}$ instead of the
+  definable core $\Sy{\Phi}$? For contexts of order at most $1$ it does
+  (Theorem~\ref{thm:second}); from order $2$ on the hom-sets of
+  $\sem{\Phi}$ are large and the proof does not apply;
 \item relating the morphisms in \texttt{morphisms/agda} to those in
   \texttt{src/Data/2Cont}, and the representation to the category structure.
 \end{itemize}

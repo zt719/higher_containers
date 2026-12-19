@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{conjecture}[lemma]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\Set}{\mathbf{Set}}
+\newcommand{\cont}{\mathbin{\lhd}}
+\newcommand{\Mor}{\Rightarrow}
+\newcommand{\E}[1]{\int_{#1}}
+\newcommand{\CE}[1]{\int^{#1}}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcommand{\Sy}[1]{\mathcal{S}_{#1}}
+\newcommand{\Hom}{\mathsf{Hom}}
+\newcommand{\Bell}{\mathrm{Bell}}
+\newcommand{\Nat}{\mathrm{Nat}}
+\newcommand{\id}{\mathsf{id}}
+
+\title{Higher containers and Cat-containers\\[2pt]
+\large an experiment on definable representables}
+\author{}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  The completeness proof for higher containers in
+  \texttt{morphisms/morphisms.tex} needs the hom-functors
+  $\Sy{B}(c,-)$ of the definable core to be given by containers (Lemma
+  \emph{Definable representables} there). This holds for kinds of order at
+  most~$3$. At order~$4$ the first critical case is
+  $c = \lambda v.\,v\,(v\,1)$, whose hom-functor is counted by the Bell
+  numbers. This note collects the experiments around this case: adding
+  hom-functors to the syntax, and replacing sets of shapes by small
+  categories (Cat-containers, see \texttt{cat-cont/}).
+\end{abstract}
+
+\section{The critical case}
+
+Let $\Sy{A}$ be the definable core: closed normal forms of kind $A$ with
+syntactic morphisms, as in \texttt{morphisms.tex}. For $c : \Sy{B}$ the
+proof of the key lemma uses the generic environment
+$G_a\,x = \Sigma_p\, \Sy{B}(a_{x,p},-)$, which must be an object of
+$\Sy{B \to \ast}$. The functor $\Sy{B}(c,-)$ is representable by
+definition; the question is whether it is \emph{definable}, i.e.\ isomorphic
+to $\sem{C}$ for a container $C$ of kind $B \to \ast$.
+
+\begin{itemize}
+\item $B = \ast$: $\Sy{}(A,z) = A \to z$, a container.
+\item $B = \ast \to \ast$: $\Sy{}(S \cont P, z) = \Pi s.\, z\,(P\,s)$, a
+  container. Here Yoneda in $\Set$ turns each $P\,s \to X$ into an
+  occurrence $z\,(P\,s)$ with a closed argument.
+\item $B = (\ast\to\ast)\to\ast$, $c = \lambda v.\,v\,(v\,1)$: the argument
+  $v\,1$ mentions $v$, and the decomposition stops.
+\end{itemize}
+
+This $c$ is needed as an arity for a context variable
+$x : ((\ast\to\ast)\to\ast)\to\ast$, i.e.\ for containers of kinds of order~$4$.
+
+\section{The Bell computation}
+
+Write $J^d\,B$ for $J\,(J\,(\cdots J\,(B)))$ with $d$ applications, and
+$K_d = \lambda J.\,J^d\,B$.
+
+\begin{proposition}
+  $\Sy{(\ast\to\ast)\to\ast}(\lambda v.\,v\,(v\,1),\, K_d) \cong \Bell(d) \times B$.
+\end{proposition}
+
+\begin{proof}
+  Write $J = S \cont P$. An element of $J\,(J\,1)$ is a pair $(s, f)$ with
+  $f : P\,s \to S$. A natural map into $J^d\,B$ chooses a shape at every
+  level: the first must be $s$; at each later level it is either $s$ or
+  $f\,i$ for an earlier position $i$ at which $s$ was chosen; the bottom is a
+  constant in $B$. If $r$ is the number of levels at which $s$ was chosen,
+  the number of choices is $N(r,d)$ with
+  \[
+    N(r,0) = 1, \qquad N(r,d+1) = r\,N(r,d) + N(r+1,d),
+  \]
+  the recurrence of restricted growth strings, and $\Bell(d) = N(1,d-1)$:
+  $1, 2, 5, 15, 52, \dots$. The same count comes out of the syntactic
+  definition of morphisms: picking the occurrence $v\,(v\,1)$ adds an
+  occurrence $v\,1$ to the context, picking a $v\,1$ adds nothing.
+\end{proof}
+
+\paragraph{A closed formula.} By Coyoneda in $\Set$ and Yoneda in
+$\Sy{\ast\to\ast}$,
+\[
+  \Sy{}(\lambda v.\,v\,(v\,1),\,K)
+  \;\cong\; \E{J} J\,(J\,1) \to K\,J
+  \;\cong\; \E{A : \Set} K\,(\lambda X.\, X^A + A \times X).
+\]
+Writing $G_n(K)$ for the same end with $\lambda X.\,X^A + (A+n) \times X$,
+the splitting and fresh element lemmas give, for
+$K = \lambda J.\,\Sigma t.\,\Pi q.\, J\,(R_q\,J)$,
+\[
+  G_n(B) = B, \qquad
+  G_n(K) = \Sigma t.\,\Pi q.\,\bigl(G_{n+1}(R_q) + n \times G_n(R_q)\bigr).
+\]
+$G_{n+1}$ is applied to the syntax $R_q$; this is not evaluation of $R_q$
+at a fixed argument. The end ranges over the large category $\Set$, so it
+is a computation of a small set, not a representation by a container.
+
+\paragraph{Is $G$ an ordinary container?} Evaluating at constant
+$K = \lambda J.\,B$ shows that a representing container would be
+$\lambda K.\,K\,L$ for a single argument $L$, possibly mentioning $K$. At
+$K_d$ this evaluates to $L_d^d(B)$ with $L_d$ linear, which forces
+$L_2 = 2B$, $L_3 = 5B$ constant, and the requirement moves into a subterm
+of $L$. A descent does not obviously terminate, because nested
+occurrences produce coefficients that depend on $d$, e.g.\
+$K(\lambda Z.\,Y+Z) = d\,Y + B$. A possible separation is asymptotic:
+$\ln \Bell(d) = d\ln d - d\ln\ln d - d + o(d)$, and the $\ln\ln d$ term
+may not arise from containers.
+
+\section{Adding hom-functors to the syntax}
+
+Add atoms $\Hom(c, x)$ for a context variable $x : B$ and a closed $c :
+\Sy{B}$, with $\Hom(c,x)\,\rho = \Sy{B}(c, \rho\,x)$. Then $G_a$ is
+definable by construction. Substitution reduces $\Hom(c,t)$ by the
+definition of morphisms, by recursion on $t$; the only new atoms are
+$\Hom(N,x)$ with nested $N$, and the extension is conservative for kinds of
+order at most~$3$. The key lemma gets new cases:
+\begin{itemize}
+\item a target $\Hom(c,x)$ is curried into the extended context:
+  $\E{\rho} \Gamma\,\rho \to \Sy{}(c,\rho\,x) \cong \E{\rho,\vec y}
+  \Gamma\,\rho \times c\,\vec y \to \rho\,x\,\vec y$;
+\item a target occurrence $x\,(K)$ may come from a source $\Hom(c,x)$,
+  by Yoneda giving a morphism into $c\,[K]$ in the context $\Gamma$.
+\end{itemize}
+The core grows, so completeness has to be reproved over the larger core,
+and the ends range over more environments.
+
+\section{Cat-containers}
+
+Replace sets of shapes by \emph{small} categories, and sums by coends.
+Large shape categories are excluded: with them every functor is a
+container, since it is a colimit of representables over its category of
+elements.
+
+\paragraph{Set semantics at level 1.} For small $S$ and $P : S^{op} \to
+\Set$ put $\sem{S \cont P}\,X = \CE{s} X^{P\,s}$. Yoneda gives
+\[
+  \Nat(\sem{S \cont P}, \sem{T \cont Q}) \;\cong\; \E{s}\CE{t} \Set(Q\,t, P\,s),
+\]
+a small set, so $\sem{-}$ is fully faithful if morphisms are defined this
+way. What fails is the record description (shape functor and position map):
+the strict analogue of TAC, $\E{s}\CE{t} \cong \CE{F}\E{s}$, is false.
+
+\begin{example}
+  $S = T = B\mathbb{Z}/2$ with $P = Q = 1$. The extension is the identity
+  functor, and $\Nat(\id,\id) = 1$, but the identity and the trivial
+  functor $B\mathbb{Z}/2 \to B\mathbb{Z}/2$ are not isomorphic. Also
+  $(B\mathbb{Z}/2, 1)$ and $(1,1)$ have the same extension, so
+  Cat-containers are presentations rather than normal forms.
+\end{example}
+
+The lax coends of \texttt{cat-cont/} repair TAC (DTAC), at the price of
+Cat-valued semantics. Here we stay with Set-valued semantics.
+
+\paragraph{Nested containers are not colimits of representables.} If
+$\lambda v.\,v\,(v\,1)$ were a small colimit of representables
+$\Sy{}(w_i,-)$ with $w_i = S_i \cont P_i$, every element $(s,f)$ would
+factor through some $P_i\,s_i$; but $f$ can have arbitrarily large
+image. So Cat-containers must be closed under substitution, not only built
+as colimits of representables.
+
+\paragraph{The Bell numbers as a quotient.} Set partitions are surjections
+up to relabelling:
+$\Bell(d) = \Sigma_k\, |\mathrm{Surj}([d],[k])| / k!$, with a free action.
+This is a strict coend over the groupoid of finite sets, which is small.
+In the recursion for $G_n$ only finitely many fresh elements appear. So a
+small Cat-container might represent $\Sy{}(\lambda v.\,v\,(v\,1), -)$
+where ordinary containers cannot.
+
+\section{Open steps}
+
+\begin{enumerate}
+\item Write down a small Cat-container $C$ over finite sets and check
+  $C\,K \cong \Sy{}(\lambda v.\,v\,(v\,1), K)$ naturally in $K$.
+\item Check the steps of the key lemma that are TAC-like for coends: the
+  splitting lemma (a wedge into $\Sigma_i L_i$ chooses its summand) and
+  maps from connected functors into $\Sigma$. For representable sources
+  they hold, since evaluation commutes with colimits; in general the
+  answer may be a coend rather than a $\Sigma$.
+\item Decide whether the definable core should be ordinary containers
+  extended by $\Hom$ atoms, or small Cat-containers closed under
+  substitution, and reprove completeness over it.
+\item Make the non-admissibility argument and the non-container argument
+  for the Bell functor precise.
+\end{enumerate}
+
+\end{document}

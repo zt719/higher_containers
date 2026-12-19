@@ -25,8 +25,8 @@
 \newcommand{\Nat}{\mathrm{Nat}}
 \newcommand{\id}{\mathsf{id}}
 
-\title{Higher containers and Cat-containers\\[2pt]
-\large an experiment on definable representables}
+\title{Completeness at order 4\\[2pt]
+\large definable representables and covering families}
 \author{}
 \date{\today}
 
@@ -180,6 +180,159 @@ This is a strict coend over the groupoid of finite sets, which is small.
 In the recursion for $G_n$ only finitely many fresh elements appear. So a
 small Cat-container might represent $\Sy{}(\lambda v.\,v\,(v\,1), -)$
 where ordinary containers cannot.
+
+\section{Covering families}
+
+The proof only uses $G_a$ to pin transformations down by Yoneda. This
+section replaces Lemma \emph{Definable representables} by a covering
+property, keeping ordinary containers and the definable core unchanged.
+
+\paragraph{Linear arities.} Call a closed container \emph{linear} if all
+arguments of its occurrences are closed, and write $\mathrm{Lin}_B
+\subseteq \Sy{B}$ for the full subcategory of linear containers of kind
+$B$. For $B = (\ast\to\ast)\to\ast$ these are
+$\Sigma i.\,\Pi s.\,F\,(P_i\,s)$, i.e.\ sums of representables
+$yR = \Sy{\ast\to\ast}(R,-)$. Linear containers are closed under small
+coproducts and contain $0$, and for linear $a$ the functor $\Sy{}(a,-)$ is
+a container (the case of closed arguments in the proof sketch of the
+lemma). For kinds of order at most $3$ every arity is linear.
+
+\paragraph{The linear approximation of a monomial.} Let $\mathcal{A}^{lin}_\Gamma
+= \prod_{x,p} \mathrm{Lin}$ and
+\[
+  \Gamma^{lin}\,\rho \;=\; \CE{a : \mathcal{A}^{lin}_\Gamma}
+    \mathcal{A}_\Gamma(a,\, \Gamma.R\,\rho) \times \textstyle\prod_{x,p} \rho\,x\,a_{x,p},
+\]
+with the canonical map $\kappa : \Gamma^{lin} \to \Gamma$. All steps of the
+key lemma (Coyoneda, shift, splitting, fresh element) work for
+$\Gamma^{lin}$, because they only use $G_a$ for linear $a$, and the
+initial object and the objects $\delta$ are linear.
+
+\begin{definition}[Coverage]
+  A definable $c : \Sy{B}$ is \emph{covered} if for every definable $K :
+  \Sy{B \to \ast}$ the map
+  \[
+    \CE{a : \mathrm{Lin}_B} \Sy{B}(a, c) \times K\,a \;\longrightarrow\; K\,c,
+    \qquad [\hat w, k] \mapsto K(\hat w)(k),
+  \]
+  is surjective. That is, every element of $K\,c$ is $K(\hat w)(k)$ for a
+  linear $a$, some $\hat w : a \to c$ and some $k \in K\,a$.
+\end{definition}
+
+Coends over product categories of external products split, so $\kappa$
+is surjective as soon as every argument $\Gamma.R\,x\,p\,\rho$ is covered.
+
+\begin{proposition}[Coverage suffices]
+  If every definable arity is covered, the completeness theorem holds.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+  Soundness gives $\mathrm{syn} : (H \Mor J) \to \E{\rho} H\,\rho \to J\,\rho$.
+  Precomposition with $\kappa$ is injective, since $\kappa$ is surjective.
+  The chain of the key lemma, run over linear arities, gives an injection
+  $\iota$ from $\E{\rho} H^{lin}\rho \to J\,\rho$ into $H \Mor J$. At the
+  recursive step the source $\Gamma^{lin} \times R$ appears, which we map
+  injectively into $(\Gamma \otimes R)^{lin}$ by precomposing with $\kappa_R$.
+  Given a transformation $\alpha$, put $f = \iota(\alpha \circ \kappa)$.
+  If $\iota$ is compatible with soundness, $\iota(\mathrm{syn}(f) \circ
+  \kappa) = f$, so $\mathrm{syn}(f) \circ \kappa = \alpha \circ \kappa$, and
+  $\mathrm{syn}(f) = \alpha$ because $\kappa$ is surjective.
+\end{proof}
+
+So only surjectivity is needed: existence of transformations is
+soundness, and coverage gives uniqueness.
+
+\begin{proposition}[Coverage, sketch]
+  Every definable $c : \Sy{(\ast\to\ast)\to\ast}$ is covered.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+  By induction on $K = \Sigma t.\,\Pi q.\,\Psi\,(L_q\,\Psi)$.
+
+  \emph{Sums and products.} Given witnesses $(a_q, \hat w_q, k_q)$ for the
+  components $e_q$ of an element $(t, (e_q)_q)$, take
+  $a = \coprod_q a_q$, $\hat w = [\hat w_q]_q$ and
+  $k = (t, (K_q(\iota_q)(k_q))_q)$. Naturality gives $K(\hat w)(k) = (t,(e_q)_q)$.
+  So it suffices to treat a single occurrence $K = \Psi\,(L\,\Psi)$.
+
+  \emph{One occurrence.} Let $e \in c\,(L\,c)$, write $M = L\,c$, and let
+  $\hat e : yM \to c$ correspond to $e$ by Yoneda. Take $a = yM + b$ with
+  $\hat w = [\hat e, v]$ for some $v : b \to c$, and
+  $k = \mathsf{inl}\,\kappa$ with $\kappa : M \to L\,a$. Then
+  \[
+    K(\hat w)(k) = c\,(L(\hat w) \circ \kappa)(e),
+  \]
+  so it suffices that $L(\hat w) \circ \kappa$ is the identity on the
+  part of $M$ that $e$ uses: its outer shape, the shapes it selects, and
+  the positions of its outer shape. If $L$ is closed, $L(\hat w) = \id$ and
+  $b = 0$. Otherwise the occurrences of $\Psi$ inside $L$ have smaller
+  depth; by induction their elements in the shapes used by $e$ have
+  witnesses, which we collect in $b$ as a coproduct. These witnesses give
+  the shapes of $\kappa$, and the position maps of $L(\hat w)$ at these
+  shapes must have retractions.
+\end{proof}
+
+\paragraph{The naive witness fails.} The morphism $\kappa : M \to L\,a$
+must be total: it needs a shape and a position map for \emph{every} shape
+of $M$, not only for those used by $e$. Restricting to the sub-container of
+used shapes does not help either. Take
+$K = \lambda\Psi.\,\Psi(\lambda X.\,\Psi(\lambda Y.\,X + Y))$, so
+$M = L\,c = X + X + 1$ with shapes $\alpha_1, \alpha_2$ (one position each)
+and $\beta$ (no position), and
+\[
+  L\,(yM) = \lambda X.\,\textstyle\prod_{m} \bigl(X + P_M\,m\bigr).
+\]
+The factor for $m = \beta$ is $X$, so every shape of $L\,(yM)$ has a
+position, and there is no position map into $P_M\,\beta = \emptyset$. So
+$a = yM$ does not work. The problem is that a shape without positions in
+$L\,c$ is produced by routing through the bound variable $Y$, and $yM$ has
+no positions at $\beta$ to route through.
+
+\paragraph{Fresh positions.} Let $M^+ = S_M \cont (P_M + 1)$, adding one
+fresh position to every shape, and extend $e = (s, f)$ to
+$w = (s, [f, s]) \in c\,(M^+)$ (for $c = \lambda F.\,F(F\,1)$). Now every
+factor $X + P_{M^+}\,m$ offers a positionless choice, and the element
+$\beta$ is covered: choose the $Y$-branch at the outer shape and at the
+shape it selects. This is the witness that worked in the hand check
+below, where every shape of $R$ had one position.
+
+\begin{conjecture}
+  For $c$ of kind $(\ast\to\ast)\to\ast$ and $K = \Psi\,(L\,\Psi)$, the
+  element $e \in c\,(L\,c)$ is covered by $a = y\,(M^+)$ with $M = L\,c$,
+  provided $L$ has nesting depth $1$. For deeper nesting, one fresh
+  position per level of nesting should suffice, mirroring the fresh
+  element step of the key lemma.
+\end{conjecture}
+
+The witness is explicit, so no choice principle is needed (gap 3 below).
+
+\paragraph{Examples.} For the nested $K$ of the previous discussion:
+\begin{itemize}
+\item $K = \lambda\Psi.\,\Psi(\lambda X.\,X + \Psi(\lambda Y.\,X))$: $L\,c = 2 \times X$ and
+  $L\,(y(L\,c)) = X + X^{2}$. The map $L(\hat e)$ sends $\mathsf{inr}\,\varphi$ to
+  $\mathsf{inr}\,\varphi(r_0)$ and has the section $\mathsf{inr}\,x \mapsto
+  \mathsf{inr}\,(\lambda\_.\,x)$. All $4$ elements of $K\,c$ are covered.
+\item $K = \lambda\Psi.\,\Psi(\lambda X.\,\Psi(\lambda Y.\,X + Y))$: $L\,c = X + X + 1$.
+  With $R$ having one position at every shape, choosing the morphism data
+  $m(r,r') \in P\,r + P\,r'$ freely covers all $7$ elements of $K\,c$; with
+  $R = M$ the element $\beta$ is not covered.
+\item $\lambda\Psi.\,\Psi(\lambda X.\,\Psi(\lambda Y.\,X))$ and
+  $\lambda\Psi.\,\Psi(\lambda X.\,\Psi(\lambda Y.\,X \times Y))$ give $K\,c = 1$.
+\end{itemize}
+In particular there are only the two syntactic transformations
+$x\,(c) \Mor x\,(c)$ on these test functors, consistent with the theorem.
+
+\paragraph{Gaps.}
+\begin{enumerate}
+\item Compatibility of the injection $\iota$ with soundness, including at
+  the recursive step.
+\item Prove the conjecture: the witness $y\,(M^+)$, or a variant with
+  more fresh positions, for arbitrary nesting in $L$ and arbitrary second-order $c$.
+\item The witnesses must be constructed explicitly from the element, so
+  that no choice principle is needed. The fresh-position witness is explicit.
+\item Coverage for arities of higher order (kinds of order $5$ and more),
+  by the same induction one level up.
+\end{enumerate}
 
 \section{Open steps}
 

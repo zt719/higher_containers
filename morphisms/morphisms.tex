@@ -955,7 +955,7 @@ definable:
   the arguments of $M_s$ mention $\vec{d}$, as for
   $c = \lambda v.\,v\,(v\,1)$ of order $2$, which first occurs as an
   argument in a context of order $3$ (kinds of order $4$), the induction
-  step still has to be checked.
+  step still has to be checked; Section~\ref{sec:agda} gives evidence that it fails.
 \end{proof}
 
 By Yoneda in each $\Sy{A}$,
@@ -1176,7 +1176,7 @@ $\Ar{A}$.
   $\Phi \mapsto \Phi\,T$ is not representable by a set-valued functor.
 \end{example}
 
-\section{Agda and open questions}
+\section{Agda and open questions}\label{sec:agda}
 
 \paragraph{Definitions.}
 The containers and morphisms of kind $(\ast\to\ast)\to(\ast\to\ast)$ are
@@ -1231,7 +1231,32 @@ are left undetermined and unification fails.
 \item a formal proof of the general case, Theorem~\ref{thm:general};
 \item Lemma~\ref{lem:Gdef} when the arguments of a monomial mention its
   variables, first for $c = \lambda v.\,v\,(v\,1)$, which is needed for
-  contexts of order $3$ (kinds of order $4$);
+  contexts of order $3$ (kinds of order $4$). We suspect that the lemma
+  fails there. The functor $G = \Sy{(\ast\to\ast)\to\ast}(c, -)$ is
+  representable, but it is not clear that it is given by a container of
+  kind $((\ast\to\ast)\to\ast)\to\ast$. By Coyoneda and Yoneda,
+  \[
+    G\,K \;=\; \E{J} J\,(J\,1) \to K\,J \;\cong\; \E{A : \Set} K\,(\lambda X.\, X^A + A \times X),
+  \]
+  an end of mixed variance in $A$. Its values at $K_d = \lambda J.\,J^d\,B$
+  ($d$ nested applications) are counted by the Bell numbers:
+  $G\,K_d \cong \mathrm{Bell}(d) \times B$. Writing $J = S \lhd P$, an element of
+  $J\,(J\,1)$ is a pair $(s, f : P\,s \to S)$. The shape at the first level
+  of $J^d\,B$ must be $s$; at each later level it is either $s$ or $f\,i$
+  for an earlier position $i$ at which $s$ was chosen; the bottom is a
+  constant in $B$. If $r$ is the number of levels at which $s$ was chosen,
+  this gives $N(r,0) = 1$ and $N(r,d+1) = r\,N(r,d) + N(r+1,d)$, the
+  recurrence of restricted growth strings, and
+  $\mathrm{Bell}(d) = N(1,d-1)$, i.e.\ $1, 2, 5, 15, 52, \dots$ (the same count
+  follows from Definition~\ref{def:genmor}). Evaluating at $K = \lambda
+  J.\,B$ shows that a container representing $G$ would have to be
+  $\lambda K.\,K\,L$ for a single argument $L$, possibly mentioning
+  $K$. Evaluated at $K_d$ this iterates the same $L$ $d$ times, which does
+  not obviously produce a recurrence whose number of choices grows with
+  the depth. If no such container exists, $G_a$ is not in $\Sy{\Phi}$ and
+  the proof of Lemma~\ref{lem:keygen} has to be changed, for instance by
+  restricting the coend to arities with closed arguments, or by adding the
+  representables to the core;
 \item \emph{all morphisms}: does Theorem~\ref{thm:general} still hold when
   the end ranges over all hereditary functors $\sem{\Phi}$ instead of the
   definable core $\Sy{\Phi}$? For contexts of order at most $1$ it does
